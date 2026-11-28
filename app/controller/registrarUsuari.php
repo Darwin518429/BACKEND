@@ -42,7 +42,9 @@ if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
         $Usuari = new Usuari(0,$nom,$cognom,$correu,$pass);
 
         $Service->registrarUsuari($Usuari);
-        session_start();
+       // session_start();
+        if (session_status() === PHP_SESSION_NONE) session_start();
+
         $_SESSION['nom'] = $nom;
         $_SESSION['cognom'] = $cognom;
         $_SESSION['correu'] = $correu;
@@ -57,12 +59,6 @@ if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
         }
     } 
 }
-
-else {
-    http_response_code(405);
-    exit("Métode no permes");
-    }
-
 
 function comprovarBuit( String $text, String $missatge ,array &$Error){
       if (empty(trim($text))) {

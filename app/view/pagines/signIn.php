@@ -12,8 +12,8 @@
 
 <body>
 <?php 
-$url = "#";
-$valor = "Inicia Sessio";
+$url = "/Practicas/Backend/pt04_Darwin_Biag/app/controller/login.php";
+$valor = "Inicia Sessió";
 include __DIR__ . "/../layout/headersigIn.php";
 ?>
     <main>

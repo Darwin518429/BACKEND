@@ -6,6 +6,7 @@ if (!isset($_SESSION['email'])) {
 }else{
 
 $service = new UsuariService();
+
 $usuari = $service->getUseremail($_SESSION['email']);
 
 if ($usuari === null) {
@@ -15,7 +16,7 @@ if ($usuari === null) {
 }
 
 
-$nomUser = $usuari->getUsuar;
-require __DIR__ . '/../view/pagines/home.php';
+$nomUser = $_SESSION['nom'];
+include __DIR__ . '/../view/pagines/home.php';
 }
 ?>

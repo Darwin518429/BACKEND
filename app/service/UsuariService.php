@@ -16,7 +16,7 @@ function registrarUsuari(Usuari $u) {
 $usuari = $this->usuariDAO->getuser($u->getEmail()) ?? null;
 
     if ($usuari != null && $u->getEmail() === $usuari["email"] ) {
-        throw new Exception("Error  s'ha pogut completar el registre.");
+        throw new Exception("Error no s'ha pogut completar el registre.");
     }
 
 
@@ -31,14 +31,22 @@ $usuari = $this->usuariDAO->getuser($u->getEmail()) ?? null;
     
 }
 
-function getUseremail(string $email ){
-   $usuari = $this->usuariDAO->getuser($email);
 
-    if ($usuari != null && $email === $usuari["email"] ) {
-        throw new Exception("Error  s'ha pogut completar el registre.");
-    }
+
+function getUseremail(string $email ){
+    $usuari = $this->usuariDAO->getuser($email);
+
+    if ($usuari === null ) {throw new Exception("Error no s'ha pogut completar el process");}
 
     return $usuari;
+}
+
+function passVerify( string $correu, string $pass){
+ $usuari = $this->usuariDAO->getuser($correu);
+if ($usuari === null ) {throw new Exception("Error sobre la contrasenya");}
+
+ // VERIFICAR CONTRASENYA
+ return password_verify($pass, $usuari["password"]) ? true : throw new Exception("Error en la contrasenya");  
 }
 
 }
