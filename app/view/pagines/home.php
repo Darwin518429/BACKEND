@@ -11,10 +11,12 @@
 </head>
 
 <body>
+
 <?php include __DIR__ . "/../layout/header.php";?>
     <main>
-
+       <div>    <h3>BENVINGUT <?php echo htmlspecialchars($nomUser  ?? "Error")?></h1></div> 
         <div class="grupbts">
+             
             <button class="btn-crear"> Crear <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB"
                     stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M8 16h28v44H8z" />

@@ -31,8 +31,6 @@ $usuari = $this->usuariDAO->getuser($u->getEmail()) ?? null;
     
 }
 
-
-
 function getUseremail(string $email ){
     $usuari = $this->usuariDAO->getuser($email);
 

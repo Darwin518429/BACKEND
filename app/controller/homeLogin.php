@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . "/../service/UsuariService.php";
+session_start();
 if (!isset($_SESSION['email'])) {
     header("Location: http://localhost/Practicas/Backend/pt04_Darwin_Biag/app/view/pagines/signIn.php");
     exit;
@@ -14,6 +15,7 @@ if ($usuari === null) {
     header("Location:  http://localhost/Practicas/Backend/pt04_Darwin_Biag/app/view/pagines/signIn.php");
     exit;
 }
+
 
 
 $nomUser = $_SESSION['nom'];

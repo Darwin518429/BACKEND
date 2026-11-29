@@ -31,9 +31,13 @@ $Service = new UsuariService();
             $passUser = $Service->getUseremail($correu);
                //CONTRASENYA COMPROVAR  
             if ($Service->passVerify($correu,$pass)){
-                  if (session_status() === PHP_SESSION_NONE) session_start();
+                  if (session_status() === PHP_SESSION_NONE){
+                session_start();
 
-            header("Location: http://localhost/Practicas/Backend/pt04_Darwin_Biag/app/view/pagines/home.php");
+                  }
+                  $_SESSION['nom'] = $passUser['nom'];
+                  $_SESSION['email'] = $passUser['email'];
+            header("Location: http://localhost/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
             exit;
             };
 
