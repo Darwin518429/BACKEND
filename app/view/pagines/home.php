@@ -7,6 +7,7 @@
     <title>Panel</title>
     <link href="/Practicas/Backend/pt04_Darwin_Biag/public/css/global.css" rel="stylesheet">
     <link href="/Practicas/Backend/pt04_Darwin_Biag/public/css/index.css" rel="stylesheet">
+    <script defer src="/Practicas/Backend/pt04_Darwin_Biag/public/js/modal.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
@@ -17,7 +18,7 @@
        <div>    <h3>BENVINGUT <?php echo htmlspecialchars($nomUser  ?? "Error")?></h1></div> 
         <div class="grupbts">
              
-            <button class="btn-crear"> Crear <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB"
+            <button id="arxiuCrear" class="btn-crear"> Crear <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB"
                     stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M8 16h28v44H8z" />
                     <path d="M14 12h28v44H14z" />
@@ -25,6 +26,23 @@
                     <path d="M42 8v12h12" fill="none" />
                     <path d="M26 30h20M26 36h20M26 42h20M26 48h20" fill="none" />
                 </svg></button>
+
+<dialog id="modal-crear"
+        class="fixed inset-0 m-auto h-fit min-w-85 rounded-[30px] border-2 border-bone bg-parchment p-6 text-deep-mocha backdrop:bg-deep-mocha/50">
+  <form method="post" action="crearDocument.php" class="flex flex-col gap-4">
+    <h2 class="text-2xl">Nou document</h2>
+
+    <input type="text" name="nomDoc" placeholder="Nom del document" required
+           class="rounded-[30px] bg-bone px-4 py-3 outline-none focus:outline-2 focus:outline-deep-mocha">
+
+    <div class="flex justify-end gap-2">
+      <button type="button" id="btn-cancelar"
+              class="cursor-pointer rounded-[30px] bg-bone px-5 py-2 text-deep-mocha">Cancel·lar</button>
+      <button type="submit"
+              class="cursor-pointer rounded-[30px] bg-deep-mocha px-5 py-2 text-parchment">Crear</button>
+    </div>
+  </form>
+</dialog>
             <button class="btn-crear"> Crear
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
                     stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
@@ -57,169 +75,13 @@
             <div id="scroll">
                 <div class="ordenarGrid">
                     <!-- TARJETAS -->
-                    <div class="tarjeta">
-                        <div class="tarjeta-icona">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M8 16h28v44H8z" />
-                                <path d="M14 12h28v44H14z" />
-                                <path d="M20 8h22l12 12v36H20z" />
-                                <path d="M42 8v12h12" fill="none" />
-                                <path d="M26 30h20M26 36h20M26 42h20M26 48h20" fill="none" />
-                            </svg>
-                        </div>
-                        <div class="tarjeta-nom">NOM</div>
-                    </div>
-
-                    <div class="tarjeta">
-                        <div class="tarjeta-icona">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
-                                <path d="M14 22h36v8H14z" />
-                                <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
-                            </svg>
-                        </div>
-                        <div class="tarjeta-nom">NOM</div>
-                    </div>
 
 
-                    <div class="tarjeta">
-                        <div class="tarjeta-icona">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
-                                <path d="M14 22h36v8H14z" />
-                                <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
-                            </svg>
-                        </div>
-                        <div class="tarjeta-nom">NOM</div>
-                    </div>
 
 
-                    <div class="tarjeta">
-                        <div class="tarjeta-icona">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
-                                <path d="M14 22h36v8H14z" />
-                                <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
-                            </svg>
-                        </div>
-                        <div class="tarjeta-nom">NOM</div>
-                    </div>
-
-                    <div class="tarjeta">
-                        <div class="tarjeta-icona">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
-                                <path d="M14 22h36v8H14z" />
-                                <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
-                            </svg>
-                        </div>
-                        <div class="tarjeta-nom">NOM</div>
-                    </div>
-
-                    <div class="tarjeta">
-                        <div class="tarjeta-icona">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
-                                <path d="M14 22h36v8H14z" />
-                                <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
-                            </svg>
-                        </div>
-                        <div class="tarjeta-nom">NOM</div>
-                    </div>
 
 
-                    <div class="tarjeta">
-                        <div class="tarjeta-icona">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
-                                <path d="M14 22h36v8H14z" />
-                                <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
-                            </svg>
-                        </div>
-                        <div class="tarjeta-nom">NOM</div>
-                    </div>
-
-                    <div class="tarjeta">
-                        <div class="tarjeta-icona">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
-                                <path d="M14 22h36v8H14z" />
-                                <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
-                            </svg>
-                        </div>
-                        <div class="tarjeta-nom">NOM</div>
-                    </div>
-
-
-                    <div class="tarjeta">
-                        <div class="tarjeta-icona">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
-                                <path d="M14 22h36v8H14z" />
-                                <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
-                            </svg>
-                        </div>
-                        <div class="tarjeta-nom">NOM</div>
-                    </div>
-
-                    <div class="tarjeta">
-                        <div class="tarjeta-icona">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
-                                <path d="M14 22h36v8H14z" />
-                                <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
-                            </svg>
-                        </div>
-                        <div class="tarjeta-nom">NOM</div>
-                    </div>
-
-                    <div class="tarjeta">
-                        <div class="tarjeta-icona">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
-                                <path d="M14 22h36v8H14z" />
-                                <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
-                            </svg>
-                        </div>
-                        <div class="tarjeta-nom">NOM</div>
-                    </div>
-
-                    <div class="tarjeta">
-                        <div class="tarjeta-icona">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
-                                <path d="M14 22h36v8H14z" />
-                                <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
-                            </svg>
-                        </div>
-                        <div class="tarjeta-nom">NOM</div>
-                    </div>
-
-
-                    <div class="tarjeta">
-                        <div class="tarjeta-icona">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
-                                <path d="M14 22h36v8H14z" />
-                                <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
-                            </svg>
-                        </div>
-                        <div class="tarjeta-nom">NOM</div>
-                    </div>
-
+                
 
 
 
