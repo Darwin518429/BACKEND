@@ -168,9 +168,9 @@ C1 151.312363 1 144.624710 1 137.468536Z" />
                     <button>
                         Perfil
                     </button>
-                    <button>
-                        Tancar
-                    </button>
+                    <form action="/Practicas/Backend/pt04_Darwin_Biag/app/controller/logout.php" method="POST">
+                        <button  name="btn-logout" type="submit">Tancar sessió</button>
+                    </form>
 
                 </div>
             </div>

@@ -13,11 +13,13 @@
 
 <body>
 
-<?php include __DIR__ . "/../layout/header.php";?>
+    <?php include __DIR__ . "/../layout/header.php"; ?>
     <main>
-       <div>    <h3>BENVINGUT <?php echo htmlspecialchars($nomUser  ?? "Error")?></h1></div> 
+        <div>
+            <h3>BENVINGUT <?php echo htmlspecialchars($nomUser  ?? "Error") ?></h1>
+        </div>
         <div class="grupbts">
-             
+
             <button id="arxiuCrear" class="btn-crear"> Crear <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB"
                     stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M8 16h28v44H8z" />
@@ -27,23 +29,24 @@
                     <path d="M26 30h20M26 36h20M26 42h20M26 48h20" fill="none" />
                 </svg></button>
 
-<dialog id="modal-crear"
-        class="fixed inset-0 m-auto h-fit min-w-85 rounded-[30px] border-2 border-bone bg-parchment p-6 text-deep-mocha backdrop:bg-deep-mocha/50">
-  <form method="post" action="crearDocument.php" class="flex flex-col gap-4">
-    <h2 class="text-2xl">Nou document</h2>
+            <dialog id="modal-crear"
+                class="fixed inset-0 m-auto h-fit min-w-85 rounded-[30px] border-2 border-bone bg-parchment p-6 text-deep-mocha backdrop:bg-deep-mocha/50">
+                <form method="post" action="crearDocument.php" class="flex flex-col gap-4">
+                    <h2 class="text-2xl">Nou document</h2>
 
-    <input type="text" name="nomDoc" placeholder="Nom del document" required
-           class="rounded-[30px] bg-bone px-4 py-3 outline-none focus:outline-2 focus:outline-deep-mocha">
+                    <input type="text" name="nomDoc" placeholder="Nom del document" required
+                        class="rounded-[30px] bg-bone px-4 py-3 outline-none focus:outline-2 focus:outline-deep-mocha">
 
-    <div class="flex justify-end gap-2">
-      <button type="button" id="btn-cancelar"
-              class="cursor-pointer rounded-[30px] bg-bone px-5 py-2 text-deep-mocha">Cancel·lar</button>
-      <button type="submit"
-              class="cursor-pointer rounded-[30px] bg-deep-mocha px-5 py-2 text-parchment">Crear</button>
-    </div>
-  </form>
-</dialog>
-            <button class="btn-crear"> Crear
+                    <div class="flex justify-end gap-2">
+                        <button type="button" id="btn-cancelar"
+                            class="cursor-pointer rounded-[30px] bg-bone px-5 py-2 text-deep-mocha">Cancel·lar</button>
+                        <button type="submit"
+                            class="cursor-pointer rounded-[30px] bg-deep-mocha px-5 py-2 text-parchment">Crear</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <button id="btn-carpeta" class="btn-crear"> Crear
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
                     stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
                     <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
@@ -51,7 +54,28 @@
                     <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
                 </svg>
             </button>
+
+
+            <dialog id="modal-crear-carpeta"
+                class="fixed inset-0 m-auto h-fit min-w-85 rounded-[30px] border-2 border-bone bg-parchment p-6 text-deep-mocha backdrop:bg-deep-mocha/50">
+                <form method="post" action="crearDocument.php" class="flex flex-col gap-4">
+                    <h2 class="text-2xl">Nova carpeta</h2>
+
+                    <input type="text" name="nomDoc" placeholder="Nom de la carpeta" required
+                        class="rounded-[30px] bg-bone px-4 py-3 outline-none focus:outline-2 focus:outline-deep-mocha">
+
+                    <div class="flex justify-end gap-2">
+                        <button type="button" id="btn-cancelar-carpeta"
+                            class="cursor-pointer rounded-[30px] bg-bone px-5 py-2 text-deep-mocha">Cancel·lar</button>
+                        <button type="submit"
+                            class="cursor-pointer rounded-[30px] bg-deep-mocha px-5 py-2 text-parchment">Crear</button>
+                    </div>
+                </form>
+            </dialog>
         </div>
+
+
+
 
         <div class="contenidor_ext">
             <header class="barraInterior">
@@ -81,7 +105,7 @@
 
 
 
-                
+
 
 
 
