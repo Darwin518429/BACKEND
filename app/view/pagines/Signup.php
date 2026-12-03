@@ -11,40 +11,57 @@
 </head>
 
 <body>
-<?php 
-$url = "/Practicas/Backend/pt04_Darwin_Biag/app/controller/login.php";
-$valor = "Inicia Sessió";
-include __DIR__ . "/../layout/headersigIn.php";
-?>
+    <?php
+    $url = "/Practicas/Backend/pt04_Darwin_Biag/app/controller/login.php";
+    $valor = "Inicia Sessió";
+    include __DIR__ . "/../layout/headersigup.php";
+    ?>
     <main>
         <div class="juntarPanel_img">
             <form class="form_Registrar" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="post">
                 <legend>REGISTRAR</legend>
                 <div class="juntarCamps">
                     <label for="nom">Nom</label>
-                    <input id="nom" type="text" name="nom" value="<?php echo htmlspecialchars($_POST['nom'] ?? ''); ?>" >
+                    <input id="nom" type="text" name="nom" value="<?php echo htmlspecialchars($_POST['nom'] ?? ''); ?>">
+                    <?php if (isset($errors['nom'])): ?>
+                        <p class="error"><?php echo htmlspecialchars($errors['nom']) ?></p>
+                    <?php endif; ?>
                 </div>
                 <div class="juntarCamps">
                     <label for="cog">Cognom</label>
-                    <input id="cog" type="text" name="cognom" value="<?php echo htmlspecialchars($_POST['cognom'] ?? ''); ?>" >
+                    <input id="cog" type="text" name="cognom" value="<?php echo htmlspecialchars($_POST['cognom'] ?? ''); ?>">
+                    <?php if (isset($errors['cognom'])): ?>
+                        <p class="error"><?php echo htmlspecialchars($errors['cognom']) ?></p>
+                    <?php endif; ?>
                 </div>
                 <div class="juntarCamps">
                     <label for="email">Email</label>
-                    <input id="email" type="text"  name="mail"  value="<?php echo htmlspecialchars($_POST['mail'] ?? ''); ?>" >
+                    <input id="email" type="text" name="mail" value="<?php echo htmlspecialchars($_POST['mail'] ?? ''); ?>">
+                    <?php if (isset($errors['mail'])): ?>
+                        <p class="error"><?php echo htmlspecialchars($errors['mail']) ?></p>
+                    <?php endif; ?>
                 </div>
                 <div class="juntarCamps">
                     <label for="pass">Contrasenya</label>
-                    <input id="pass" type="password" name="pass" value="<?php echo htmlspecialchars($_POST['pass'] ?? ''); ?>" >
-
+                    <input id="pass" type="password" name="pass" value="<?php echo htmlspecialchars($_POST['pass'] ?? ''); ?>">
+                    <?php if (isset($errors['pass'])): ?>
+                        <p class="error"><?php echo htmlspecialchars($errors['pass']) ?></p>
+                    <?php endif; ?>
                 </div>
                 <div class="juntarCamps">
                     <label for="pass_2">Repetir contrasenya</label>
-                    <input id="pass_2" name="pass_2"  type="password" value="<?php echo htmlspecialchars($_POST['pass_2'] ?? ''); ?>" >
+                    <input id="pass_2" name="pass_2" type="password" value="<?php echo htmlspecialchars($_POST['pass_2'] ?? ''); ?>">
+                    <?php if (isset($errors['pass_2'])): ?>
+                        <p class="error"><?php echo htmlspecialchars($errors['pass_2']) ?></p>
+                    <?php endif; ?>
                 </div>
+                          
+                <?php if (isset($errors['general'])): ?>
+                        <p class="error"><?php echo htmlspecialchars($errors['general']) ?></p>
+                    <?php endif; ?>
 
 
-
-                <button class="botons"name='btn-enviar' type="submit">Registrar</button>
+                <button class="botons" name='btn-enviar' type="submit">Registrar</button>
 
                 <div class="separador">
                     <span></span>
@@ -53,17 +70,8 @@ include __DIR__ . "/../layout/headersigIn.php";
                 </div>
                 <button class="botons" type="submit">Google</button>
                 <button class="botons" type="submit">Git hub</button>
-                    
-                <?php if (!empty($errors)): ?>
-                       <br/> 
-                        <ul style="background-color: red;">
-                    
-                            <?php foreach ($errors as $error): ?>
-                                <li><?php echo htmlspecialchars($error) ?></li>
-                            <?php endforeach; ?>
 
-                        </ul>
-                    <?php endif; ?>
+
             </form>
 
 

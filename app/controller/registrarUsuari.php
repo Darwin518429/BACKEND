@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/../service/UsuariService.php";
 require_once __DIR__ . "/../model/Entity/UsuariModel.php";
-
+require_once __DIR__ . "/session.php";
 //COMPROVAR SI EL BOTON SUBMIT I SI ES POST 
 
 if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
@@ -13,69 +13,61 @@ if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
     $pass2 = $_POST['pass_2'] ?? '';
 
     $errors = [];
-// COMPROVAR SI ESTA BUIT
-   
-   comprovarBuit($nom,"Nom obligatori",$errors);
-   nomCog($nom,"Error format incorrecte Minim 3 Lletres",$errors);
-   comprovarBuit($cognom,"Cognom obligatori",$errors);
-   nomCog($cognom,"Error format incorrecte Minim 3 Lletres",$errors);
 
-    // Camp obligatori email 
-   comprovarBuit($correu,"Es obligatori posar el correu",$errors);
+    // NOM
+if (empty(trim($nom))) {
+    $errors['nom'] = "Nom obligatori";
+} elseif (!preg_match('/^[a-zA-Z]{3,15}$/', $nom)) {
+    $errors['nom'] = "Format incorrecte, mínim 3 lletres";
+}
 
-    // Validar email si no te el format s'executa la condicional 
-     if (!filter_var($correu, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = "L'email no és vàlid.";
-    }
+// COGNOM
+if (empty(trim($cognom))) {
+    $errors['cognom'] = "Cognom obligatori";
+} elseif (!preg_match('/^[a-zA-Z]{3,15}$/', $cognom)) {
+    $errors['cognom'] = "Format incorrecte, mínim 3 lletres";
+}
 
-    //CONTRASENYA
-    comprovarBuit($pass,"Es obligatori posar el correu",$errors);
+// EMAIL
+if (empty(trim($correu))) {
+    $errors['mail'] = "Es obligatori posar el correu";
+} elseif (!filter_var($correu, FILTER_VALIDATE_EMAIL)) {
+    $errors['mail'] = "L'email no és vàlid";
+}
 
-    //LONGITUD 
-    if (strlen($pass) < 8) {$errors[] = "Politica de contrasenya longitud: 8 minim";}
-    if($pass !== $pass2) $errors[] = "No son la mateixa contrasenya";
+// CONTRASENYA
+if (empty($pass)) {
+    $errors['pass'] = "Es obligatori posar la contrasenya";
+} elseif (strlen($pass) < 8) {
+    $errors['pass'] = "Mínim 8 caràcters";
+}
+
+// PASS_2
+if ($pass !== $pass2) {
+    $errors['pass_2'] = "No són la mateixa contrasenya";
+}
     
     // Mostrar errors o processar
     if (empty($errors)) {   
-       // 
+       
        try{
         $Service= new UsuariService();
         $Usuari = new Usuari(0,$nom,$cognom,$correu,$pass);
 
        $Usuarid = $Service->registrarUsuari($Usuari);
-       // session_start();
-        if (session_status() === PHP_SESSION_NONE) session_start();
-        $_SESSION['id_user'] = $Usuarid;
-        $_SESSION['nom'] = $nom;
-        $_SESSION['cognom'] = $cognom;
-        $_SESSION['correu'] = $correu;
-        
-        header("Location: http://localhost/Practicas/Backend/pt04_Darwin_Biag/app/view/pagines/home.php");
+      
+        startSession();
+        startSessionByUserId($Usuarid,$nom,$correu);
+      
+ 
+        header("Location: http://localhost/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
         exit;
        }
        
         catch(Exception $e ){
-            $errors[] = $e->getMessage();  
+           $errors['general'] = $e->getMessage();  
         }
     } 
 }
 
-function comprovarBuit( String $text, String $missatge ,array &$Error){
-      if (empty(trim($text))) {
-        $Error[] = $missatge;
-    }
-}
-
-
-function nomCog(String $text,  String $missatge, array &$Error,){
-$patron = '/^[a-zA-Z]{3,15}$/';
-
-if (!empty(trim($text)) &&!preg_match($patron, $text)) {
-    $Error[] = $missatge;
-} 
-}
-
-
-
-
-include __DIR__ . "/../view/pagines/signIn.php";
+include __DIR__ . "/../view/pagines/signup.php";

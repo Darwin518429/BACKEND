@@ -31,7 +31,7 @@
 
             <dialog id="modal-crear"
                 class="fixed inset-0 m-auto h-fit min-w-85 rounded-[30px] border-2 border-bone bg-parchment p-6 text-deep-mocha backdrop:bg-deep-mocha/50">
-                <form method="post" action="crearDocument.php" class="flex flex-col gap-4">
+                <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" class="flex flex-col gap-4">
                     <h2 class="text-2xl">Nou document</h2>
 
                     <input type="text" name="nomDoc" placeholder="Nom del document" required
@@ -40,7 +40,7 @@
                     <div class="flex justify-end gap-2">
                         <button type="button" id="btn-cancelar"
                             class="cursor-pointer rounded-[30px] bg-bone px-5 py-2 text-deep-mocha">Cancel·lar</button>
-                        <button type="submit"
+                        <button type="submit" name="enviarDoc"
                             class="cursor-pointer rounded-[30px] bg-deep-mocha px-5 py-2 text-parchment">Crear</button>
                     </div>
                 </form>
@@ -58,7 +58,7 @@
 
             <dialog id="modal-crear-carpeta"
                 class="fixed inset-0 m-auto h-fit min-w-85 rounded-[30px] border-2 border-bone bg-parchment p-6 text-deep-mocha backdrop:bg-deep-mocha/50">
-                <form method="post" action="crearDocument.php" class="flex flex-col gap-4">
+                <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" class="flex flex-col gap-4">
                     <h2 class="text-2xl">Nova carpeta</h2>
 
                     <input type="text" name="nomDoc" placeholder="Nom de la carpeta" required
@@ -67,7 +67,7 @@
                     <div class="flex justify-end gap-2">
                         <button type="button" id="btn-cancelar-carpeta"
                             class="cursor-pointer rounded-[30px] bg-bone px-5 py-2 text-deep-mocha">Cancel·lar</button>
-                        <button type="submit"
+                        <button type="submit" name="enviarCarpeta"
                             class="cursor-pointer rounded-[30px] bg-deep-mocha px-5 py-2 text-parchment">Crear</button>
                     </div>
                 </form>
