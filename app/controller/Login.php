@@ -26,15 +26,16 @@ $Service = new UsuariService();
  
     // Mostrar errors o processar
     if (empty($errors)) {
-        // 
+    
         try {
             $passUser = $Service->getUseremail($correu);
                //CONTRASENYA COMPROVAR  
             if ($Service->passVerify($correu,$pass)){
                   if (session_status() === PHP_SESSION_NONE){
-                session_start();
+                    session_start();
 
                   }
+                  $_SESSION['id_user']= $passUser['id_usuari'];
                   $_SESSION['nom'] = $passUser['nom'];
                   $_SESSION['email'] = $passUser['email'];
             header("Location: http://localhost/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");

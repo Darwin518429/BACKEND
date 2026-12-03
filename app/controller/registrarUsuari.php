@@ -1,9 +1,10 @@
 <?php
 require_once __DIR__ . "/../service/UsuariService.php";
 require_once __DIR__ . "/../model/Entity/UsuariModel.php";
-//COMPROVAR SI EL BOTON SUBMIT I SI ES POST 
-if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
 
+//COMPROVAR SI EL BOTON SUBMIT I SI ES POST 
+
+if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
 
     $correu = $_POST['mail'] ?? '';
     $nom = $_POST['nom'] ?? '' ;
@@ -12,12 +13,12 @@ if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
     $pass2 = $_POST['pass_2'] ?? '';
 
     $errors = [];
-
+// COMPROVAR SI ESTA BUIT
+   
    comprovarBuit($nom,"Nom obligatori",$errors);
    nomCog($nom,"Error format incorrecte Minim 3 Lletres",$errors);
    comprovarBuit($cognom,"Cognom obligatori",$errors);
    nomCog($cognom,"Error format incorrecte Minim 3 Lletres",$errors);
-
 
     // Camp obligatori email 
    comprovarBuit($correu,"Es obligatori posar el correu",$errors);
@@ -41,17 +42,16 @@ if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
         $Service= new UsuariService();
         $Usuari = new Usuari(0,$nom,$cognom,$correu,$pass);
 
-        $Service->registrarUsuari($Usuari);
+       $Usuarid = $Service->registrarUsuari($Usuari);
        // session_start();
         if (session_status() === PHP_SESSION_NONE) session_start();
-
+        $_SESSION['id_user'] = $Usuarid;
         $_SESSION['nom'] = $nom;
         $_SESSION['cognom'] = $cognom;
         $_SESSION['correu'] = $correu;
-
+        
         header("Location: http://localhost/Practicas/Backend/pt04_Darwin_Biag/app/view/pagines/home.php");
         exit;
-        
        }
        
         catch(Exception $e ){

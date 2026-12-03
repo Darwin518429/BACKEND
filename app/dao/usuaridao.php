@@ -13,7 +13,7 @@ class UsuariDAO
         string $cognom,
         string $email,
         string $pass
-    ):bool {
+    ):int {
 
 
         //CREAR LA CONSULTA  CON PREPARED STATMENT 
@@ -23,13 +23,15 @@ class UsuariDAO
 
         //ejecutar consulta 
         $timestamp = time();
-        return $consulta->execute([
+         $consulta->execute([
             'nom' => $nom,
             'cognom' => $cognom,
             'email' => $email,
             'pass' => $pass,
             'temps' => $timestamp
         ]);
+        //RETORNA ID INCREMENTAL
+         return (int) $this->PDO->lastInsertId();
     }
 
 function getUser(string $email){
