@@ -11,11 +11,11 @@
 </head>
 
 <body>
-  <?php 
-$url = "/Practicas/Backend/pt04_Darwin_Biag/app/controller/registrarUsuari.php";
-$valor = "Registrar";
-include __DIR__ . "/../layout/headersigup.php";
-?>
+    <?php
+    $url = "/Practicas/Backend/pt04_Darwin_Biag/app/controller/registrarUsuari.php";
+    $valor = "Registrar";
+    include __DIR__ . "/../layout/headersigup.php";
+    ?>
     <main>
         <div class="juntarPanel_img">
             <form class="form_Registrar" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="post">
@@ -24,15 +24,24 @@ include __DIR__ . "/../layout/headersigup.php";
                 <div class="juntarCamps  ">
                     <label for="email">Email</label>
                     <input id="email" name="emailLog" type="email" value="<?php echo htmlspecialchars($_POST['emailLog'] ?? ''); ?>">
+
+                    <?php if (isset($errors['mail'])): ?>
+                        <p class="error"><?php echo htmlspecialchars($errors['mail']) ?></p>
+                    <?php endif; ?>
                 </div>
+
                 <div class="juntarCamps">
                     <label for="pass">Contrasenya</label>
                     <input class="campslog" name="passLog" value="<?php echo htmlspecialchars($_POST['passLog'] ?? ''); ?>" id="pass" type="password">
-
+                    <?php if (isset($errors['pass'])): ?>
+                        <p class="pass"><?php echo htmlspecialchars($errors['pass']) ?></p>
+                    <?php endif; ?>
                 </div>
 
+                <?php if (isset($errors['general'])): ?>
+                    <p class="pass"><?php echo htmlspecialchars($errors['general']) ?></p>
+                <?php endif; ?>
                 <a href="#"> Heu oblidat la contrasenya?</a>
-
 
 
 
@@ -45,18 +54,9 @@ include __DIR__ . "/../layout/headersigup.php";
                 </div>
                 <button class="botons" type="submit">Google</button>
                 <button class="botons" type="submit">Git hub</button>
-                
 
-                    <?php if (!empty($errors)): ?>
-                       <br/> 
-                        <ul style="background-color: red;">
-                    
-                            <?php foreach ($errors as $error): ?>
-                                <li><?php echo htmlspecialchars($error) ?></li>
-                            <?php endforeach; ?>
 
-                        </ul>
-                    <?php endif; ?>
+
             </form>
 
 
@@ -67,7 +67,7 @@ include __DIR__ . "/../layout/headersigup.php";
                 <picture>
                     <!-- ATRIBUT PER CONTROLAER TAMANY media="(max-width:480px)"-->
                     <source srcset="/Practicas/Backend/pt04_Darwin_Biag/public/img/login/login.png">
-                    
+
                     <!-- IMATGE PRINCIPAL  GRAN -->
                     <img class="imatge" src="/Practicas/Backend/pt04_Darwin_Biag/public/img/login/login.webp" alt="WEBP FORMAT ICONE LLAPIS">
                 </picture>

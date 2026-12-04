@@ -11,40 +11,39 @@ $Service = new UsuariService();
 
     $errors = [];
 
-    // Camp obligatori email 
-    comprovarBuit($correu, "Es obligatori posar el correu", $errors);
-
-    // Validar email si no te el format s'executa la condicional 
-    if (!filter_var($correu, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = "L'email no és vàlid.";
-    }
-
-    //CONTRASENYA
-
-    comprovarBuit($pass, "Es obligatori posar la contrasenya ", $errors);
-
  
+// EMAIL
+if (empty(trim($correu))) {
+    $errors['mail'] = "Es obligatori posar el correu";
+} elseif (!filter_var($correu, FILTER_VALIDATE_EMAIL)) {
+    $errors['mail'] = "L'email no és vàlid";
+}
+
+// CONTRASENYA
+if (empty($pass)) {
+    $errors['pass'] = "Es obligatori posar la contrasenya";
+} elseif (strlen($pass) < 8) {
+    $errors['pass'] = "Mínim 8 caràcters";
+}
+
+
     // Mostrar errors o processar
     if (empty($errors)) {
     
         try {
-            $passUser = $Service->getUseremail($correu);
+            $User = $Service->getUseremail($correu);
                //CONTRASENYA COMPROVAR  
             if ($Service->passVerify($correu,$pass)){
-                  if (session_status() === PHP_SESSION_NONE){
-                    session_start();
-
-                  }
-                  $_SESSION['id_user']= $passUser['id_usuari'];
-                  $_SESSION['nom'] = $passUser['nom'];
-                  $_SESSION['email'] = $passUser['email'];
+                startSession();
+                startSessionByUserId($User['id_usuari'],$User['nom'],$User['email']);
+                  
             header("Location: http://localhost/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
             exit;
             };
 
           
         } catch (Exception $e) {
-            $errors[] = $e->getMessage();
+            $errors["general"] = $e->getMessage();
         }
     }
 } 

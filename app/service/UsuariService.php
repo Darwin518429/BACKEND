@@ -35,16 +35,21 @@ function getUseremail(string $email ){
     $usuari = $this->usuariDAO->getuser($email);
 
     if ($usuari === null ) {throw new Exception("Error no s'ha pogut completar el process");}
-
+   //ESBORRAR LA PASSWORD
+    unset($usuari['password']);
     return $usuari;
 }
 
-function passVerify( string $correu, string $pass){
- $usuari = $this->usuariDAO->getuser($correu);
-if ($usuari === null ) {throw new Exception("Error sobre la contrasenya");}
 
- // VERIFICAR CONTRASENYA
- return password_verify($pass, $usuari["password"]) ? true : throw new Exception("Error en la contrasenya");  
+function passVerify( string $correu, string $pass){
+    $usuari = $this->usuariDAO->getUser($correu);
+
+    if ($usuari === null || !password_verify($pass, $usuari['password'])) {
+        throw new Exception("Error no s'ha pogut completar el process");
+    }
+
+    unset($usuari['password']);   // fuera el hash
+    return $usuari;                
 }
 
 }

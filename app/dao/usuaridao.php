@@ -45,4 +45,7 @@ function getUser(string $email){
     return  $consulta->fetch(PDO::FETCH_ASSOC) ?: null;
 
     }
+
+
+    
 }
