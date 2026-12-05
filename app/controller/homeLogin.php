@@ -1,20 +1,32 @@
 <?php
 require __DIR__ . "/../service/UsuariService.php";
-session_start();
+require __DIR__ . "/session.php";
+startSession();
 if (!isset($_SESSION['email'])) {
-    header("Location: http://localhost/Practicas/Backend/pt04_Darwin_Biag/app/view/pagines/signIn.php");
+    header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/registrarUsuari.php");
     exit;
 }else{
+
+
+
+try{
 
 $service = new UsuariService();
 
 $usuari = $service->getUseremail($_SESSION['email']);
-
 if ($usuari === null) {
-    session_destroy();
-    header("Location:  http://localhost/Practicas/Backend/pt04_Darwin_Biag/app/view/pagines/signIn.php");
+    logout();
+    header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/Login.php");
     exit;
 }
+
+}
+catch(Exception $e){
+header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/Login.php");
+    exit;
+}
+
+
 
 
 

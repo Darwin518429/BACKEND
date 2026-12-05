@@ -1,28 +1,13 @@
 <?php
-session_start();
-
-// Solo aceptar POST
+require_once __DIR__ . "/session.php";
+// SI S'ACCEDEIX PER GET  REDIRIGEIX
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: Login.php");
+    header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
     exit;
 }
 
-// BUIDAR VARIABLES
-$_SESSION = [];
+logout();   // Tancar sessio
 
-// Borrar la cookie de sesión
-/*if (ini_get("session.use_cookies")) {
-    $params = session_get_cookie_params();
-    setcookie(session_name(), '', time() - 42000,
-        $params["path"], $params["domain"],
-        $params["secure"], $params["httponly"]
-    );
-}
-*/
-// TANCAR LA SESSIO 
-session_destroy();
-
-// Redirigir al login
-header("Location: Login.php");
+// Redirigir 
+header("Location: http://localhost/Practicas/Backend/pt04_Darwin_Biag/app/controller/login.php");
 exit;
-?>

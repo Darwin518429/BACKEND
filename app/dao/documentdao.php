@@ -25,14 +25,31 @@ class docDAO
         return (int) $this->PDO->lastInsertId();
     }
 
-    function getDoc(string $titol)
-    {
-        $consulta = $this->PDO->prepare(
-            "SELECT * FROM  document  WHERE titol = :titol"
+
+     function getDocById(int $idDoc, int $idUsuari): ?array{
+        $stmt = $this->PDO->prepare(
+            "SELECT * FROM document WHERE id_document = :id AND id_usuari = :usuari"
         );
+        $stmt->execute([':id' => $idDoc, ':usuari' => $idUsuari]);
 
-        $consulta->execute(['titol' => $titol]);
-
-        return  $consulta->fetch(PDO::FETCH_ASSOC) ?: null;
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
     }
+
+public function insertContingut(string $titol, string $txt, int $id_user, int $id_doc)
+{
+    $stmt = $this->PDO->prepare(
+        "UPDATE document
+         SET titol = :titol, contingut = :contingut
+         WHERE id_document = :id AND id_usuari = :usuari"
+    );
+
+    $stmt->execute([
+        ':titol'     => $titol,
+        ':contingut' => $txt,
+        ':usuari'    => $id_user,
+        ':id'        => $id_doc,
+    ]);
+
+   // return $stmt->rowCount() > 0;
+}
 }

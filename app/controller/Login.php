@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . "/../service/UsuariService.php";
 require_once __DIR__ . "/../model/Entity/UsuariModel.php";
+require_once __DIR__ . "/session.php";
 //COMPROVAR SI EL BOTON SUBMIT I SI ES POST 
 
 if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {

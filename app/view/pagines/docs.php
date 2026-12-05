@@ -1,3 +1,7 @@
+<?php
+/** @var array $doc */
+/** @var string $titol */
+?>
 <!DOCTYPE html>
 <html lang="ca">
 
@@ -9,9 +13,10 @@
 
     <!-- Tailwind CSS 4 CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
+    <script defer src="/Practicas/Backend/pt04_Darwin_Biag/public/js/editor.js"></script>
     <!-- CSS global -->
     <link href="/Practicas/Backend/pt04_Darwin_Biag/public/css/global.css" rel="stylesheet">
+
 </head>
 
 <body>
@@ -43,8 +48,7 @@
 
                 <button
                     class="mb-5 w-full rounded-xl bg-[var(--color-deep-mocha)] px-4 py-3 text-[var(--color-parchment)] transition hover:opacity-80"
-                    type="button"
-                >
+                    type="button">
                     + Document nou
                 </button>
 
@@ -67,8 +71,15 @@
 
             </aside>
 
-            <!-- Editor -->
-            <section class="min-w-0 overflow-hidden rounded-2xl border border-[var(--color-deep-mocha)]/15 bg-white shadow-sm">
+            <!-- Editor: TOT dins del form perquè s'enviï títol, contingut i id -->
+            <form id="form-doc" method="POST" action=""
+                class="min-w-0 overflow-hidden rounded-2xl border border-[var(--color-deep-mocha)]/15 bg-white shadow-sm">
+
+                <!-- Id del document (per saber quin actualitzar) -->
+                <input type="hidden" name="id" value="<?php echo (int)$doc['id_document'] ?>">
+
+                <!-- Camp ocult per al contingut: més endavant el JS hi copiarà l'HTML del div -->
+                <input type="hidden" name="textEdit" id="textEdit">
 
                 <!-- Capçalera -->
                 <div class="flex flex-col gap-4 border-b border-[var(--color-deep-mocha)]/15 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -77,23 +88,21 @@
                         class="min-w-0 flex-1 rounded-lg border border-transparent bg-transparent px-3 py-2 text-xl font-semibold outline-none transition focus:border-[var(--color-deep-mocha)]/30 focus:bg-[var(--color-parchment)]"
                         type="text"
                         name="nom"
-                        value="Document sense títol"
+                        value="<?php echo  htmlspecialchars($titol ?? $doc['titol'] ?? '') ?>"
                         aria-label="Nom del document"
-                    >
+                        required>
 
                     <div class="flex flex-wrap gap-2">
 
                         <button
                             class="rounded-xl border border-[var(--color-deep-mocha)]/30 px-4 py-2 transition hover:bg-[var(--color-parchment)]"
-                            type="button"
-                        >
+                            type="button">
                             Descarregar
                         </button>
 
                         <button
                             class="rounded-xl bg-[var(--color-deep-mocha)] px-5 py-2 text-[var(--color-parchment)] transition hover:opacity-80"
-                            type="button"
-                        >
+                            type="submit" name="btn-desar">
                             Desar
                         </button>
 
@@ -101,46 +110,47 @@
 
                 </div>
 
-                <!-- Barra d'eines -->
+
+                <!-- Barra d'eines (data-cmd: ordre que aplicarà el JS més endavant) -->
                 <div class="flex flex-wrap items-center gap-2 border-b border-[var(--color-deep-mocha)]/15 bg-[var(--color-parchment)] p-3"
                     aria-label="Barra d'eines">
 
                     <button class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 transition hover:bg-[var(--color-bone)]"
-                        type="button" title="Negreta">
+                        type="button" title="Negreta" data-cmd="bold">
                         <strong>N</strong>
                     </button>
 
                     <button class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 transition hover:bg-[var(--color-bone)]"
-                        type="button" title="Cursiva">
+                        type="button" title="Cursiva" data-cmd="italic">
                         <em>C</em>
                     </button>
 
                     <button class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 transition hover:bg-[var(--color-bone)]"
-                        type="button" title="Subratllat">
+                        type="button" title="Subratllat" data-cmd="underline">
                         <u>S</u>
                     </button>
 
                     <span class="mx-1 h-7 w-px bg-[var(--color-deep-mocha)]/20"></span>
 
                     <button class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 transition hover:bg-[var(--color-bone)]"
-                        type="button" title="Alinear a l'esquerra">
+                        type="button" title="Alinear a l'esquerra" data-cmd="justifyLeft">
                         ☰
                     </button>
 
                     <button class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 transition hover:bg-[var(--color-bone)]"
-                        type="button" title="Llista">
+                        type="button" title="Llista" data-cmd="insertUnorderedList">
                         ☷
                     </button>
 
                     <span class="mx-1 h-7 w-px bg-[var(--color-deep-mocha)]/20"></span>
 
                     <button class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 transition hover:bg-[var(--color-bone)]"
-                        type="button" title="Desfer">
+                        type="button" title="Desfer" data-cmd="undo">
                         ↶
                     </button>
 
                     <button class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 transition hover:bg-[var(--color-bone)]"
-                        type="button" title="Refer">
+                        type="button" title="Refer" data-cmd="redo">
                         ↷
                     </button>
 
@@ -148,30 +158,24 @@
 
                 <!-- Zona d'escriptura -->
                 <div class="bg-[var(--color-bone)]/50 p-4 sm:p-8">
-
-                    <textarea
-                        class="mx-auto block min-h-[550px] w-full max-w-4xl resize-y bg-white p-8 text-base leading-8 text-[var(--color-deep-mocha)] shadow-sm outline-none sm:p-12"
-                        name="contingut"
-                        placeholder="Comença a escriure aquí..."
-                        aria-label="Contingut del document"
-                    >El meu primer document
-
-Aquest és un exemple de com es veurà l'àrea d'escriptura del teu editor.
-
-Pots escriure aquí el contingut dels teus documents i utilitzar la barra d'eines superior per a les accions d'edició.</textarea>
-
+                    <div id="editor" contenteditable="true"
+                    name="textEdit"
+                        data-placeholder="Comença a escriure aquí..."
+                        class="mx-auto block min-h-[550px] w-full max-w-4xl bg-white p-8 text-base leading-8 text-[var(--color-deep-mocha)] shadow-sm outline-none sm:p-12">
+                        <?php 
+                        /** @var array $doc */
+                        /** @var string $titol */
+                        echo htmlspecialchars($doc['contingut']) ?? '' ?>
+                    </div>
                 </div>
 
                 <!-- Informació -->
                 <div class="flex justify-between gap-4 border-t border-[var(--color-deep-mocha)]/15 px-5 py-3 text-xs opacity-60">
-
                     <span>Document de text</span>
-
-                    <span>Sense desar</span>
-
+                    <span>Document</span>
                 </div>
 
-            </section>
+            </form>
 
         </div>
 
@@ -180,6 +184,7 @@ Pots escriure aquí el contingut dels teus documents i utilitzar la barra d'eine
     <footer>
         WinDocs · Editor de text
     </footer>
+
 
 </body>
 </html>

@@ -31,7 +31,7 @@
 
             <dialog id="modal-crear"
                 class="fixed inset-0 m-auto h-fit min-w-85 rounded-[30px] border-2 border-bone bg-parchment p-6 text-deep-mocha backdrop:bg-deep-mocha/50">
-                <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" class="flex flex-col gap-4">
+                <form method="post" action="/Practicas/Backend/pt04_Darwin_Biag/app/controller/createdocuments.php" class="flex flex-col gap-4">
                     <h2 class="text-2xl">Nou document</h2>
 
                     <input type="text" name="nomDoc" placeholder="Nom del document" required

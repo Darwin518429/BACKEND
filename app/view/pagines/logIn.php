@@ -41,9 +41,8 @@
                 <?php if (isset($errors['general'])): ?>
                     <p class="pass"><?php echo htmlspecialchars($errors['general']) ?></p>
                 <?php endif; ?>
+                
                 <a href="#"> Heu oblidat la contrasenya?</a>
-
-
 
                 <button class="botons" name='btn-enviar' type="submit">Iniciar</button>
 
@@ -54,9 +53,6 @@
                 </div>
                 <button class="botons" type="submit">Google</button>
                 <button class="botons" type="submit">Git hub</button>
-
-
-
             </form>
 
 
