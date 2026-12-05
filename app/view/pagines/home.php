@@ -46,56 +46,61 @@
                 </form>
             </dialog>
 
-            <button id="btn-carpeta" class="btn-crear"> Crear
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
-                    <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
-                    <path d="M14 22h36v8H14z" />
-                    <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
-                </svg>
-            </button>
-
-
-            <dialog id="modal-crear-carpeta"
-                class="fixed inset-0 m-auto h-fit min-w-85 rounded-[30px] border-2 border-bone bg-parchment p-6 text-deep-mocha backdrop:bg-deep-mocha/50">
-                <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" class="flex flex-col gap-4">
-                    <h2 class="text-2xl">Nova carpeta</h2>
-
-                    <input type="text" name="nomDoc" placeholder="Nom de la carpeta" required
-                        class="rounded-[30px] bg-bone px-4 py-3 outline-none focus:outline-2 focus:outline-deep-mocha">
-
-                    <div class="flex justify-end gap-2">
-                        <button type="button" id="btn-cancelar-carpeta"
-                            class="cursor-pointer rounded-[30px] bg-bone px-5 py-2 text-deep-mocha">Cancel·lar</button>
-                        <button type="submit" name="enviarCarpeta"
-                            class="cursor-pointer rounded-[30px] bg-deep-mocha px-5 py-2 text-parchment">Crear</button>
-                    </div>
-                </form>
-            </dialog>
         </div>
 
 
 
 
         <div class="contenidor_ext">
-            <header class="barraInterior">
-                <h3>Inici</h3>
-                <div class="grupbts">
-                    <input type="text">
-                    <button>
-                        <svg id="lupa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB"
-                            stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="38" cy="26" r="18" />
-                            <circle cx="38" cy="26" r="12" fill="none" />
-                            <path d="M25 39L8 56" fill="none" stroke-width="6" />
-                            <path d="M25 39L8 56" fill="none" stroke="#F4F0EB" stroke-width="2" />
-                        </svg>
-                    </button>
-                </div>
 
+<header class="barraInterior">
 
-            </header>
+    <div class="flex flex-wrap items-center gap-6">
+        <h3>Inici</h3>
 
+        <!-- Paginació -->
+        <nav class="flex items-center gap-1.5" aria-label="Paginació">
+            <span class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] opacity-35 pointer-events-none">‹</span>
+
+            <a href="#" aria-current="page"
+               class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-bone)] px-2.5 font-bold text-[var(--color-deep-mocha)] no-underline outline-2 outline-[var(--color-parchment)]">1</a>
+
+            <a href="#"
+               class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">2</a>
+
+            <a href="#"
+               class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">3</a>
+
+            <a href="#" aria-label="Pàgina següent"
+               class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">›</a>
+        </nav>
+
+        <!-- Separador -->
+        <span class="hidden h-6 w-px bg-[var(--color-parchment)] opacity-30 md:block"></span>
+
+        <!-- Documents per pàgina -->
+        <div class="flex items-center gap-1.5">
+            <span class="mr-1 text-sm text-[var(--color-parchment)] opacity-85">Mostrar</span>
+
+            <a href="#"
+               class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">6</a>
+
+            <a href="#" aria-current="true"
+               class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-bone)] px-2.5 font-bold text-[var(--color-deep-mocha)] no-underline outline-2 outline-[var(--color-parchment)]">12</a>
+
+            <a href="#"
+               class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">24</a>
+        </div>
+    </div>
+
+    <div class="grupbts">
+        <input type="text">
+        <button>
+            <!-- tu svg de la lupa -->
+        </button>
+    </div>
+
+</header>
             <div id="scroll">
                 <div class="ordenarGrid">
                     <!-- TARJETAS  EQUIVALE COMO UN IF Y ELSE -->
