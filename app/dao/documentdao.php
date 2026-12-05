@@ -62,4 +62,46 @@ public function insertContingut(string $titol, string $txt, int $id_user, int $i
 
    // return $stmt->rowCount() > 0;
 }
+
+
+
+
+function numeroTotal():int{
+
+//CONSULTA CON PREPARED STATMENT 
+    $consulta = $this->PDO->prepare(
+        "SELECT  COUNT(*) FROM document"
+    );
+   
+//ejecutar consulta devuelve un booleano
+$consulta->execute();
+//RETORNAR DIRECTAMENT EL VLAOR 
+return $consulta->fetchColumn();
+}
+
+function postPerpage(int $limit,int $salt,int $id_user){
+
+try{   
+//CONSULTA CON PREPARED STATMENT 
+    $consulta = $this->PDO->prepare(
+        "SELECT * FROM document WHERE id_usuari = :user  ORDER BY titol ASC LIMIT :salt , :limitar "
+    );
+    
+  // AGAFAR ELS PARAMETRES DE LA CONSULTA I ESPECIFICAR EL TIPUS ABANS DE EXECUTAR LA CONSULTA
+$consulta->bindValue(':limitar', $limit, PDO::PARAM_INT);
+$consulta->bindValue(':salt', $salt, PDO::PARAM_INT);
+$consulta->bindValue(':user', $id_user, PDO::PARAM_INT);
+$consulta->execute();
+
+return $consulta->fetchAll(PDO::FETCH_ASSOC);
+}
+
+//Exepcion
+catch(PDOException $e ){
+echo "<script>console.log({$e})</script>";
+return [];
+}
+
+
+}
 }

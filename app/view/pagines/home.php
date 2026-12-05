@@ -1,3 +1,41 @@
+<?php
+
+/** @var array $docs */
+/** @var int $napages*/
+/** @var int $nPages */
+/** @var string   $contingut_Pagina*/
+
+$base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
+
+/*      LO DE ANTES PAR AMOSTRAR TODO 
+  <?php if (empty($docs)): ?>
+                        <p>No tens documents.</p>
+                   
+                        
+                   
+                   
+                        <?php else: ?>
+                        <!-- Le pides un foreach  -->
+                        <?php foreach ($docs as $doc): ?>
+                            <!-- tarjeta -->
+                            <a class="tarjeta" href="/Practicas/Backend/pt04_Darwin_Biag/app/controller/documents.php?id=<?php echo  (int)$doc['id_document'] ?>">
+                                <div class="tarjeta-icona">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
+                                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M8 16h28v44H8z" />
+                                        <path d="M14 12h28v44H14z" />
+                                        <path d="M20 8h22l12 12v36H20z" />
+                                        <path d="M42 8v12h12" fill="none" />
+                                        <path d="M26 30h20M26 36h20M26 42h20M26 48h20" fill="none" />
+                                    </svg>
+                                </div>
+                                <div class="tarjeta-nom"><?php echo  htmlspecialchars($doc['titol'] !== '' ? $doc['titol'] : 'Document sense títol') ?>
+                                </div>
+                            </a>
+                        <?php endforeach; ?>
+                    <?php endif; ?>*/
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -53,87 +91,99 @@
 
         <div class="contenidor_ext">
 
-<header class="barraInterior">
+            <header class="barraInterior">
 
-    <div class="flex flex-wrap items-center gap-6">
-        <h3>Inici</h3>
+                <div class="flex flex-wrap items-center gap-6">
+                    <h3>Inici</h3>
 
-        <!-- Paginació -->
-        <nav class="flex items-center gap-1.5" aria-label="Paginació">
-            <span class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] opacity-35 pointer-events-none">‹</span>
+                    <!-- Paginació -->
+                    <nav class="flex items-center gap-1.5" aria-label="Paginació">
+                        <?php if ($npage > 1): ?>
+                            <a href="<?= $base ?>?numPag=<?= $npage - 1 ?>&limit=<?= $quantitatPagina ?>"
+                                aria-label="Pàgina següent"
+                                class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">Anterior</a>
+                        <?php endif; ?>
 
-            <a href="#" aria-current="page"
-               class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-bone)] px-2.5 font-bold text-[var(--color-deep-mocha)] no-underline outline-2 outline-[var(--color-parchment)]">1</a>
+                        <?php for ($i = 1; $i <= $nPages; $i++): ?>
 
-            <a href="#"
-               class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">2</a>
+<a href="<?= $base ?>?numPag=<?= $i ?>&limit=<?= $quantitatPagina ?>"
+    <?= $i === (int)$npage ? 'aria-current="page"' : '' ?>
+    aria-label="Pàgina <?= $i ?>"
+    class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95
+           aria-[current=page]:bg-transparent aria-[current=page]:text-[var(--color-parchment)] aria-[current=page]:font-bold aria-[current=page]:ring-2 aria-[current=page]:ring-[var(--color-parchment)] aria-[current=page]:pointer-events-none"><?= $i ?></a>
 
-            <a href="#"
-               class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">3</a>
+                        <?php endfor; ?>
 
-            <a href="#" aria-label="Pàgina següent"
-               class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">›</a>
-        </nav>
+                        <?php if ($npage < $nPages): ?>
+                            <a
 
-        <!-- Separador -->
-        <span class="hidden h-6 w-px bg-[var(--color-parchment)] opacity-30 md:block"></span>
+                                aria-label="Pàgina següent"
+                                class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95"
+                                href="<?= $base ?>?numPag=<?= $npage + 1 ?>&limit=<?= $quantitatPagina ?>">Següent</a>
+                        <?php endif; ?>
+                    </nav>
 
-        <!-- Documents per pàgina -->
-        <div class="flex items-center gap-1.5">
-            <span class="mr-1 text-sm text-[var(--color-parchment)] opacity-85">Mostrar</span>
+                    <!-- Separador -->
+                    <span class="hidden h-6 w-px bg-[var(--color-parchment)] opacity-30 md:block"></span>
 
-            <a href="#"
-               class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">6</a>
+                    <!-- Documents per pàgina -->
+                    <div class="flex items-center gap-1.5">
+                        <span class="mr-1 text-sm text-[var(--color-parchment)] opacity-85">Mostrar</span>
 
-            <a href="#" aria-current="true"
-               class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-bone)] px-2.5 font-bold text-[var(--color-deep-mocha)] no-underline outline-2 outline-[var(--color-parchment)]">12</a>
+                    </div>
 
-            <a href="#"
-               class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">24</a>
-        </div>
-    </div>
+                    <form action="<?= htmlspecialchars($base) ?>" method="get" class="flex items-center gap-2">
+                        <input type="hidden" name="numPag" value="1">
 
-    <div class="grupbts">
-        <input type="text">
-        <button>
-            <!-- tu svg de la lupa -->
-        </button>
-    </div>
+                        <label for="limit" class="text-sm text-[var(--color-parchment)] opacity-85">
+                            Resultats:
+                        </label>
 
-</header>
+                        <div class="relative">
+                            <select id="limit" name="limit" onchange="this.form.submit()"
+                                class="h-9 cursor-pointer appearance-none rounded-[10px] bg-[var(--color-parchment)] pl-3 pr-8 font-medium text-[var(--color-deep-mocha)] outline-none transition hover:bg-[var(--color-bone)] focus:outline-2 focus:outline-[var(--color-bone)]">
+                                <?php foreach ([5, 10, 50] as $opt): ?>
+                                    <option value="<?= $opt ?>" <?= (int)$quantitatPagina === $opt ? 'selected' : '' ?>><?= $opt ?></option>
+                                <?php endforeach; ?>
+                            </select>
+
+                            <!-- Fletxa del select -->
+                            <svg class="pointer-events-none absolute right-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-[var(--color-deep-mocha)]"
+                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 8" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 1.5l5 5 5-5" />
+                            </svg>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="grupbts">
+                    <input type="text">
+                    <button>
+                        <!-- tu svg de la lupa -->
+                    </button>
+                </div>
+
+            </header>
             <div id="scroll">
                 <div class="ordenarGrid">
                     <!-- TARJETAS  EQUIVALE COMO UN IF Y ELSE -->
-                    <?php if (empty($docs)): ?>
-                        <p>No tens documents.</p>
-                    <?php else: ?>
-                        <!-- Le pides un foreach  -->
-                        <?php foreach ($docs as $doc): ?>
-                        <!-- tarjeta -->
-                         <a class="tarjeta" href="/Practicas/Backend/pt04_Darwin_Biag/app/controller/documents.php?id=<?php echo  (int)$doc['id_document'] ?>">
-                        <div class="tarjeta-icona">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M8 16h28v44H8z" />
-                                <path d="M14 12h28v44H14z" />
-                                <path d="M20 8h22l12 12v36H20z" />
-                                <path d="M42 8v12h12" fill="none" />
-                                <path d="M26 30h20M26 36h20M26 42h20M26 48h20" fill="none" />
-                            </svg>
-                        </div>
-                        <div class="tarjeta-nom"><?php echo  htmlspecialchars($doc['titol'] !== '' ? $doc['titol'] : 'Document sense títol') ?>
-                    </div>
-</a>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
-
-
-
-
-
-
-
-
+                    <?php foreach ($docs as $doc): ?>
+                        <a class='tarjeta' href='/Practicas/Backend/pt04_Darwin_Biag/app/controller/documents.php?id=<?php echo  (int)$doc['id_document'] ?>'>
+                            <div class='tarjeta-icona'>
+                                <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='#F4F0EB' stroke='#000'
+                                    stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
+                                    <path d='M8 16h28v44H8z' />
+                                    <path d='M14 12h28v44H14z' />
+                                    <path d='M20 8h22l12 12v36H20z' />
+                                    <path d='M42 8v12h12' fill='none' />
+                                    <path d='M26 30h20M26 36h20M26 42h20M26 48h20' fill='none' />
+                                </svg>
+                            </div>
+                            <div class='tarjeta-nom'><?php echo  htmlspecialchars($doc['titol'] !== '' ? $doc['titol'] : 'Document sense títol') ?>
+                            </div>
+                        </a>
+                    <?php endforeach; ?>
                 </div>
 
 
