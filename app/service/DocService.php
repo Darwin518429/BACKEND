@@ -47,6 +47,12 @@ public function insertContent(string $titol, string $txt, int $id_user,int $id_d
 //COMPROVACIONS
 $this->dao->insertContingut($titol,$txt,$id_user,$id_doc);
 }
+
+public function getAllDocs(int $id){
+//COMROVACIONS
+ return $this->dao->getAllDocByUser($id);    
+}
+
 }
 
 

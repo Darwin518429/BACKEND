@@ -1,5 +1,5 @@
-                    <div class="tarjeta">
-                        <div class="tarjeta-icona">
+<div class="tarjeta">
+<div class="tarjeta-icona">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
                                 stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M8 16h28v44H8z" />
@@ -10,4 +10,4 @@
                             </svg>
                         </div>
                         <div class="tarjeta-nom">NOM</div>
-                    </div>
+</div>

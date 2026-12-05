@@ -35,6 +35,16 @@ class docDAO
         return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
     }
 
+
+public function getAllDocByUser(int $idUsuari){
+            $stmt = $this->PDO->prepare(
+            "SELECT * FROM document WHERE id_usuari = :usuari"
+        );
+        $stmt->execute([':usuari' => $idUsuari]);
+        // RETORNARA UA BIDIMENSIONAL CADA RRAY ES ASOSSIATIU
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+}
+
 public function insertContingut(string $titol, string $txt, int $id_user, int $id_doc)
 {
     $stmt = $this->PDO->prepare(
