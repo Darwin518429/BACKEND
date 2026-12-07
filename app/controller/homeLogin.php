@@ -24,16 +24,10 @@ $doc = new docService();
 $usuari = $service->getUseremail($_SESSION['email']);
 
 
-
-if ($usuari === null) {
-    logout();
-    header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/Login.php");
-    exit;
-}
-
-//limits
+//limits de la paginacio 
 $numeros = [5, 10, 50];
 $perDefecte = 5;
+
 // MIRA SI TE UN ATIBRBUT A LA URL I SI EN EL URL HI HA UN NUMERO QUE SURTEN EN LA LLISTA
 if (isset($_GET["limit"]) && in_array((int)$_GET["limit"], $numeros)) {
     $quantitatPagina = (int)$_GET["limit"];
@@ -68,8 +62,11 @@ $nperdefecte = ($npage - 1) *  $quantitatPagina;
 $docs = $doc->perPagina($quantitatPagina,$salt,$_SESSION["id_user"]);
 }
 catch(Exception $e){
- echo $e->getMessage();
-    exit;
+    error_log($e->getMessage());          // el detalle va al log
+    $error  = "No s'han pogut carregar els documents";
+    $docs   = [];                         // la vista no se rompe
+    $nPages = 1;
+    $npage  = 1;
 }
 
 

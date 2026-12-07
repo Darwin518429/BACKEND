@@ -81,7 +81,7 @@ return $consulta->fetchColumn();
 
 function postPerpage(int $limit,int $salt,int $id_user){
 
-try{   
+
 //CONSULTA CON PREPARED STATMENT 
     $consulta = $this->PDO->prepare(
         "SELECT * FROM document WHERE id_usuari = :user  ORDER BY titol ASC LIMIT :salt , :limitar "
@@ -96,12 +96,8 @@ $consulta->execute();
 return $consulta->fetchAll(PDO::FETCH_ASSOC);
 }
 
-//Exepcion
-catch(PDOException $e ){
-echo "<script>console.log({$e})</script>";
-return [];
+
 }
 
 
-}
-}
+

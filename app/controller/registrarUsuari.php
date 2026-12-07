@@ -55,7 +55,6 @@ if ($pass !== $pass2) {
         $Usuari = new Usuari(0,$nom,$cognom,$correu,$pass);
 
        $Usuarid = $Service->registrarUsuari($Usuari);
-      
         startSession();
         startSessionByUserId($Usuarid,$nom,$correu);
       

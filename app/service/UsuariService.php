@@ -1,7 +1,7 @@
 <?php
-require __DIR__ . "/../dao/usuaridao.php";
-require __DIR__ . "/../model/Entity/UsuariModel.php";
-require __DIR__ . "/../../config/db-connection.php";
+require_once __DIR__ . "/../dao/usuaridao.php";
+require_once __DIR__ . "/../model/Entity/UsuariModel.php";
+require_once __DIR__ . "/../../config/db-connection.php";
 class UsuariService{
 
 private UsuariDAO $usuariDAO;
@@ -10,12 +10,11 @@ public function __construct() {
         $this->usuariDAO = new UsuariDAO(Connection::createConn());
 }
 
-function registrarUsuari(Usuari $u) {
+function registrarUsuari(Usuari $u):int {
 //SABER SI EXISTEIX EL USUARI AMB EL MATEIX CORREU
 
-$usuari = $this->usuariDAO->getuser($u->getEmail()) ?? null;
-
-    if ($usuari != null && $u->getEmail() === $usuari["email"] ) {
+    //MIRAR SI EXISTEIX 
+    if ($this->usuariDAO->getUser($u->getEmail()) !== null) {
         throw new Exception("Error no s'ha pogut completar el registre.");
     }
 
@@ -31,24 +30,24 @@ $usuari = $this->usuariDAO->getuser($u->getEmail()) ?? null;
     
 }
 
-function getUseremail(string $email ){
+function getUseremail(string $email ):?Usuari{
     $usuari = $this->usuariDAO->getuser($email);
 
     if ($usuari === null ) {throw new Exception("Error no s'ha pogut completar el process");}
    //ESBORRAR LA PASSWORD
-    unset($usuari['password']);
+   $usuari->setPassword(''); 
     return $usuari;
 }
 
 
-function passVerify( string $correu, string $pass){
+function passVerify( string $correu, string $pass):?Usuari{
     $usuari = $this->usuariDAO->getUser($correu);
 
-    if ($usuari === null || !password_verify($pass, $usuari['password'])) {
+    if ($usuari === null || !password_verify($pass, $usuari->getPassword())) {
         throw new Exception("Error no s'ha pogut completar el process");
     }
 
-    unset($usuari['password']);   // fuera el hash
+    $usuari->setPassword('');   // fuera el hash
     return $usuari;                
 }
 

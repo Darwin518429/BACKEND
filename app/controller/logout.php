@@ -9,5 +9,5 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 logout();   // Tancar sessio
 
 // Redirigir 
-header("Location: http://localhost/Practicas/Backend/pt04_Darwin_Biag/app/controller/login.php");
+header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/login.php");
 exit;

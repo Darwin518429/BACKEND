@@ -53,6 +53,32 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
 
     <?php include __DIR__ . "/../layout/header.php"; ?>
     <main>
+        <?php if (!empty($error)): ?>
+    <dialog open
+        class="fixed inset-x-0 top-6 z-50 mx-auto w-fit max-w-md rounded-[20px] border-2 border-red-300 bg-[var(--color-parchment)] p-5 text-[var(--color-deep-mocha)] shadow-lg">
+
+        <div class="flex items-start gap-4">
+            <!-- Icona d'avís -->
+            <svg class="mt-0.5 h-6 w-6 shrink-0 text-red-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4M12 16h.01" />
+            </svg>
+
+            <div class="flex-1">
+                <h2 class="mb-1 font-semibold">S'ha produït un error</h2>
+                <p class="text-sm opacity-80"><?= htmlspecialchars($error) ?></p>
+            </div>
+
+            <!-- Tancar (sense JS) -->
+            <form method="dialog">
+                <button type="submit" aria-label="Tancar"
+                    class="cursor-pointer rounded-lg px-2 py-1 text-lg leading-none transition hover:bg-[var(--color-bone)]">✕</button>
+            </form>
+        </div>
+
+    </dialog>
+<?php endif; ?>
         <div>
             <h3>BENVINGUT <?php echo htmlspecialchars($nomUser  ?? "Error") ?></h1>
         </div>
@@ -168,6 +194,8 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
             <div id="scroll">
                 <div class="ordenarGrid">
                     <!-- TARJETAS  EQUIVALE COMO UN IF Y ELSE -->
+                                    
+                    
                     <?php foreach ($docs as $doc): ?>
                         <a class='tarjeta' href='/Practicas/Backend/pt04_Darwin_Biag/app/controller/documents.php?id=<?php echo  (int)$doc['id_document'] ?>'>
                             <div class='tarjeta-icona'>
