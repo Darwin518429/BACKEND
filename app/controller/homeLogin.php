@@ -1,8 +1,7 @@
 <?php
-require __DIR__ . "/../service/UsuariService.php";
-require __DIR__ . "/session.php";
-require __DIR__ . "/../service/DocService.php";
-require __DIR__ . "/cookies.php";
+require_once  __DIR__ . "/session.php";
+require_once __DIR__ . "/../service/DocService.php";
+require_once __DIR__ . "/cookies.php";
 startSession();
 if (!isset($_SESSION['id_user'])) {
     header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/registrarUsuari.php");
@@ -17,11 +16,11 @@ if (!isset($_SESSION['id_user'])) {
 
 
 try{
-$service = new UsuariService();
+
 $doc = new docService();
 
 /// AIXO ES PER MIRAR SI HA  INICIAR SESSIO SI ESTA BUIT REDIRIGIR LOGIN 
-$usuari = $service->getUseremail($_SESSION['email']);
+
 
 
 //limits de la paginacio 
@@ -43,7 +42,7 @@ if (isset($_GET["limit"]) && in_array((int)$_GET["limit"], $numeros)) {
 
 //MAX y min : Devuelven numero mas  mmmayor o pequeños 
 //Calcular el maxim  de pagines de la paginacio
-$nPages = max(1, (int)ceil($doc->getcountDoc() / $quantitatPagina));
+$nPages = max(1, (int)ceil($doc->getcountDoc($_SESSION["id_user"]) / $quantitatPagina));
 
 //NUMERO DE LA PAGINACIO PER DEFECTE SERA 1 
 $npage  = (int)($_GET["numPag"] ?? 1);
