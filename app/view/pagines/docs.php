@@ -27,7 +27,7 @@
 
         <?php if (!empty($error)): ?>
             <p class="mb-6 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
-                <?= htmlspecialchars($error) ?>
+                <?php echo  htmlspecialchars($error) ?>
             </p>
         <?php endif; ?>
 
@@ -51,7 +51,7 @@
                 class="min-w-0 overflow-hidden rounded-2xl border border-[var(--color-deep-mocha)]/15 bg-white shadow-sm">
 
                 <!-- Id del document (per saber quin actualitzar) -->
-                <input type="hidden" name="id" value="<?= $doc->getIdDocument() ?>">
+                <input type="hidden" name="id" value="<?php echo $doc->getIdDocument() ?>">
 
                 <!-- Camp ocult per al contingut: més endavant el JS hi copiarà l'HTML del div -->
                 <input type="hidden" name="textEdit" id="textEdit">
@@ -65,7 +65,9 @@
                         name="nom"
                         value="<?php echo  htmlspecialchars($doc->getTitol()) ?>"
                         aria-label="Nom del document"
-                        required>
+                        required
+                        placeholder="Titol"
+                        >
 
                     <div class="flex flex-wrap gap-2">
 
@@ -113,15 +115,10 @@
 
                     <span class="mx-1 h-7 w-px bg-[var(--color-deep-mocha)]/20"></span>
 
-                    <button class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 transition hover:bg-[var(--color-bone)]"
-                        type="button" title="Alinear a l'esquerra" data-cmd="justifyLeft">
-                        ☰
-                    </button>
 
-                    <button class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 transition hover:bg-[var(--color-bone)]"
-                        type="button" title="Llista" data-cmd="insertUnorderedList">
-                        ☷
-                    </button>
+<button type="button" data-cmd="justifyLeft"   title="Esquerra" class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 hover:bg-[var(--color-bone)]">Esq</button>
+<button type="button" data-cmd="justifyCenter" title="Centre"   class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 hover:bg-[var(--color-bone)]">Cen</button>
+<button type="button" data-cmd="justifyRight"  title="Dreta"    class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 hover:bg-[var(--color-bone)]">Dre</button>
 
                     <span class="mx-1 h-7 w-px bg-[var(--color-deep-mocha)]/20"></span>
 
@@ -139,9 +136,9 @@
 
                 <!-- Zona d'escriptura -->
                 <div class="bg-[var(--color-bone)]/50 p-4 sm:p-8">
-                    <div id="editor" contenteditable="true"
-                        data-placeholder="Comença a escriure aquí..."
-                        class="mx-auto block min-h-[550px] w-full max-w-4xl whitespace-pre-wrap bg-white p-8 text-base leading-8 text-[var(--color-deep-mocha)] shadow-sm outline-none sm:p-12"><?= htmlspecialchars($doc->getContingut()) ?></div>
+                   <div id="editor" contenteditable="true"
+    data-placeholder="Comença a escriure aquí..."
+    class="mx-auto block min-h-[550px] w-full max-w-4xl bg-white p-8 text-base leading-8 text-[var(--color-deep-mocha)] shadow-sm outline-none sm:p-12"><?php echo $doc->getContingut() ?></div>
                 </div>
 
                 <!-- Informació -->

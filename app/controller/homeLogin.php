@@ -19,9 +19,7 @@ try{
 
 $doc = new docService();
 
-/// AIXO ES PER MIRAR SI HA  INICIAR SESSIO SI ESTA BUIT REDIRIGIR LOGIN 
-
-
+// AIXO ES PER MIRAR SI HA  INICIAR SESSIO SI ESTA BUIT REDIRIGIR LOGIN 
 
 //limits de la paginacio 
 $numeros = [5, 10, 50];
@@ -31,16 +29,19 @@ $perDefecte = 5;
 if (isset($_GET["limit"]) && in_array((int)$_GET["limit"], $numeros)) {
     $quantitatPagina = (int)$_GET["limit"];
     crearCookie("pagina", $quantitatPagina);
-} elseif (isset($_COOKIE["pagina"]) && in_array((int)$_COOKIE["pagina"], $numeros)) {
 
+} elseif (isset($_COOKIE["pagina"]) && in_array((int)$_COOKIE["pagina"], $numeros)) {
     $quantitatPagina = (int)$_COOKIE["pagina"];  // preferencia guardada
+
 } else {
-    $quantitatPagina = $perDefecte;
+    $quantitatPagina = $perDefecte; 
+
 }
 
 
 
-//MAX y min : Devuelven numero mas  mmmayor o pequeños 
+//MAX y min : Devuelven numero mas  mmmayor o pequeños
+ 
 //Calcular el maxim  de pagines de la paginacio
 $nPages = max(1, (int)ceil($doc->getcountDoc($_SESSION["id_user"]) / $quantitatPagina));
 

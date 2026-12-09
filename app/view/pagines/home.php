@@ -4,38 +4,10 @@
 /** @var int $napages*/
 /** @var int $nPages */
 /** @var string   $contingut_Pagina*/
-/** @var array  $numeros*/
+/** @var array  $numeros**/
 
 
 $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
-
-/*      LO DE ANTES PAR AMOSTRAR TODO 
-  <?php if (empty($docs)): ?>
-                        <p>No tens documents.</p>
-                   
-                        
-                   
-                   
-                        <?php else: ?>
-                        <!-- Le pides un foreach  -->
-                        <?php foreach ($docs as $doc): ?>
-                            <!-- tarjeta -->
-                            <a class="tarjeta" href="/Practicas/Backend/pt04_Darwin_Biag/app/controller/documents.php?id=<?php echo  (int)$doc['id_document'] ?>">
-                                <div class="tarjeta-icona">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB" stroke="#000"
-                                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M8 16h28v44H8z" />
-                                        <path d="M14 12h28v44H14z" />
-                                        <path d="M20 8h22l12 12v36H20z" />
-                                        <path d="M42 8v12h12" fill="none" />
-                                        <path d="M26 30h20M26 36h20M26 42h20M26 48h20" fill="none" />
-                                    </svg>
-                                </div>
-                                <div class="tarjeta-nom"><?php echo  htmlspecialchars($doc['titol'] !== '' ? $doc['titol'] : 'Document sense títol') ?>
-                                </div>
-                            </a>
-                        <?php endforeach; ?>
-                    <?php endif; ?>*/
 
 ?>
 <!DOCTYPE html>
@@ -127,16 +99,16 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
                     <!-- Paginació -->
                     <nav class="flex items-center gap-1.5" aria-label="Paginació">
                         <?php if ($npage > 1): ?>
-                            <a href="<?php echo $base ?>?numPag=<?php echo $npage - 1 ?>&limit=<?= $quantitatPagina ?>"
+                            <a href="<?php echo $base ?>?numPag=<?php echo $npage - 1 ?>&limit=<?php echo  $quantitatPagina ?>"
                                 aria-label="Pàgina següent"
                                 class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">Anterior</a>
                         <?php endif; ?>
 
                         <?php for ($i = 1; $i <= $nPages; $i++): ?>
 
-<a href="<?= $base ?>?numPag=<?= $i ?>&limit=<?= $quantitatPagina ?>"
-    <?= $i === (int)$npage ? 'aria-current="page"' : '' ?>
-    aria-label="Pàgina <?= $i ?>"
+<a href="<?php echo  $base ?>?numPag=<?php echo  $i ?>&limit=<?php echo  $quantitatPagina ?>"
+    <?php echo  $i === (int)$npage ? 'aria-current="page"' : '' ?>
+    aria-label="Pàgina <?php echo $i ?>"
     class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95
            aria-[current=page]:bg-transparent aria-[current=page]:text-[var(--color-parchment)] aria-[current=page]:font-bold aria-[current=page]:ring-2 aria-[current=page]:ring-[var(--color-parchment)] aria-[current=page]:pointer-events-none"><?= $i ?></a>
 
@@ -146,7 +118,7 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
                             <a
                                 aria-label="Pàgina següent"
                                 class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95"
-                                href="<?= $base ?>?numPag=<?= $npage + 1 ?>&limit=<?= $quantitatPagina ?>">Següent</a>
+                                href="<?php echo  $base ?>?numPag=<?php echo  $npage + 1 ?>&limit=<?php echo  $quantitatPagina ?>">Següent</a>
                         <?php endif; ?>
                     </nav>
 

@@ -2,7 +2,7 @@
 require_once __DIR__ . "/session.php";
 require_once __DIR__ . "/../service/DocService.php";
 
-// 1. SESSIÓ
+
 $idUser = getSessionUserId();
 if ($idUser === null) {
     header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/Login.php");
@@ -12,32 +12,47 @@ if ($idUser === null) {
 $idDoc   = (int)($_GET["id"] ?? 0);
 $service = new docService();
 
-// 2. DESAR (si s'ha premut el botó)
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn-desar'])) {
-    $titol     = trim($_POST['nom'] ?? '');
-    $contingut = $_POST['textEdit'] ?? '';
 
-    try {
-        $service->insertContent($titol, $contingut, $idUser, $idDoc);
-    } catch (Exception $e) {
-        $_SESSION['error'] = $e->getMessage();
-    }
-
-    header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/documents.php?id=" . $idDoc);
-    exit;
-}
-
-// 3. CARREGAR EL DOCUMENT
 try {
+    // 2. DESAR (si s'ha premut el botó)
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn-desar'])) {
+        $titol     = trim($_POST['nom'] ?? '');
+
+        $contingut = $_POST['textEdit'] ?? '';
+        // NETEJAR I LIMPIAR EL CONTINGUT --> TREURE LES TAGS I ESCRIURE NOMES EL CONTINGUT 
+        $contingut = strip_tags($contingut, '<b><strong><i><em><u><ul><ol><li><p><br><div>');
+        //SINTAXIS PER REEMPLAÇAR preg_replace(patrón, reemplazo, texto): buscar un patrón (regex) y reemplazar.
+        // str_replace(buscar, reemplazar, texto): buscar y reemplazar un texto exacto
+        // 1. PROTEGIR: les alineacions es canvien per una marca
+        $contingut = str_replace('<div style="text-align: center;">', '[CENTRE]', $contingut);
+        $contingut = str_replace('<div style="text-align: right;">',  '[DRETA]',  $contingut);
+        $contingut = str_replace('<div style="text-align: left;">',   '[ESQUERRA]', $contingut);
+
+        // 2. NETEJAR: treure tots els atributs
+        $contingut = preg_replace('/<(\w+)\b[^>]*>/', '<$1>', $contingut);
+
+        // 3. RESTAURAR: les marques tornen a ser alineacions netes
+        $contingut = str_replace('[CENTRE]',   '<div style="text-align:center">', $contingut);
+        $contingut = str_replace('[DRETA]',    '<div style="text-align:right">',  $contingut);
+        $contingut = str_replace('[ESQUERRA]', '<div style="text-align:left">',   $contingut);
+
+        $service->insertContent($titol, $contingut, $idUser, $idDoc);
+
+        header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/documents.php?id=" . $idDoc);
+        exit;
+    }
     $doc = $service->getDocumentid($idDoc, $idUser);
+} catch (PDOException $e) {
+    error_log($e->getMessage());
+    $_SESSION['error'] = "Hi ha hagut un problema. Torna-ho a provar més tard.";
+    header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
+    exit;
 } catch (Exception $e) {
     error_log($e->getMessage());
+    $_SESSION['error'] = $e->getMessage();
     header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
     exit;
 }
 
-// Missatge d'error del desat (si n'hi ha)
-$error = $_SESSION['error'] ?? null;
-unset($_SESSION['error']);
 
 include __DIR__ . "/../view/pagines/docs.php";
