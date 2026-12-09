@@ -38,31 +38,14 @@ if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
             startSessionByUserId($User->getIdUsuari(), $User->getNom(), $User->getEmail());
             header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
             exit;
+        } catch (PDOException $e) {
+            // Error de la BD: el detall al log, a l'usuari un missatge genèric
+            error_log($e->getMessage());
+            $errors["general"] = "Ara mateix no es pot iniciar sessió. Torna-ho a provar més tard.";
         } catch (Exception $e) {
             $errors["general"] = $e->getMessage();
         }
     }
 }
-
-
-function comprovarBuit(String $text, String $missatge, array &$Error)
-{
-    if (empty(trim($text))) {
-        $Error[] = $missatge;
-    }
-}
-
-
-function nomCog(String $text,  String $missatge, array &$Error)
-{
-    $patron = '/^[a-zA-Z]{3,15}$/';
-
-    if (!empty(trim($text)) && !preg_match($patron, $text)) {
-        $Error[] = $missatge;
-    }
-}
-
-
-
 
 include __DIR__ . "/../view/pagines/logIn.php";

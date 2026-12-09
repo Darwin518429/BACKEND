@@ -106,7 +106,7 @@ class docDAO
         $consulta->bindValue(':limitar', $limit, PDO::PARAM_INT);
         $consulta->bindValue(':salt', $salt, PDO::PARAM_INT);
         $consulta->bindValue(':user', $id_user, PDO::PARAM_INT);
-        // SI POSO EXECUTE PAREMTRES IGNORARAR BINDVALUE
+        // SI POSO EXECUTE PAREMETRES IGNORARAR BINDVALUE
         $consulta->execute();
         $files = $consulta->fetchAll(PDO::FETCH_ASSOC);
 

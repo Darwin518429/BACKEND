@@ -1,6 +1,6 @@
 <?php
-/** @var array $doc */
-/** @var string $titol */
+/** @var Document $doc */
+/** @var string|null $error */
 ?>
 <!DOCTYPE html>
 <html lang="ca">
@@ -25,6 +25,12 @@
 
     <main class="mx-auto w-full max-w-7xl px-6 py-8">
 
+        <?php if (!empty($error)): ?>
+            <p class="mb-6 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <?= htmlspecialchars($error) ?>
+            </p>
+        <?php endif; ?>
+
         <!-- Títol -->
         <section class="mb-8">
             <h1 class="mb-2 text-3xl font-semibold">
@@ -37,46 +43,15 @@
         </section>
 
         <!-- Espai de treball -->
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <div class="grid grid-cols-1 gap-6">
 
-            <!-- Barra lateral -->
-            <aside class="h-fit rounded-2xl bg-[var(--color-bone)] p-5">
-
-                <h2 class="mb-5 text-xl font-semibold">
-                    Els meus documents
-                </h2>
-
-                <button
-                    class="mb-5 w-full rounded-xl bg-[var(--color-deep-mocha)] px-4 py-3 text-[var(--color-parchment)] transition hover:opacity-80"
-                    type="button">
-                    + Document nou
-                </button>
-
-                <!-- Documents -->
-                <div class="flex flex-col gap-2">
-
-                    <div class="cursor-pointer rounded-xl border border-[var(--color-deep-mocha)]/20 bg-[var(--color-parchment)] p-3 font-medium">
-                        📄 Document sense títol
-                    </div>
-
-                    <div class="cursor-pointer rounded-xl p-3 transition hover:bg-[var(--color-parchment)]">
-                        📄 Apunts de classe
-                    </div>
-
-                    <div class="cursor-pointer rounded-xl p-3 transition hover:bg-[var(--color-parchment)]">
-                        📄 Treball de PHP
-                    </div>
-
-                </div>
-
-            </aside>
 
             <!-- Editor: TOT dins del form perquè s'enviï títol, contingut i id -->
             <form id="form-doc" method="POST" action=""
                 class="min-w-0 overflow-hidden rounded-2xl border border-[var(--color-deep-mocha)]/15 bg-white shadow-sm">
 
                 <!-- Id del document (per saber quin actualitzar) -->
-                <input type="hidden" name="id" value="<?php echo (int)$doc['id_document'] ?>">
+                <input type="hidden" name="id" value="<?= $doc->getIdDocument() ?>">
 
                 <!-- Camp ocult per al contingut: més endavant el JS hi copiarà l'HTML del div -->
                 <input type="hidden" name="textEdit" id="textEdit">
@@ -88,7 +63,7 @@
                         class="min-w-0 flex-1 rounded-lg border border-transparent bg-transparent px-3 py-2 text-xl font-semibold outline-none transition focus:border-[var(--color-deep-mocha)]/30 focus:bg-[var(--color-parchment)]"
                         type="text"
                         name="nom"
-                        value="<?php echo  htmlspecialchars($titol ?? $doc['titol'] ?? '') ?>"
+                        value="<?php echo  htmlspecialchars($doc->getTitol()) ?>"
                         aria-label="Nom del document"
                         required>
 
@@ -166,7 +141,7 @@
                 <div class="bg-[var(--color-bone)]/50 p-4 sm:p-8">
                     <div id="editor" contenteditable="true"
                         data-placeholder="Comença a escriure aquí..."
-                        class="mx-auto block min-h-[550px] w-full max-w-4xl whitespace-pre-wrap bg-white p-8 text-base leading-8 text-[var(--color-deep-mocha)] shadow-sm outline-none sm:p-12"><?php echo htmlspecialchars($doc['contingut'] ?? '') ?></div>
+                        class="mx-auto block min-h-[550px] w-full max-w-4xl whitespace-pre-wrap bg-white p-8 text-base leading-8 text-[var(--color-deep-mocha)] shadow-sm outline-none sm:p-12"><?= htmlspecialchars($doc->getContingut()) ?></div>
                 </div>
 
                 <!-- Informació -->

@@ -62,10 +62,15 @@ if ($pass !== $pass2) {
         header("Location: http://localhost/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
         exit;
        }
-       
+       catch (PDOException $e) {
+        // Error de la BD: el detall al log, a l'usuari un missatge genèric
+        error_log($e->getMessage());
+        $errors["general"] = "Ara mateix no es pot iniciar sessió. Torna-ho a provar més tard.";
+        }
         catch(Exception $e ){
            $errors['general'] = $e->getMessage();  
         }
+        
     } 
 }
 

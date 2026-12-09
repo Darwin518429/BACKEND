@@ -4,6 +4,8 @@
 /** @var int $napages*/
 /** @var int $nPages */
 /** @var string   $contingut_Pagina*/
+/** @var array  $numeros*/
+
 
 $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
 
@@ -67,7 +69,7 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
 
             <div class="flex-1">
                 <h2 class="mb-1 font-semibold">S'ha produït un error</h2>
-                <p class="text-sm opacity-80"><?= htmlspecialchars($error) ?></p>
+                <p class="text-sm opacity-80"><?php echo  htmlspecialchars($error) ?></p>
             </div>
 
             <!-- Tancar (sense JS) -->
@@ -125,7 +127,7 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
                     <!-- Paginació -->
                     <nav class="flex items-center gap-1.5" aria-label="Paginació">
                         <?php if ($npage > 1): ?>
-                            <a href="<?= $base ?>?numPag=<?= $npage - 1 ?>&limit=<?= $quantitatPagina ?>"
+                            <a href="<?php echo $base ?>?numPag=<?php echo $npage - 1 ?>&limit=<?= $quantitatPagina ?>"
                                 aria-label="Pàgina següent"
                                 class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">Anterior</a>
                         <?php endif; ?>
@@ -142,7 +144,6 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
 
                         <?php if ($npage < $nPages): ?>
                             <a
-
                                 aria-label="Pàgina següent"
                                 class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95"
                                 href="<?= $base ?>?numPag=<?= $npage + 1 ?>&limit=<?= $quantitatPagina ?>">Següent</a>
@@ -158,7 +159,7 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
 
                     </div>
 
-                    <form action="<?= htmlspecialchars($base) ?>" method="get" class="flex items-center gap-2">
+                    <form action="<?php echo htmlspecialchars($base) ?>" method="get" class="flex items-center gap-2">
                         <input type="hidden" name="numPag" value="1">
 
                         <label for="limit" class="text-sm text-[var(--color-parchment)] opacity-85">
@@ -168,8 +169,9 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
                         <div class="relative">
                             <select id="limit" name="limit" onchange="this.form.submit()"
                                 class="h-9 cursor-pointer appearance-none rounded-[10px] bg-[var(--color-parchment)] pl-3 pr-8 font-medium text-[var(--color-deep-mocha)] outline-none transition hover:bg-[var(--color-bone)] focus:outline-2 focus:outline-[var(--color-bone)]">
-                                <?php foreach ([5, 10, 50] as $opt): ?>
-                                    <option value="<?= $opt ?>" <?= (int)$quantitatPagina === $opt ? 'selected' : '' ?>><?= $opt ?></option>
+                                
+                                <?php foreach ($numeros as $opt): ?>
+                                    <option value="<?php echo $opt ?>" <?php echo  (int)$quantitatPagina === $opt ? 'selected' : '' ?>><?php echo $opt ?? 'Error' ?></option>
                                 <?php endforeach; ?>
                             </select>
 
@@ -197,7 +199,7 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
                                     
                     
                     <?php foreach ($docs as $doc): ?>
-                        <a class='tarjeta' href='/Practicas/Backend/pt04_Darwin_Biag/app/controller/documents.php?id=<?php echo  (int)$doc['id_document'] ?>'>
+                        <a class='tarjeta' href='/Practicas/Backend/pt04_Darwin_Biag/app/controller/documents.php?id=<?php echo  (int)$doc->getIdDocument() ?>'>
                             <div class='tarjeta-icona'>
                                 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='#F4F0EB' stroke='#000'
                                     stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
@@ -208,7 +210,7 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
                                     <path d='M26 30h20M26 36h20M26 42h20M26 48h20' fill='none' />
                                 </svg>
                             </div>
-                            <div class='tarjeta-nom'><?php echo  htmlspecialchars($doc['titol'] !== '' ? $doc['titol'] : 'Document sense títol') ?>
+                            <div class='tarjeta-nom'><?php echo  htmlspecialchars($doc->getTitol() !== '' ? $doc->getTitol(): 'Document sense títol') ?>
                             </div>
                         </a>
                     <?php endforeach; ?>
