@@ -5,7 +5,7 @@ require_once __DIR__ . "/session.php";
 //COMPROVAR SI EL BOTON SUBMIT I SI ES POST 
 
 if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
-    $Service = new UsuariService();
+  
 
     $correu = $_POST['emailLog'] ?? '';
     $pass = $_POST['passLog'] ?? '';
@@ -32,6 +32,7 @@ if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
     if (empty($errors)) {
 
         try {
+              $Service = new UsuariService();
             $User = $Service->passVerify($correu, $pass);
             //CONTRASENYA COMPROVAR  
             startSession();

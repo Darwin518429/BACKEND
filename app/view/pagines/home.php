@@ -53,9 +53,7 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
 
     </dialog>
 <?php endif; ?>
-        <div>
-            <h3>BENVINGUT <?php echo htmlspecialchars($nomUser  ?? "Error") ?></h1>
-        </div>
+       
         <div class="grupbts">
 
             <button id="arxiuCrear" class="btn-crear"> Crear <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB"

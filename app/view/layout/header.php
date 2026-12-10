@@ -92,6 +92,7 @@ C1 151.312363 1 144.624710 1 137.468536Z" />
 
             <div class="desplegable">
                 <button class="botonestil">
+                    
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" stroke="#4A3B32"
                         stroke-width="21">
                         <circle cx="258" cy="257" r="192" />
@@ -137,6 +138,9 @@ C1 151.312363 1 144.624710 1 137.468536Z" />
 
             <div class="desplegable">
                 <button class="botonestil">
+                     <div>
+            <h3> <?php echo htmlspecialchars($nomUser  ?? "Error") ?></h3>
+        </div>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                         <circle cx="253.5" cy="124.5" r="123.5" fill="#4A3B32" />
                         <path fill="#4A3B32"
@@ -165,9 +169,7 @@ C1 151.312363 1 144.624710 1 137.468536Z" />
                 </button>
                 <div class="menu">
                    
-                    <button>
-                        Perfil
-                    </button>
+                   <a href="/Practicas/Backend/pt04_Darwin_Biag/app/controller/perfil.php">Perfil</a>
                     <form action="/Practicas/Backend/pt04_Darwin_Biag/app/controller/logout.php" method="POST">
                         <button  name="btn-logout" type="submit">Tancar sessió</button>
                     </form>

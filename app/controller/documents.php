@@ -12,7 +12,6 @@ if ($idUser === null) {
 $idDoc   = (int)($_GET["id"] ?? 0);
 $service = new docService();
 
-
 try {
     // 2. DESAR (si s'ha premut el botó)
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn-desar'])) {
@@ -30,7 +29,7 @@ try {
 
         // 2. NETEJAR: treure tots els atributs
         $contingut = preg_replace('/<(\w+)\b[^>]*>/', '<$1>', $contingut);
-
+        
         // 3. RESTAURAR: les marques tornen a ser alineacions netes
         $contingut = str_replace('[CENTRE]',   '<div style="text-align:center">', $contingut);
         $contingut = str_replace('[DRETA]',    '<div style="text-align:right">',  $contingut);
