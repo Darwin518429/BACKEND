@@ -57,5 +57,35 @@ class UsuariDAO
         );
     }
 
-    
+    // USUARI PER ID (o null)
+    public function getUserById(int $id): ?Usuari
+    {
+        $consulta = $this->PDO->prepare("SELECT * FROM usuari WHERE id_usuari = :id");
+        $consulta->execute([':id' => $id]);
+
+        $fila = $consulta->fetch(PDO::FETCH_ASSOC);
+        return $fila ? $this->toUsuari($fila) : null;
+    }
+
+    // ACTUALITZAR NOM, COGNOM I CORREU
+    public function updateDades(int $id, string $nom, string $cognom, string $email): void
+    {
+        $consulta = $this->PDO->prepare(
+            "UPDATE usuari SET nom = :nom, cognom = :cognom, email = :email
+             WHERE id_usuari = :id"
+        );
+        $consulta->execute([
+            ':nom'    => $nom,
+            ':cognom' => $cognom,
+            ':email'  => $email,
+            ':id'     => $id,
+        ]);
+    }
+
+    // ACTUALITZAR LA CONTRASENYA (ja xifrada)
+    public function updatePassword(int $id, string $hash): void
+    {
+        $consulta = $this->PDO->prepare("UPDATE usuari SET password = :pass WHERE id_usuari = :id");
+        $consulta->execute([':pass' => $hash, ':id' => $id]);
+    }
 }

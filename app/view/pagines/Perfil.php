@@ -1,3 +1,10 @@
+<?php
+/** @var Usuari $usuari */
+/** @var array $errors */
+/** @var string|null $missatge */
+/** @var string|null $error */
+/** @var string $url */
+?>
 <!DOCTYPE html>
 <html lang="ca">
 
@@ -12,6 +19,37 @@
 <body>
 
     <?php include __DIR__ . "/../layout/header.php"; ?>
+    
+    <!-- Avís d'èxit -->
+    <?php if (!empty($missatge)): ?>
+        <dialog open
+            class="fixed inset-x-0 top-6 z-50 mx-auto w-fit max-w-md rounded-[20px] border-2 border-green-300 bg-[var(--color-parchment)] p-5 text-[var(--color-deep-mocha)] shadow-lg">
+            <div class="flex items-center gap-4">
+                <p class="flex-1 text-sm"><?php echo htmlspecialchars($missatge) ?></p>
+                <form method="dialog">
+                    <button type="submit" aria-label="Tancar"
+                        class="cursor-pointer rounded-lg px-2 py-1 text-lg leading-none transition hover:bg-[var(--color-bone)]">✕</button>
+                </form>
+            </div>
+        </dialog>
+    <?php endif; ?>
+
+    <!-- Avís d'error general -->
+    <?php if (!empty($error)): ?>
+        <dialog open
+            class="fixed inset-x-0 top-6 z-50 mx-auto w-fit max-w-md rounded-[20px] border-2 border-red-300 bg-[var(--color-parchment)] p-5 text-[var(--color-deep-mocha)] shadow-lg">
+            <div class="flex items-start gap-4">
+                <div class="flex-1">
+                    <h2 class="mb-1 font-semibold">S'ha produït un error</h2>
+                    <p class="text-sm opacity-80"><?php echo htmlspecialchars($error) ?></p>
+                </div>
+                <form method="dialog">
+                    <button type="submit" aria-label="Tancar"
+                        class="cursor-pointer rounded-lg px-2 py-1 text-lg leading-none transition hover:bg-[var(--color-bone)]">✕</button>
+                </form>
+            </div>
+        </dialog>
+    <?php endif; ?>
 
     <main class="mx-auto w-full max-w-2xl px-6 py-10 text-[var(--color-deep-mocha)]">
 
@@ -35,40 +73,47 @@
             <header class="flex items-center gap-4 bg-[var(--color-deep-mocha)] px-6 py-5 text-[var(--color-parchment)]">
                 <!-- Avatar amb la inicial -->
                 <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[var(--color-parchment)] text-2xl font-semibold text-[var(--color-deep-mocha)]">
-                    D
+                    <?php echo htmlspecialchars(mb_strtoupper(mb_substr($usuari->getNom(), 0, 1))) ?>
                 </div>
                 <div>
-                    <p class="text-lg font-semibold">Darwin Biag</p>
-                    <p class="text-sm opacity-80">darwin@mail.com</p>
+                    <p class="text-lg font-semibold"><?php echo htmlspecialchars($usuari->getNom() . ' ' . $usuari->getCognom()) ?></p>
+                    <p class="text-sm opacity-80"><?php echo htmlspecialchars($usuari->getEmail()) ?></p>
                 </div>
             </header>
 
             <!-- Formulari -->
-            <form method="post" action="" class="flex flex-col gap-5 p-6">
+            <form method="post" action="<?php echo $url ?>" class="flex flex-col gap-5 p-6">
 
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <!-- Nom -->
                     <div class="flex flex-col gap-1.5">
                         <label for="nom" class="text-sm font-medium">Nom</label>
-                        <input id="nom" name="nom" type="text" value="Darwin"
+                        <input id="nom" name="nom" type="text" value="<?php echo htmlspecialchars($_POST['nom'] ?? $usuari->getNom()) ?>"
                             class="w-full rounded-[30px] border border-[var(--color-deep-mocha)]/15 bg-[var(--color-bone)] px-4 py-3 text-left outline-none transition focus:border-[var(--color-deep-mocha)] focus:bg-white">
+                        <?php if (isset($errors['nom'])): ?>
+                            <p class="px-4 text-sm text-red-600"><?php echo htmlspecialchars($errors['nom']) ?></p>
+                        <?php endif; ?>
                     </div>
 
                     <!-- Cognom -->
                     <div class="flex flex-col gap-1.5">
                         <label for="cognom" class="text-sm font-medium">Cognom</label>
-                        <input id="cognom" name="cognom" type="text" value="Biag"
+                        <input id="cognom" name="cognom" type="text" value="<?php echo htmlspecialchars($_POST['cognom'] ?? $usuari->getCognom()) ?>"
                             class="w-full rounded-[30px] border border-[var(--color-deep-mocha)]/15 bg-[var(--color-bone)] px-4 py-3 text-left outline-none transition focus:border-[var(--color-deep-mocha)] focus:bg-white">
+                        <?php if (isset($errors['cognom'])): ?>
+                            <p class="px-4 text-sm text-red-600"><?php echo htmlspecialchars($errors['cognom']) ?></p>
+                        <?php endif; ?>
                     </div>
                 </div>
 
                 <!-- Correu -->
                 <div class="flex flex-col gap-1.5">
                     <label for="email" class="text-sm font-medium">Correu electrònic</label>
-                    <input id="email" name="email" type="email" value="darwin@mail.com"
+                    <input id="email" name="email" type="email" value="<?php echo htmlspecialchars($_POST['email'] ?? $usuari->getEmail()) ?>"
                         class="w-full rounded-[30px] border border-[var(--color-deep-mocha)]/15 bg-[var(--color-bone)] px-4 py-3 text-left outline-none transition focus:border-[var(--color-deep-mocha)] focus:bg-white">
-                    <!-- Exemple de missatge d'error sota el camp -->
-                    <p class="hidden px-4 text-sm text-red-600">L'email no és vàlid</p>
+                        <?php if (isset($errors['email'])): ?>
+                            <p class="px-4 text-sm text-red-600"><?php echo htmlspecialchars($errors['email']) ?></p>
+                        <?php endif; ?>
                 </div>
 
                 <!-- Botons -->
@@ -107,15 +152,16 @@
             </header>
 
             <!-- Formulari -->
-            <form method="post" action="" class="flex flex-col gap-5 p-6">
+            <form method="post" action="<?php echo $url ?>" class="flex flex-col gap-5 p-6">
 
                 <!-- Contrasenya actual -->
                 <div class="flex flex-col gap-1.5">
                     <label for="pass_actual" class="text-sm font-medium">Contrasenya actual</label>
                     <input id="pass_actual" name="pass_actual" type="password" autocomplete="current-password"
                         class="w-full rounded-[30px] border border-[var(--color-deep-mocha)]/15 bg-[var(--color-bone)] px-4 py-3 text-left outline-none transition focus:border-[var(--color-deep-mocha)] focus:bg-white">
-                    <!-- Exemple d'error -->
-                    <p class="hidden px-4 text-sm text-red-600">La contrasenya actual no és correcta</p>
+                        <?php if (isset($errors['pass_actual'])): ?>
+                            <p class="px-4 text-sm text-red-600"><?php echo htmlspecialchars($errors['pass_actual']) ?></p>
+                        <?php endif; ?>
                 </div>
 
                 <!-- Separador -->
@@ -127,7 +173,9 @@
                         <label for="pass_nova" class="text-sm font-medium">Nova contrasenya</label>
                         <input id="pass_nova" name="pass_nova" type="password" autocomplete="new-password"
                             class="w-full rounded-[30px] border border-[var(--color-deep-mocha)]/15 bg-[var(--color-bone)] px-4 py-3 text-left outline-none transition focus:border-[var(--color-deep-mocha)] focus:bg-white">
-                        <p class="hidden px-4 text-sm text-red-600">Mínim 8 caràcters</p>
+                        <?php if (isset($errors['pass_nova'])): ?>
+                            <p class="px-4 text-sm text-red-600"><?php echo htmlspecialchars($errors['pass_nova']) ?></p>
+                        <?php endif; ?>
                     </div>
 
                     <!-- Repetir nova contrasenya -->
@@ -135,7 +183,9 @@
                         <label for="pass_nova_2" class="text-sm font-medium">Repetir nova contrasenya</label>
                         <input id="pass_nova_2" name="pass_nova_2" type="password" autocomplete="new-password"
                             class="w-full rounded-[30px] border border-[var(--color-deep-mocha)]/15 bg-[var(--color-bone)] px-4 py-3 text-left outline-none transition focus:border-[var(--color-deep-mocha)] focus:bg-white">
-                        <p class="hidden px-4 text-sm text-red-600">No són la mateixa contrasenya</p>
+                        <?php if (isset($errors['pass_nova_2'])): ?>
+                            <p class="px-4 text-sm text-red-600"><?php echo htmlspecialchars($errors['pass_nova_2']) ?></p>
+                        <?php endif; ?>
                     </div>
                 </div>
 
