@@ -12,9 +12,11 @@
 
 <body>
     <?php
+    $components = ['idioma','login'];
     $url = "/Practicas/Backend/pt04_Darwin_Biag/app/controller/registrarUsuari.php";
     $valor = "Registrar";
-    include __DIR__ . "/../layout/headersigup.php";
+    include __DIR__ . "/../layout/headerOriginal.php";
+    //include __DIR__ . "/../layout/headersigup.php";
     ?>
     <main>
         <div class="juntarPanel_img">

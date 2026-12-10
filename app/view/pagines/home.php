@@ -25,7 +25,10 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
 
 <body>
 
-    <?php include __DIR__ . "/../layout/header.php"; ?>
+    <?php 
+    $components = ['notificacions','idioma','usuari'];
+    include __DIR__ . "/../layout/headerOriginal.php";
+     ?>
     <main>
         <?php if (!empty($error)): ?>
     <dialog open

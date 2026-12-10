@@ -21,8 +21,10 @@
 
 <body>
 
-    <?php include __DIR__ . "/../layout/header.php"; ?>
-
+        <?php 
+    $components = ['notificacions','idioma','usuari'];
+    include __DIR__ . "/../layout/headerOriginal.php";
+     ?>
     <main class="mx-auto w-full max-w-7xl px-6 py-8">
 
         <?php if (!empty($error)): ?>

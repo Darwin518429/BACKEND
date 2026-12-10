@@ -1,4 +1,5 @@
 <?php
+
 /** @var Usuari $usuari */
 /** @var array $errors */
 /** @var string|null $missatge */
@@ -18,8 +19,11 @@
 
 <body>
 
-    <?php include __DIR__ . "/../layout/header.php"; ?>
-    
+    <?php
+    $components = ['notificacions', 'idioma', 'usuari'];
+    include __DIR__ . "/../layout/headerOriginal.php";
+    ?>
+
     <!-- Avís d'èxit -->
     <?php if (!empty($missatge)): ?>
         <dialog open
@@ -111,9 +115,9 @@
                     <label for="email" class="text-sm font-medium">Correu electrònic</label>
                     <input id="email" name="email" type="email" value="<?php echo htmlspecialchars($_POST['email'] ?? $usuari->getEmail()) ?>"
                         class="w-full rounded-[30px] border border-[var(--color-deep-mocha)]/15 bg-[var(--color-bone)] px-4 py-3 text-left outline-none transition focus:border-[var(--color-deep-mocha)] focus:bg-white">
-                        <?php if (isset($errors['email'])): ?>
-                            <p class="px-4 text-sm text-red-600"><?php echo htmlspecialchars($errors['email']) ?></p>
-                        <?php endif; ?>
+                    <?php if (isset($errors['email'])): ?>
+                        <p class="px-4 text-sm text-red-600"><?php echo htmlspecialchars($errors['email']) ?></p>
+                    <?php endif; ?>
                 </div>
 
                 <!-- Botons -->
@@ -159,9 +163,9 @@
                     <label for="pass_actual" class="text-sm font-medium">Contrasenya actual</label>
                     <input id="pass_actual" name="pass_actual" type="password" autocomplete="current-password"
                         class="w-full rounded-[30px] border border-[var(--color-deep-mocha)]/15 bg-[var(--color-bone)] px-4 py-3 text-left outline-none transition focus:border-[var(--color-deep-mocha)] focus:bg-white">
-                        <?php if (isset($errors['pass_actual'])): ?>
-                            <p class="px-4 text-sm text-red-600"><?php echo htmlspecialchars($errors['pass_actual']) ?></p>
-                        <?php endif; ?>
+                    <?php if (isset($errors['pass_actual'])): ?>
+                        <p class="px-4 text-sm text-red-600"><?php echo htmlspecialchars($errors['pass_actual']) ?></p>
+                    <?php endif; ?>
                 </div>
 
                 <!-- Separador -->
@@ -211,4 +215,5 @@
     </footer>
 
 </body>
+
 </html>
