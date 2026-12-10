@@ -122,6 +122,16 @@ class docDAO
     }
 
 
+public function deleteDoc(int $idDoc, int $idUsuari): bool
+{
+    $consulta = $this->PDO->prepare(
+        "DELETE FROM document WHERE id_document = :id AND id_usuari = :usuari"
+    );
+    $consulta->execute([':id' => $idDoc, ':usuari' => $idUsuari]);
+
+    return $consulta->rowCount() > 0;
+}
+
     private function toDocument(array $fila): Document
     {
         return new Document(

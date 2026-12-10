@@ -80,11 +80,10 @@
                         </a>
 
                         <button
-                            class="rounded-xl border border-[var(--color-deep-mocha)]/30 px-4 py-2 transition hover:bg-[var(--color-parchment)]"
-                            type="button">
-                            Descarregar
+                            class="rounded-xl bg-[var(--color-deep-mocha)] px-5 py-2 text-[var(--color-parchment)] transition hover:opacity-80"
+                            type="submit" name="btn-esborrar">
+                            Esborrar
                         </button>
-
                         <button
                             class="rounded-xl bg-[var(--color-deep-mocha)] px-5 py-2 text-[var(--color-parchment)] transition hover:opacity-80"
                             type="submit" name="btn-desar">

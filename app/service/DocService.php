@@ -87,6 +87,16 @@ public function perPagina(int $limit, int $salt, int $user): array
 }
 
 
+public function esborrarDoc(int $id_doc, int $id_user):void{
+        if ($id_doc <= 0 || $id_user <= 0) {
+        throw new Exception("Document no vàlid");
+    }
+
+    if (!$this->dao->deleteDoc($id_doc, $id_user)) {
+        throw new Exception("No s'ha pogut eliminar el document");
+    }
+
+}
 
 
 

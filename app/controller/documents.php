@@ -40,7 +40,15 @@ try {
         header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/documents.php?id=" . $idDoc);
         exit;
     }
-    $doc = $service->getDocumentid($idDoc, $idUser);
+    if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn-esborrar'])){
+
+    $service->esborrarDoc($idDoc, $idUser);
+    $_SESSION['missatge'] = "Document eliminat";
+    
+    header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
+    exit;
+    }
+   $doc = $service->getDocumentid($idDoc, $idUser);
 } catch (PDOException $e) {
     error_log($e->getMessage());
     $_SESSION['error'] = "Hi ha hagut un problema. Torna-ho a provar més tard.";
