@@ -8,7 +8,7 @@ function startSession(): void
                 session_set_cookie_params([
             'lifetime' => 0,                            // Fins que es tanca el navegador
             'path'     => '/',                          // Tota la web
-            'domain'   => '',                           // Només aquesta web $_SERVER['HTTP_HOST'] si posso aixo loteralemnt
+            'domain'   => '',                           // Només aquesta web del domini amb '' no $_SERVER['HTTP_HOST'](Permetre tambe subdominis) 
             'secure'   => !empty($_SERVER['HTTPS']),    // Només HTTPS, si n'hi ha
             'httponly' => true,                         // No accessible per JS
             'samesite' => 'Strict',                     // Protecció CSRF
