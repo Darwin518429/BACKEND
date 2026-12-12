@@ -26,16 +26,18 @@ $numeros = [5, 10, 50];
 $perDefecte = 5;
 
 // MIRA SI TE UN ATIBRBUT A LA URL I SI EN EL URL HI HA UN NUMERO QUE SURTEN EN LA LLISTA
-if (isset($_GET['limit']) && in_array($_GET['limit'], $numeros, true)) {
+// Llista de valors permesos com a text (la URL i la cookie sempre són text)
+$permesos = array_map('strval', $numeros);   // [5, 10, 50] → ['5', '10', '50']
+
+// L'usuari n'ha triat un a la URL i és vàlid  es guarda
+if (isset($_GET['limit']) && in_array($_GET['limit'], $permesos, true)) {
     $quantitatPagina = (int) $_GET['limit'];
     crearCookie('pagina', $_GET['limit']);
-} else {
-    // array_map('strval', $numeros); --> Transformar a string 
-        if (isset($_COOKIE["pagina"])) esborrarCookie("pagina");   // existeix però no és vàlida esborrar
-    
-    $quantitatPagina = (int) llegirCookie('pagina', array_map('strval', $numeros), $perDefecte);
-}
 
+// Si no, la preferència guardada (llegirCookie l'esborra si està manipulada)
+} else {
+    $quantitatPagina = (int) llegirCookie('pagina', $permesos, (string) $perDefecte);
+}
 
 
 //MAX y min : Devuelven numero mas  mmmayor o pequeños
