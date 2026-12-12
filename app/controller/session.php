@@ -5,6 +5,7 @@ require_once __DIR__ . "/cookies.php";
 function startSession(): void
 {
     if (session_status() === PHP_SESSION_NONE) {
+        //CONFIG DE COOKIE DE SESSIO 
                 session_set_cookie_params([
             'lifetime' => 0,                            // Fins que es tanca el navegador
             'path'     => '/',                          // Tota la web
@@ -13,7 +14,11 @@ function startSession(): void
             'httponly' => true,                         // No accessible per JS
             'samesite' => 'Strict',                     // Protecció CSRF
         ]);
-        session_start();
+    //config de la sessio  te mes parametes pero son per la cookie de session (ja el tinc  configurat)
+session_start([
+    'use_strict_mode'  => true,   // Només IDs creats pel servidor
+    'use_only_cookies' => true,   // L'ID només per cookie, mai a la URL
+]);
     }
 }
 
