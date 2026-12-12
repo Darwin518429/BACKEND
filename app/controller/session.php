@@ -1,5 +1,5 @@
 <?php
-
+require_once __DIR__ . "/cookies.php";
 
 
 function startSession(): void
@@ -34,16 +34,12 @@ function getSessionUserId(): ?int
 
 function logout(): void
 {
-    startSession();
-    $_SESSION = [];
+    startSession();             // 1. Obre la sessió
 
-    if (ini_get("session.use_cookies")) {
-        $p = session_get_cookie_params();
-        setcookie(session_name(), '', time() - 42000,
-            $p["path"], $p["domain"], $p["secure"], $p["httponly"]);
-    }
+    $_SESSION = [];             // 2. Buida les dades de la sessió
 
-    session_destroy();
+    esborrarCookie('PHPSESSID'); // 3. Esborra la cookie de sessió del navegador
+
+    session_destroy();          // 4. Esborra l'arxiu de la sessió al servidor
 }
-
 ?>
