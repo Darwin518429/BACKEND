@@ -1,31 +1,50 @@
 <?php
 
 
-function crearCookie(
-    string $nom,                 // Nom de la cookie
-    string $valor = "",          // Valor de la cookie
-    int $dies = 30,              // Dies fins que caduca (0 = en tancar el navegador)
-    string $path = "/",          // Path vàlid per a la cookie
-    string $domini = "",         // Domini vàlid
-    bool $secure = false,        // Només per HTTPS (true quan en tinguis)
-    bool $httponly = true,       // No accessible per JavaScript
-    string $samesite = "Lax"     // SameSite: 'Lax', 'Strict' o 'None'
-): bool {
-    $expires = $dies > 0 ? time() + 60 * 60 * 24 * $dies : 0;
+function crearCookie(string $name, string $valor):void{
 
-    return setcookie($nom, $valor, [
-        'expires'  => $expires,
-        'path'     => $path,
-        'domain'   => $domini,
-        'secure'   => $secure,
-        'httponly' => $httponly,
-        'samesite' => $samesite,
-    ]);
+setcookie($name, $valor, [
+    'expires'  => time() + 60 * 60 * 24 * 30,   // Caduca en 30 dies (0 = al tancar el navegador)
+    'path'     => '/',                          // S'envia tota la web 
+    'domain'   => '',                           // Nomes a la web on es va crear  (lo más seguro)
+    'secure'   => !empty($_SERVER['HTTPS']),    //Nomes per  HTTPS si la web lo tiene (en XAMPP será false)
+    'httponly' => true,                         // JavaScript no puede leerla
+    'samesite' => 'Strict',                        // Nomes en la propia web 
+]);
+
 }
 
 
-function esborrarCookie(string $nom): void
+function esborrarCookie(string $name): void
 {
-    setcookie($nom, '', time() - 3600, '/');
+    //NOMES AFECTA AL NAVEGADOR NO EN EL SERVIDOR 
+    setcookie($name, '', [
+        'expires'  => time() - 3600,   // Data passada → el navegador l'esborra
+        'path'     => '/',             // El mateix path amb què es va crear
+        'domain'   => '',
+        'secure'   => !empty($_SERVER['HTTPS']),
+        'httponly' => true,
+        'samesite' => 'Strict',
+    ]);
+    unset($_COOKIE[$name]);            // Netejar $_COOKIE en el servidor 
+}
+
+
+//PER PAGINACIO
+function llegirCookie(string $name, array $permesos, string $perDefecte): string
+{
+    if (!isset($_COOKIE[$name])) {
+        return $perDefecte;
+    }
+        //COMRPOVAR VLAORS QUE HAURIA DE TENIR LA COOKIE 
+
+        // in_array(valor, array, estricte);
+        //Comprovar un valor dintre del array  estricte = mateix tipus i el contingut tambe 
+    if (!in_array($_COOKIE[$name], $permesos, true)) {
+        esborrarCookie($name);
+        return $perDefecte;
+    }
+
+    return $_COOKIE[$name];
 }
 ?>

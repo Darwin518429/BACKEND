@@ -26,16 +26,14 @@ $numeros = [5, 10, 50];
 $perDefecte = 5;
 
 // MIRA SI TE UN ATIBRBUT A LA URL I SI EN EL URL HI HA UN NUMERO QUE SURTEN EN LA LLISTA
-if (isset($_GET["limit"]) && in_array((int)$_GET["limit"], $numeros)) {
-    $quantitatPagina = (int)$_GET["limit"];
-    crearCookie("pagina", $quantitatPagina);
-
-} elseif (isset($_COOKIE["pagina"]) && in_array((int)$_COOKIE["pagina"], $numeros)) {
-    $quantitatPagina = (int)$_COOKIE["pagina"];  // preferencia guardada
-
+if (isset($_GET['limit']) && in_array($_GET['limit'], $numeros, true)) {
+    $quantitatPagina = (int) $_GET['limit'];
+    crearCookie('pagina', $_GET['limit']);
 } else {
-    $quantitatPagina = $perDefecte; 
-
+    // array_map('strval', $numeros); --> Transformar a string 
+        if (isset($_COOKIE["pagina"])) esborrarCookie("pagina");   // existeix però no és vàlida esborrar
+    
+    $quantitatPagina = (int) llegirCookie('pagina', array_map('strval', $numeros), $perDefecte);
 }
 
 

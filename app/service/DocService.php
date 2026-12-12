@@ -65,7 +65,6 @@ public function getAllDocs(int $id):array{
 
 
 
-//TODO: CORREGIR ESTA FUNCION
 public function perPagina(int $limit, int $salt, int $user): array
 {
     if ($user <= 0) {
