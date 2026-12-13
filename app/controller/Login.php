@@ -2,7 +2,7 @@
 require_once __DIR__ . "/../service/UsuariService.php";
 require_once __DIR__ . "/session.php";
 require_once __DIR__ . "/input-common.php";
-require_once __DIR__ . "/../../config/recaptcha.php";   // ← NOU
+require_once __DIR__ . "/../../config/env.php";   // ← NOU
 
 if (getSessionUserId() !== null) {
     header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
@@ -15,7 +15,7 @@ if (isset($_GET['timeout'])) {
     $errors['general'] = "La sessió ha caducat per inactivitat. Torna a iniciar sessió.";
 }
 
-// ← NOU: a partir de 3 intents fallits, cal el captcha
+//  NOU: a partir de 3 intents fallits, cal el captcha
 $intents   = $_SESSION['loginTries'] ?? 0;
 $calCaptcha = $intents >= 3;
 
@@ -55,7 +55,7 @@ if (isset($_POST['btn-enviar']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // ← NOU: si hi ha hagut qualsevol error, un intent fallit més
+    //  NOU: si hi ha hagut qualsevol error, un intent fallit més
     if (!empty($errors)) {
         $_SESSION['loginTries'] = $intents + 1;
         $calCaptcha = $_SESSION['loginTries'] >= 3;

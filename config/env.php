@@ -14,4 +14,8 @@ define("DB_ERROR_MSG", "No es pot establir connexió amb la base de dades");
 define('BASE_PATH', dirname(__DIR__) . '/');  
 define('BASE_URL', 'ruta_projecte');
 define('BASE_VIEW', '/view/resources/'); 
+
+define('RECAPTCHA_SITE_KEY','6LdO2kYuAAAAAEW_OnCjliSsi4Vhc5KqQKdLJ8sU');
+define('RECAPTCHA_SECRET_KEY','6LdO2kYuAAAAALQ_6V7cYw5pTl8yzsxhFoHWkhL8');
+
 ?>
