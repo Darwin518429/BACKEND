@@ -25,6 +25,7 @@ session_start([
 function startSessionByUserId(int $idUser, string $nom, string $email): void
 {
     startSession();
+    
     session_regenerate_id(true);
     $_SESSION['id_user'] = $idUser;
     $_SESSION['nom']     = $nom;
@@ -34,7 +35,31 @@ function startSessionByUserId(int $idUser, string $nom, string $email): void
 function getSessionUserId(): ?int
 {
     startSession();
-    return $_SESSION['id_user'] ?? null;
+
+    // Si no ha iniciat sessió → no cal comprovar res més
+    if (!isset($_SESSION['id_user'])) {
+        return null;
+    }
+
+    // TIMEOUT: si fa més de 30 minuts que no fa res → tancar sessió
+    $timeout = 30 * 60;   // 30 minuts (en segons)
+    if (isset($_SESSION['ultima_activitat']) && time() - $_SESSION['ultima_activitat'] > $timeout) {
+        logout();
+        header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/Login.php?timeout=1");
+        exit;
+    }
+
+    // Guardar l'hora d'aquesta activitat
+    $_SESSION['ultima_activitat'] = time();
+
+    // REGENERAR L'ID cada 5 minuts
+    $interval = 5 * 60;   // 5 minuts
+    if (!isset($_SESSION['ultima_regeneracio']) || time() - $_SESSION['ultima_regeneracio'] > $interval) {
+        session_regenerate_id(true);
+        $_SESSION['ultima_regeneracio'] = time();
+    }
+
+    return $_SESSION['id_user'];
 }
 
 function logout(): void

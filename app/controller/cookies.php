@@ -19,7 +19,7 @@ function esborrarCookie(string $name): void
 {
     //NOMES AFECTA AL NAVEGADOR NO EN EL SERVIDOR 
     setcookie($name, '', [
-        'expires'  => time() - 3600,   // Data passada → el navegador l'esborra
+        'expires'  => time() - 3600,   // Data passada  el navegador l'esborra
         'path'     => '/',             // El mateix path amb què es va crear
         'domain'   => '',
         'secure'   => !empty($_SERVER['HTTPS']),

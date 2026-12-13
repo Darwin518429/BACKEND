@@ -11,7 +11,10 @@ if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
     $pass = $_POST['passLog'] ?? '';
 
     $errors = [];
-
+    //MIRAR SI NO HI HA timeout
+    if (isset($_GET['timeout'])) {
+    $errors['general'] = "La sessió ha caducat per inactivitat. Torna a iniciar sessió.";
+}
 
     // EMAIL
     if (empty(trim($correu))) {
