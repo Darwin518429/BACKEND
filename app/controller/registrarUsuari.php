@@ -5,13 +5,18 @@ require_once __DIR__ . "/session.php";
 require_once __DIR__ . "/input-common.php";
 //COMPROVAR SI EL BOTON SUBMIT I SI ES POST 
 
+if (getSessionUserId() !== null) {
+    header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
+    exit;
+}
+
 if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
 
-    $correu = $_POST['mail'] ?? '';
-    $nom = $_POST['nom'] ?? '' ;
-    $cognom = $_POST['cognom'] ?? '';
-    $pass = $_POST['pass'] ?? '';
-    $pass2 = $_POST['pass_2'] ?? '';
+$correu = netejarEmail($_POST['mail'] ?? '');
+$nom    = trim($_POST['nom'] ?? '');
+$cognom = trim($_POST['cognom'] ?? '');
+$pass   = $_POST['pass'] ?? '';
+$pass2  = $_POST['pass_2'] ?? '';
 
     $errors = [];
 

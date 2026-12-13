@@ -1,48 +1,64 @@
 <?php
 require_once __DIR__ . "/../service/UsuariService.php";
-require_once __DIR__ . "/../model/Entity/UsuariModel.php";
 require_once __DIR__ . "/session.php";
+require_once __DIR__ . "/input-common.php";
+require_once __DIR__ . "/../../config/recaptcha.php";   // ← NOU
 
-require_once __DIR__ .  "/input-common.php";
-//COMPROVAR SI EL BOTON SUBMIT I SI ES POST 
+if (getSessionUserId() !== null) {
+    header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
+    exit;
+}
 
-if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
-  
+$errors = [];
 
-    $correu = $_POST['emailLog'] ?? '';
-    $pass = $_POST['passLog'] ?? '';
-
-    $errors = [];
-    //MIRAR SI NO HI HA timeout
-    if (isset($_GET['timeout'])) {
+if (isset($_GET['timeout'])) {
     $errors['general'] = "La sessió ha caducat per inactivitat. Torna a iniciar sessió.";
 }
 
-    // EMAIL
-comprovarEmail($correu,$errors,'mail');
+// ← NOU: a partir de 3 intents fallits, cal el captcha
+$intents   = $_SESSION['loginTries'] ?? 0;
+$calCaptcha = $intents >= 3;
 
-    // CONTRASENYA
-comprovarPassword($pass,$errors,"pass");
+if (isset($_POST['btn-enviar']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    $correu = netejarEmail($_POST['emailLog'] ?? '');
+    $pass   = $_POST['passLog'] ?? '';
 
-    // Mostrar errors o processar
+    //  NOU: si toca captcha, es comprova PRIMER
+    if ($calCaptcha && !isCaptchaValid($_POST['g-recaptcha-response'] ?? '')) {
+        $errors['general'] = "Marca la casella «No sóc un robot».";
+    }
+
     if (empty($errors)) {
+        comprovarEmail($correu, $errors, 'mail');
+        if ($pass === '') {
+            $errors['pass'] = "Es obligatori posar la contrasenya";
+        }
+    }
 
+    if (empty($errors)) {
         try {
-              $Service = new UsuariService();
+            $Service = new UsuariService();
             $User = $Service->passVerify($correu, $pass);
-            //CONTRASENYA COMPROVAR  
-            startSession();
+
+            unset($_SESSION['loginTries']);   // ← NOU: tot correcte  es reinicia el comptador
+
             startSessionByUserId($User->getIdUsuari(), $User->getNom(), $User->getEmail());
             header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
             exit;
+
         } catch (PDOException $e) {
-            // Error de la BD: el detall al log, a l'usuari un missatge genèric
             error_log($e->getMessage());
             $errors["general"] = "Ara mateix no es pot iniciar sessió. Torna-ho a provar més tard.";
         } catch (Exception $e) {
             $errors["general"] = $e->getMessage();
         }
+    }
+
+    // ← NOU: si hi ha hagut qualsevol error, un intent fallit més
+    if (!empty($errors)) {
+        $_SESSION['loginTries'] = $intents + 1;
+        $calCaptcha = $_SESSION['loginTries'] >= 3;
     }
 }
 

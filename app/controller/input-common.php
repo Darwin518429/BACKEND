@@ -47,3 +47,30 @@ function netejarEmail(string $email): string
 {
     return filter_var(trim($email), FILTER_SANITIZE_EMAIL);
 }
+
+// Pregunta a Google si l'usuari ha marcat correctament el reCAPTCHA
+function isCaptchaValid(string $resposta): bool
+{
+    if ($resposta === '') {
+        return false;
+    }
+
+    $dades = http_build_query([
+        'secret'   => RECAPTCHA_SECRET_KEY,
+        'response' => $resposta,
+    ]);
+
+    $context = stream_context_create(['http' => [
+        'method'  => 'POST',
+        'header'  => 'Content-Type: application/x-www-form-urlencoded',
+        'content' => $dades,
+    ]]);
+
+    $json = @file_get_contents('https://www.google.com/recaptcha/api/siteverify', false, $context);
+    if ($json === false) {
+        return false;
+    }
+
+    $resultat = json_decode($json, true);
+    return !empty($resultat['success']);
+}

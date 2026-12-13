@@ -1,3 +1,7 @@
+
+<?php
+/** @var bool $calCaptcha */
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,6 +12,8 @@
     <link href="/Practicas/Backend/pt04_Darwin_Biag/public/css/global.css" rel="stylesheet">
     <link href="/Practicas/Backend/pt04_Darwin_Biag/public/css/login.css" rel="stylesheet">
     <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!--  CAPTCHA -->
+    <script defer src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 
 <body>
@@ -16,7 +22,6 @@
     $url = "/Practicas/Backend/pt04_Darwin_Biag/app/controller/registrarUsuari.php";
     $valor = "Registrar";
     include __DIR__ . "/../layout/headerOriginal.php";
-    //include __DIR__ . "/../layout/headersigup.php";
     ?>
     <main>
         <div class="juntarPanel_img">
@@ -45,7 +50,11 @@
                 <?php endif; ?>
                 
                 <a href="#"> Heu oblidat la contrasenya?</a>
-
+                <!--  CAPTCHA -->
+                    <?php if ($calCaptcha): ?>
+    <div class="g-recaptcha" data-sitekey="<?php echo RECAPTCHA_SITE_KEY ?>"></div>
+<?php endif; ?>
+<!--  CAPTCHA -->
                 <button class="botons" name='btn-enviar' type="submit">Iniciar</button>
 
                 <div class="separador">
