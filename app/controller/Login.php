@@ -2,6 +2,8 @@
 require_once __DIR__ . "/../service/UsuariService.php";
 require_once __DIR__ . "/../model/Entity/UsuariModel.php";
 require_once __DIR__ . "/session.php";
+
+require_once __DIR__ .  "/input-common.php";
 //COMPROVAR SI EL BOTON SUBMIT I SI ES POST 
 
 if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
@@ -17,18 +19,10 @@ if (isset($_POST['btn-enviar']) && ($_SERVER['REQUEST_METHOD'] === 'POST')) {
 }
 
     // EMAIL
-    if (empty(trim($correu))) {
-        $errors['mail'] = "Es obligatori posar el correu";
-    } elseif (!filter_var($correu, FILTER_VALIDATE_EMAIL)) {
-        $errors['mail'] = "L'email no és vàlid";
-    }
+comprovarEmail($correu,$errors,'mail');
 
     // CONTRASENYA
-    if (empty($pass)) {
-        $errors['pass'] = "Es obligatori posar la contrasenya";
-    } elseif (strlen($pass) < 8) {
-        $errors['pass'] = "Mínim 8 caràcters";
-    }
+comprovarPassword($pass,$errors,"pass");
 
 
     // Mostrar errors o processar
