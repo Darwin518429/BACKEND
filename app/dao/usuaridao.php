@@ -51,9 +51,9 @@ class UsuariDAO
         return new Usuari(
             (int) $fila['id_usuari'],
             $fila['nom'],
-            $fila['cognom'],
+            $fila['cognom'] ?? '',        // per si GitHub no dona cognom
             $fila['email'],
-            $fila['password']
+            $fila['password'] ?? ''       //  NULL als usuaris de GitHub
         );
     }
 
@@ -87,5 +87,32 @@ class UsuariDAO
     {
         $consulta = $this->PDO->prepare("UPDATE usuari SET password = :pass WHERE id_usuari = :id");
         $consulta->execute([':pass' => $hash, ':id' => $id]);
+    }
+
+        // CREAR USUARI SOCIAL (sense contrasenya) → retorna l'id nou
+    public function createSocialUser(string $nom, string $cognom, string $email, string $proveidor): int
+    {
+        $consulta = $this->PDO->prepare(
+            "INSERT INTO usuari (nom, cognom, email, password, social_provider)
+             VALUES (:nom, :cognom, :email, NULL, :proveidor)"
+        );
+        $consulta->execute([
+            ':nom'       => $nom,
+            ':cognom'    => $cognom,
+            ':email'     => $email,
+            ':proveidor' => $proveidor,
+        ]);
+
+        return (int) $this->PDO->lastInsertId();
+    }
+
+    // PROVEÏDOR SOCIAL ('github'...) o null si és un usuari normal
+    public function getSocialProvider(string $email): ?string
+    {
+        $consulta = $this->PDO->prepare("SELECT social_provider FROM usuari WHERE email = :email");
+        $consulta->execute([':email' => $email]);
+
+        $valor = $consulta->fetchColumn();
+        return $valor ?: null;
     }
 }

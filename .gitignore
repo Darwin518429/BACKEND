@@ -1,0 +1,5 @@
+# Llibreries de Composer (es tornen a instal·lar amb "composer install")
+vendor/
+
+# Claus secretes (GitHub, Google, reCAPTCHA...)
+config/env.php

@@ -9,7 +9,7 @@ setcookie($name, $valor, [
     'domain'   => '',                           // Nomes a la web on es va crear  (lo más seguro)
     'secure'   => !empty($_SERVER['HTTPS']),    //Nomes per  HTTPS si la web lo tiene (en XAMPP será false)
     'httponly' => true,                         // JavaScript no puede leerla
-    'samesite' => 'Strict',                        // Nomes en la propia web 
+    'samesite' => 'Lax',                        // Nomes en la propia web 
 ]);
 
 }
@@ -24,7 +24,7 @@ function esborrarCookie(string $name): void
         'domain'   => '',
         'secure'   => !empty($_SERVER['HTTPS']),
         'httponly' => true,
-        'samesite' => 'Strict',
+        'samesite' => 'Lax',
     ]);
     unset($_COOKIE[$name]);            // Netejar $_COOKIE en el servidor 
 }

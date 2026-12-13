@@ -69,8 +69,11 @@
                     <p>O AMB</p>
                     <span></span>
                 </div>
-                <button class="botons" type="submit">Google</button>
-                <button class="botons" type="submit">Git hub</button>
+                <a href="/Practicas/Backend/pt04_Darwin_Biag/app/controller/oauth/google.php" class="botons">
+    Inicia sessió amb Google
+</a>
+                <a href="/Practicas/Backend/pt04_Darwin_Biag/app/controller/oauth/github.php" class="botons">GitHub
+</a>
 
 
             </form>

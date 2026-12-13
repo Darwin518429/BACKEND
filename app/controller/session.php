@@ -12,7 +12,7 @@ function startSession(): void
             'domain'   => '',                           // Només aquesta web del domini amb '' no $_SERVER['HTTP_HOST'](Permetre tambe subdominis) 
             'secure'   => !empty($_SERVER['HTTPS']),    // Només HTTPS, si n'hi ha
             'httponly' => true,                         // No accessible per JS
-            'samesite' => 'Strict',                     // Protecció CSRF
+            'samesite' => 'Lax',                     // Protecció CSRF
         ]);
     //config de la sessio  te mes parametes pero son per la cookie de session (ja el tinc  configurat)
 session_start([

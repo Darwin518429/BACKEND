@@ -11,7 +11,8 @@ CREATE TABLE usuari (
     nom VARCHAR(100) NOT NULL,
     cognom VARCHAR(100) NOT NULL, 
     email VARCHAR(150) NOT NULL ,
-    password VARCHAR(255) NOT NULL,
+    password VARCHAR(255)  NULL,
+    social_provider VARCHAR(20) NULL,
     data_registre TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT pk_usuaris PRIMARY KEY(id_usuari),
     CONSTRAINT uk_usuaris_email UNIQUE(email)

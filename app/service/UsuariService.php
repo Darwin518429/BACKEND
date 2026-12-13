@@ -40,16 +40,24 @@ function getUseremail(string $email ):Usuari{
 }
 
 
-function passVerify( string $correu, string $pass):Usuari{
-    $usuari = $this->usuariDAO->getUser($correu);
+    public function passVerify(string $correu, string $pass): Usuari
+    {
+        // NOU: els usuaris de GitHub no poden entrar amb contrasenya
+        $proveidor = $this->usuariDAO->getSocialProvider($correu);
+        if ($proveidor !== null) {
+            // ucfirst  la primera lletrea el posa mayuscula 
+            throw new Exception("Has d'iniciar sessió amb " . ucfirst($proveidor) . ".");
+        }
 
-    if ($usuari === null || !password_verify($pass, $usuari->getPassword())) {
-        throw new Exception("Error no s'ha pogut completar el process");
+        $usuari = $this->usuariDAO->getUser($correu);
+
+        if ($usuari === null || !password_verify($pass, $usuari->getPassword())) {
+            throw new Exception("Email o contrasenya incorrectes");
+        }
+
+        $usuari->setPassword('');
+        return $usuari;
     }
-
-    $usuari->setPassword('');   // fuera el hash
-    return $usuari;                
-}
 
 
 // OBTENIR L'USUARI PER ID (sense la contrasenya)
@@ -89,5 +97,38 @@ function passVerify( string $correu, string $pass):Usuari{
         $hash = password_hash($nova, PASSWORD_DEFAULT);
         $this->usuariDAO->updatePassword($id, $hash);
     }
-}
+
+        // LOGIN SOCIAL: si l'usuari existeix, entra; si és nou, es crea
+    public function loginSocial(string $email, string $nom, string $cognom, string $proveidor): Usuari
+    {
+        $usuari = $this->usuariDAO->getUser($email);
+
+        // És nou  es crea sense contrasenya
+        if ($usuari === null) {
+            $id = $this->usuariDAO->createSocialUser($nom, $cognom, $email, $proveidor);
+            return $this->getUserById($id);
+        }
+
+        // Ja existeix: ha d'haver-se registrat amb AQUEST proveïdor
+        $proveidorGuardat = $this->usuariDAO->getSocialProvider($email);
+
+        if ($proveidorGuardat === null) {
+            throw new Exception("Aquest correu ja està registrat. Inicia sessió amb la contrasenya.");
+        }
+        if ($proveidorGuardat !== $proveidor) {
+            throw new Exception("Has d'iniciar sessió amb " . ucfirst($proveidorGuardat) . ".");
+        }
+
+        $usuari->setPassword('');
+        return $usuari;
+    }
+
+    // SABER SI UN USUARI ÉS SOCIAL (per amagar "Canviar contrasenya" al perfil)
+    public function getSocialProvider(string $email): ?string
+    {
+        return $this->usuariDAO->getSocialProvider($email);
+    }
+
+
+    }
 ?>

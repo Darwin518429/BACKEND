@@ -8,6 +8,10 @@ if (getSessionUserId() !== null) {
     header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
     exit;
 }
+if (isset($_SESSION['error'])) {
+    $errors['general'] = $_SESSION['error'];
+    unset($_SESSION['error']);
+}
 
 $errors = [];
 
