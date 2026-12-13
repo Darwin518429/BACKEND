@@ -42,7 +42,7 @@ function getSessionUserId(): ?int
     }
 
     // TIMEOUT: si fa més de 30 minuts que no fa res → tancar sessió
-    $timeout = 30 * 60;   // 30 minuts (en segons)
+    $timeout =  10;//30 * 60;   // 30 minuts (en segons)
     if (isset($_SESSION['ultima_activitat']) && time() - $_SESSION['ultima_activitat'] > $timeout) {
         logout();
         header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/Login.php?timeout=1");

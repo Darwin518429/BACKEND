@@ -117,7 +117,7 @@ try {
     exit;
 
 } catch (Exception $e) {
-    // L'usuari ja no existeix → tancar sessió
+    // L'usuari ja no existeix : tancar sessió
     logout();
     header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/Login.php");
     exit;

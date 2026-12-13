@@ -4,6 +4,9 @@ require_once __DIR__ . "/../service/DocService.php";
 
 
 $idUser = getSessionUserId();
+if (isset($_GET['timeout'])) {
+    $errors['general'] = "La sessió ha caducat per inactivitat. Torna a iniciar sessió.";
+}
 if ($idUser === null) {
     header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/Login.php");
     exit;
