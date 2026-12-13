@@ -13,14 +13,14 @@ class docDAO
         /*id_document	titol	contingut	id_usuari	id_carpeta	data_creacio	fecha_modificacion*/
 
         $stmt = $this->PDO->prepare(
-            "INSERT INTO document (titol, contingut, id_usuari, id_carpeta)
-             VALUES (:titol, :contingut, :id_usuari, :id_carpeta)"
+            "INSERT INTO document (titol, contingut, id_usuari)
+             VALUES (:titol, :contingut, :id_usuari)"
         );
         $stmt->execute([
             ':titol'      => $doc->getTitol(),
             ':contingut'  => $doc->getContingut(),
             ':id_usuari'  => $doc->getIdUsuari(),
-            ':id_carpeta' => $doc->getIdCarpeta(),
+
         ]);
 
         return (int) $this->PDO->lastInsertId();
@@ -139,7 +139,6 @@ public function deleteDoc(int $idDoc, int $idUsuari): bool
             $fila['titol'] ?? '',
             $fila['contingut'] ?? '',
             (int) $fila['id_usuari'],
-            $fila['id_carpeta'] !== null ? (int) $fila['id_carpeta'] : null,
             $fila['data_creacio'] ?? null,
             $fila['fecha_modificacion'] ?? null
         );
