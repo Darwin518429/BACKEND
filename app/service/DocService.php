@@ -47,12 +47,13 @@ public function  getcountDoc(int $id_usuari):int{
 
   return $this->dao->numeroTotal($id_usuari);
 }
-public function insertContent(string $titol, string $txt, int $id_user,int $id_doc):void{
+public function insertContent(string $titol, string $txt, int $id_user,int $id_doc,int $privat):void{
 if($titol === '')  throw new Exception("Error en  titol");
 if($id_doc < 0)  throw new Exception("Error en  id docs");
 if($id_user < 0)  throw new Exception("Error en   id user docs");
+if($privat === null)  throw new Exception("Error en  crear el document");
 //COMPROVACIONS
-$this->dao->insertContingut($titol,$txt,$id_user,$id_doc);
+$this->dao->insertContingut($titol,$txt,$id_user,$id_doc,$privat);
 }
 
 public function getAllDocs(int $id):array{
@@ -98,8 +99,16 @@ public function esborrarDoc(int $id_doc, int $id_user):void{
 }
 
 
+public function llistarPublics(): array
+{
+    return $this->dao->getPublicDocs();
+}
 
 
+public function getDocumentPublic (int $id){
+
+return $this->dao->getPublicDocById($id);
+}
 }
 
 

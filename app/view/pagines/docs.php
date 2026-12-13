@@ -1,4 +1,5 @@
 <?php
+
 /** @var Document $doc */
 /** @var string|null $error */
 ?>
@@ -21,10 +22,10 @@
 
 <body>
 
-        <?php 
-    $components = ['notificacions','idioma','usuari'];
+    <?php
+    $components = ['notificacions', 'idioma', 'usuari'];
     include __DIR__ . "/../layout/headerOriginal.php";
-     ?>
+    ?>
     <main class="mx-auto w-full max-w-7xl px-6 py-8">
 
         <?php if (!empty($error)): ?>
@@ -68,8 +69,7 @@
                         value="<?php echo  htmlspecialchars($doc->getTitol()) ?>"
                         aria-label="Nom del document"
                         required
-                        placeholder="Titol"
-                        >
+                        placeholder="Titol">
 
                     <div class="flex flex-wrap gap-2">
 
@@ -90,6 +90,20 @@
                             Desar
                         </button>
 
+                        <label class="flex cursor-pointer items-center gap-3 select-none">
+                            <input type="checkbox" name="public" value="1" class="peer sr-only"
+                                <?php echo $doc->isPrivat() ? '' : 'checked' ?>>
+
+                            <!-- Interruptor -->
+                            <span class="relative h-6 w-11 rounded-full bg-[var(--color-deep-mocha)]/25 transition
+                 peer-checked:bg-[var(--color-deep-mocha)]
+                 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition
+                 peer-checked:after:translate-x-5"></span>
+
+                            <!-- Text que canvia segons l'estat -->
+                            <span class="text-sm font-medium peer-checked:hidden"> Privat</span>
+                            <span class="hidden text-sm font-medium peer-checked:inline"> Públic</span>
+                        </label>
                     </div>
 
                 </div>
@@ -117,9 +131,9 @@
                     <span class="mx-1 h-7 w-px bg-[var(--color-deep-mocha)]/20"></span>
 
 
-<button type="button" data-cmd="justifyLeft"   title="Esquerra" class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 hover:bg-[var(--color-bone)]">Esq</button>
-<button type="button" data-cmd="justifyCenter" title="Centre"   class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 hover:bg-[var(--color-bone)]">Cen</button>
-<button type="button" data-cmd="justifyRight"  title="Dreta"    class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 hover:bg-[var(--color-bone)]">Dre</button>
+                    <button type="button" data-cmd="justifyLeft" title="Esquerra" class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 hover:bg-[var(--color-bone)]">Esq</button>
+                    <button type="button" data-cmd="justifyCenter" title="Centre" class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 hover:bg-[var(--color-bone)]">Cen</button>
+                    <button type="button" data-cmd="justifyRight" title="Dreta" class="rounded-lg border border-[var(--color-deep-mocha)]/20 bg-white px-4 py-2 hover:bg-[var(--color-bone)]">Dre</button>
 
                     <span class="mx-1 h-7 w-px bg-[var(--color-deep-mocha)]/20"></span>
 
@@ -137,9 +151,9 @@
 
                 <!-- Zona d'escriptura -->
                 <div class="bg-[var(--color-bone)]/50 p-4 sm:p-8">
-                   <div id="editor" contenteditable="true"
-    data-placeholder="Comença a escriure aquí..."
-    class="mx-auto block min-h-[550px] w-full max-w-4xl bg-white p-8 text-base leading-8 text-[var(--color-deep-mocha)] shadow-sm outline-none sm:p-12"><?php echo $doc->getContingut() ?></div>
+                    <div id="editor" contenteditable="true"
+                        data-placeholder="Comença a escriure aquí..."
+                        class="mx-auto block min-h-[550px] w-full max-w-4xl bg-white p-8 text-base leading-8 text-[var(--color-deep-mocha)] shadow-sm outline-none sm:p-12"><?php echo $doc->getContingut() ?></div>
                 </div>
 
                 <!-- Informació -->
@@ -160,4 +174,5 @@
 
 
 </body>
+
 </html>

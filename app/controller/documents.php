@@ -2,7 +2,7 @@
 require_once __DIR__ . "/session.php";
 require_once __DIR__ . "/../service/DocService.php";
 
-
+//TANCAR SESSIO
 $idUser = getSessionUserId();
 if (isset($_GET['timeout'])) {
     $errors['general'] = "La sessió ha caducat per inactivitat. Torna a iniciar sessió.";
@@ -16,10 +16,10 @@ $idDoc   = (int)($_GET["id"] ?? 0);
 $service = new docService();
 
 try {
-    // 2. DESAR (si s'ha premut el botó)
+    // 2. DESAR
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn-desar'])) {
         $titol     = trim($_POST['nom'] ?? '');
-
+        $privat= $privat = isset($_POST['public']) ? 0 : 1;   // marcat (públic) → 0 · desmarcat (privat) → 1
         $contingut = $_POST['textEdit'] ?? '';
         // NETEJAR I LIMPIAR EL CONTINGUT --> TREURE LES TAGS I ESCRIURE NOMES EL CONTINGUT 
         $contingut = strip_tags($contingut, '<b><strong><i><em><u><ul><ol><li><p><br><div>');
@@ -38,7 +38,7 @@ try {
         $contingut = str_replace('[DRETA]',    '<div style="text-align:right">',  $contingut);
         $contingut = str_replace('[ESQUERRA]', '<div style="text-align:left">',   $contingut);
 
-        $service->insertContent($titol, $contingut, $idUser, $idDoc);
+        $service->insertContent($titol, $contingut, $idUser, $idDoc,$privat);
 
         header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/documents.php?id=" . $idDoc);
         exit;
@@ -51,6 +51,11 @@ try {
     header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
     exit;
     }
+
+
+
+    
+    
    $doc = $service->getDocumentid($idDoc, $idUser);
 } catch (PDOException $e) {
     error_log($e->getMessage());

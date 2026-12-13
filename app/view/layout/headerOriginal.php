@@ -13,7 +13,7 @@ $disponibles = [
 
     <!-- ESQUERRA: sempre igual -->
     <div class="filaInterior">
-        <h1>WINDOCS</h1>
+        <h1><a href="/Practicas/Backend/pt04_Darwin_Biag/index.php">WINDOCS</a></h1>
         <nav>
             <?php include __DIR__ . "/components/menuAjuda.php"; ?>
         </nav>

@@ -9,12 +9,6 @@ if (!isset($_SESSION['id_user'])) {
 }else{
 
 
-
-
-
-
-
-
 try{
 
 $doc = new docService();

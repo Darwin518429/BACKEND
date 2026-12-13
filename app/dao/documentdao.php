@@ -58,11 +58,11 @@ class docDAO
         return $docs;  
     }
 
-    public function insertContingut(string $titol, string $txt, int $id_user, int $id_doc): void
+    public function insertContingut(string $titol, string $txt, int $id_user, int $id_doc, int $privat): void
     {
         $stmt = $this->PDO->prepare(
             "UPDATE document
-         SET titol = :titol, contingut = :contingut
+         SET titol = :titol, contingut = :contingut,privat = :visio
          WHERE id_document = :id AND id_usuari = :usuari"
         );
 
@@ -71,6 +71,7 @@ class docDAO
             ':contingut' => $txt,
             ':usuari'    => $id_user,
             ':id'        => $id_doc,
+            ':visio'     => $privat
         ]);
 
         // return $stmt->rowCount() > 0;
@@ -132,15 +133,57 @@ public function deleteDoc(int $idDoc, int $idUsuari): bool
     return $consulta->rowCount() > 0;
 }
 
-    private function toDocument(array $fila): Document
-    {
-        return new Document(
-            (int) $fila['id_document'],
-            $fila['titol'] ?? '',
-            $fila['contingut'] ?? '',
-            (int) $fila['id_usuari'],
-            $fila['data_creacio'] ?? null,
-            $fila['fecha_modificacion'] ?? null
+public function getPublicDocById(int $idDoc): ?Document{
+        $stmt = $this->PDO->prepare(
+            "SELECT * FROM document WHERE id_document = :id AND privat = 0"
         );
+        $stmt->execute([':id' => $idDoc]);
+
+        $fila = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $fila ? $this->toDocument($fila) : null;
     }
+
+
+/**
+ * Tots els documents públics amb les dades del seu autor
+ * @return array  Cada element: ['doc' => Document, 'autor' => array]
+ */
+public function getPublicDocs(): array
+{
+    $stmt = $this->PDO->prepare(
+        "SELECT d.*, u.nom, u.cognom, u.email
+         FROM document d
+        INNER  JOIN usuari u ON u.id_usuari = d.id_usuari
+         WHERE d.privat = 0
+         ORDER BY d.fecha_modificacion DESC"
+    );
+    $stmt->execute();
+
+    $resultat = [];
+    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $fila) {
+        $resultat[] = [
+            'doc'   => $this->toDocument($fila),
+            'autor' => [
+                'nom'    => $fila['nom'],
+                'cognom' => $fila['cognom'],
+                'email'  => $fila['email'],
+            ],
+        ];
+    }
+    return $resultat;
+}
+
+
+  private function toDocument(array $fila): Document
+{
+    return new Document(
+        (int) $fila['id_document'],          // 1. id
+        $fila['titol'] ?? '',                // 2. títol
+        $fila['contingut'] ?? '',            // 3. contingut
+        (int) $fila['id_usuari'],            // 4. id usuari
+        $fila['data_creacio'] ?? null,       // 5. data creació
+        $fila['fecha_modificacion'] ?? null, // 6. data modificació
+        (bool) $fila['privat']               // 7. privat
+    );
+}
 }
