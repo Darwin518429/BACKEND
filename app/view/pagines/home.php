@@ -97,31 +97,44 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
                 <div class="flex flex-wrap items-center gap-6">
                     <h3>Inici</h3>
 
+                    <?php
+                    // Sempre 3 números: l'anterior, l'actual i el següent
+                    $desde = max(1, min($npage - 1, $nPages - 2));
+                    $fins  = min($nPages, $desde + 2);
+
+                    // Classe dels botons
+                    $btn = "inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95";
+                    ?>
+
                     <!-- Paginació -->
-                    <nav class="flex items-center gap-1.5" aria-label="Paginació">
-                        <?php if ($npage > 1): ?>
-                            <a href="<?php echo $base ?>?numPag=<?php echo $npage - 1 ?>&limit=<?php echo  $quantitatPagina ?>"
-                                aria-label="Pàgina següent"
-                                class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">Anterior</a>
-                        <?php endif; ?>
+                  <?php
+// Només 3 números al voltant de la pàgina actual
+$desde = max(1, min($npage - 1, $nPages - 2));
+$fins  = min($nPages, $desde + 2);
+?>
 
-                        <?php for ($i = 1; $i <= $nPages; $i++): ?>
+<!-- Paginació -->
+<nav class="flex items-center gap-1.5" aria-label="Paginació">
+    <?php if ($npage > 1): ?>
+        <a href="<?php echo $base ?>?numPag=<?php echo $npage - 1 ?>&limit=<?php echo $quantitatPagina ?>"
+            aria-label="Pàgina anterior"
+            class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">Anterior</a>
+    <?php endif; ?>
 
-<a href="<?php echo  $base ?>?numPag=<?php echo  $i ?>&limit=<?php echo  $quantitatPagina ?>"
-    <?php echo  $i === (int)$npage ? 'aria-current="page"' : '' ?>
-    aria-label="Pàgina <?php echo $i ?>"
-    class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95
-           aria-[current=page]:bg-transparent aria-[current=page]:text-[var(--color-parchment)] aria-[current=page]:font-bold aria-[current=page]:ring-2 aria-[current=page]:ring-[var(--color-parchment)] aria-[current=page]:pointer-events-none"><?= $i ?></a>
+    <?php for ($i = $desde; $i <= $fins; $i++): ?>
+        <a href="<?php echo $base ?>?numPag=<?php echo $i ?>&limit=<?php echo $quantitatPagina ?>"
+            <?php echo $i === (int)$npage ? 'aria-current="page"' : '' ?>
+            aria-label="Pàgina <?php echo $i ?>"
+            class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95
+                   aria-[current=page]:bg-transparent aria-[current=page]:text-[var(--color-parchment)] aria-[current=page]:font-bold aria-[current=page]:ring-2 aria-[current=page]:ring-[var(--color-parchment)] aria-[current=page]:pointer-events-none"><?php echo $i ?></a>
+    <?php endfor; ?>
 
-                        <?php endfor; ?>
-
-                        <?php if ($npage < $nPages): ?>
-                            <a
-                                aria-label="Pàgina següent"
-                                class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95"
-                                href="<?php echo  $base ?>?numPag=<?php echo  $npage + 1 ?>&limit=<?php echo  $quantitatPagina ?>">Següent</a>
-                        <?php endif; ?>
-                    </nav>
+    <?php if ($npage < $nPages): ?>
+        <a href="<?php echo $base ?>?numPag=<?php echo $npage + 1 ?>&limit=<?php echo $quantitatPagina ?>"
+            aria-label="Pàgina següent"
+            class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">Següent</a>
+    <?php endif; ?>
+</nav>
 
                     <!-- Separador -->
                     <span class="hidden h-6 w-px bg-[var(--color-parchment)] opacity-30 md:block"></span>

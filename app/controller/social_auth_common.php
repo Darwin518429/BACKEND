@@ -5,8 +5,7 @@
 require_once __DIR__ . "/session.php";
 require_once __DIR__ . "/../service/UsuariService.php";
 
-function autenticarSocial(Hybridauth\Adapter\AdapterInterface $adapter, string $proveidor): void
-{
+function autenticarSocial(Hybridauth\Adapter\AdapterInterface $adapter, string $proveidor): void{
     $login = "/Practicas/Backend/pt04_Darwin_Biag/app/controller/Login.php";
     $home  = "/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php";
 
@@ -16,12 +15,13 @@ function autenticarSocial(Hybridauth\Adapter\AdapterInterface $adapter, string $
         // 1. Anar al proveïdor (1a vegada) o recollir la resposta (en tornar)
         $adapter->authenticate();
 
-        // 2. Les dades de l'usuari
+        // 2. Les dades de l'usuari agafades del github 
         $perfil = $adapter->getUserProfile();
         $email  = $perfil->email ?? '';
         $nom    = $perfil->firstName ?: ($perfil->displayName ?: 'Usuari');
         $cognom = $perfil->lastName ?? '';
 
+        //TANQUME COM LA OCNEIXO 
         $adapter->disconnect();
 
         if ($email === '') {

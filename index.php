@@ -13,6 +13,7 @@ try {
     // IGUAL QUE AL HOME: quantitat per pàgina (URL > cookie > per defecte) ──
     $numeros    = [5, 10, 50];
     $perDefecte = 5;
+    //PASAR A ARRAY
     $permesos   = array_map('strval', $numeros);
 
     if (isset($_GET['limit']) && in_array($_GET['limit'], $permesos, true)) {
@@ -22,15 +23,15 @@ try {
         $quantitatPagina = (int) llegirCookie('pagina', $permesos, (string) $perDefecte);
     }
 
-    // ← CANVI 2: comptar els documents PÚBLICS (no els de l'usuari)
+    //  CANVI 2: comptar els documents PÚBLICS (no els de l'usuari)
     $nPages = $doc->totalPaginesPublics($quantitatPagina);
 
-    // ── IGUAL QUE AL HOME: pàgina actual ──
+    // IGUAL QUE AL HOME: pàgina actual ──
     $npage = (int)($_GET["numPag"] ?? 1);
     $npage = $npage > 0 && $npage <= $nPages ? $npage : 1;
 
-    // ← CANVI 3: els documents PÚBLICS d'aquesta pàgina
-    $publics = $doc->llistarPublics($npage, $quantitatPagina);
+    //  CANVI 3: els documents PÚBLICS d'aquesta pàgina
+    $publics = $doc->llistarPublicsPagina($npage, $quantitatPagina);
 
 } catch (Exception $e) {
     error_log($e->getMessage());
