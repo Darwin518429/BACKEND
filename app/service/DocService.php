@@ -109,6 +109,24 @@ public function getDocumentPublic (int $id){
 
 return $this->dao->getPublicDocById($id);
 }
+
+// ─── Dins de la classe docService (substitueix el llistarPublics que tenies) ───
+
+    /** @return array  Cada element: ['doc' => Document, 'autor' => array] */
+    public function llistarPublicsPagina(int $pagina, int $quantitat): array
+    {
+        if ($quantitat <= 0) {
+            throw new Exception("Quantitat de resultats no vàlida");
+        }
+        $salt = max(0, ($pagina - 1) * $quantitat);
+        return $this->dao->getPublicsDocs($quantitat, $salt);
+    }
+
+    public function totalPaginesPublics(int $quantitat): int
+    {
+        $total = $this->dao->countPublicDocs();
+        return max(1, (int) ceil($total / $quantitat));
+    }
 }
 
 

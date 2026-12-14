@@ -186,4 +186,43 @@ public function getPublicDocs(): array
         (bool) $fila['privat']               // 7. privat
     );
 }
+
+// ─── Dins de la classe docDAO (substitueix el getPublicDocs que tenies) ───
+
+    /**
+     * Documents públics d'una pàgina, amb les dades de l'autor
+     * @return array  Cada element: ['doc' => Document, 'autor' => array]
+     */
+    public function getPublicsDocs(int $limit, int $salt): array{
+        $stmt = $this->PDO->prepare(
+            "SELECT d.*, u.nom, u.cognom
+             FROM document d
+             INNER JOIN usuari u ON u.id_usuari = d.id_usuari
+             WHERE d.privat = 0
+             ORDER BY d.fecha_modificacion DESC
+             LIMIT :limitar OFFSET :salt"
+        );
+        $stmt->bindValue(':limitar', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':salt', $salt, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $resultat = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $fila) {
+            $resultat[] = [
+                'doc'   => $this->toDocument($fila),
+                'autor' => ['nom' => $fila['nom'], 'cognom' => $fila['cognom']],
+            ];
+        }
+        return $resultat;
+    }
+
+    // QUANTS documents públics hi ha (per calcular les pàgines)
+    public function countPublicDocs(): int
+    {
+        $stmt = $this->PDO->prepare("SELECT COUNT(*) FROM document WHERE privat = 0");
+        $stmt->execute();
+
+        return (int) $stmt->fetchColumn();
+    }
+
 }

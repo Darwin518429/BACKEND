@@ -1,29 +1,43 @@
 <?php
-require_once  __DIR__ . "/app/controller/session.php";
+require_once __DIR__ . "/app/controller/session.php";
 require_once __DIR__ . "/app/service/DocService.php";
 require_once __DIR__ . "/app/controller/cookies.php";
 
-
-
-// Només per saber quin header mostrar
+// ← CANVI 1: NO es demana sessió, només mirem si n'hi ha (per al header)
 $logejat = getSessionUserId() !== null;
-
-$error = null;
-
-// Si venim de veure.php amb un document que no existeix o és privat
-if (isset($_GET['error'])) {
-    $error = "Aquest document no està disponible.";
-}
+$error   = isset($_GET['error']) ? "Aquest document no està disponible." : null;
 
 try {
-    $docService = new docService();
-    $publics = $docService->llistarPublics();
+    $doc = new docService();
 
-} catch (PDOException $e) {
+    // IGUAL QUE AL HOME: quantitat per pàgina (URL > cookie > per defecte) ──
+    $numeros    = [5, 10, 50];
+    $perDefecte = 5;
+    $permesos   = array_map('strval', $numeros);
+
+    if (isset($_GET['limit']) && in_array($_GET['limit'], $permesos, true)) {
+        $quantitatPagina = (int) $_GET['limit'];
+        crearCookie('pagina', $_GET['limit']);
+    } else {
+        $quantitatPagina = (int) llegirCookie('pagina', $permesos, (string) $perDefecte);
+    }
+
+    // ← CANVI 2: comptar els documents PÚBLICS (no els de l'usuari)
+    $nPages = $doc->totalPaginesPublics($quantitatPagina);
+
+    // ── IGUAL QUE AL HOME: pàgina actual ──
+    $npage = (int)($_GET["numPag"] ?? 1);
+    $npage = $npage > 0 && $npage <= $nPages ? $npage : 1;
+
+    // ← CANVI 3: els documents PÚBLICS d'aquesta pàgina
+    $publics = $doc->llistarPublics($npage, $quantitatPagina);
+
+} catch (Exception $e) {
     error_log($e->getMessage());
+    $error   = "No s'han pogut carregar els documents";
     $publics = [];
-    $error = "Ara mateix no es poden carregar els documents.";
+    $nPages  = 1;
+    $npage   = 1;
 }
 
 include __DIR__ . "/app/view/pagines/homePublic.php";
-?>
