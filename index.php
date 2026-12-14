@@ -15,6 +15,7 @@ try {
     $perDefecte = 5;
     //PASAR A ARRAY
     $permesos   = array_map('strval', $numeros);
+    
     //OBTINDRE ERRORS
     $ordresKey = array_keys(ORDRES);
     if (isset($_GET['ordre']) && in_array($_GET['ordre'],$ordresKey )) {

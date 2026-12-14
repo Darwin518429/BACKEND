@@ -195,7 +195,7 @@ $ordreDefault = $this->OrdreConsulta($ordre,"d");
      * Documents públics d'una pàgina, amb les dades de l'autor
      * @return array  Cada element: ['doc' => Document, 'autor' => array]
      */
-    public function getPublicsDocs(int $limit, int $salt,$ordre="az"): array{
+    public function getPublicsDocs(int $limit, int $salt,$ordre="recent"): array{
        
     $ordreDefault = $this->OrdreConsulta($ordre,"d");
     $stmt = $this->PDO->prepare(

@@ -6,6 +6,7 @@
 /** @var int $quantitatPagina */
 /** @var array $numeros */
 /** @var bool $logejat */
+/** @var string $ordreSelect */
 
 // $Base CANVI: la base és l'index.php (arrel), no homeLogin.php
 $base = '/Practicas/Backend/pt04_Darwin_Biag/index.php';
@@ -88,7 +89,7 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/index.php';
 
                         <!-- Anterior -->
                         <?php if ($npage > 1): ?>
-                            <a href="<?php echo $base ?>?numPag=<?php echo $npage - 1 ?>&limit=<?php echo $quantitatPagina ?>"
+                            <a href="<?php echo $base ?>?numPag=<?php echo $npage - 1 ?>&limit=<?php echo $quantitatPagina ?>&ordre=<?php echo  $ordreSelect ?>"
                                 aria-label="Pàgina anterior"
                                 class="<?php echo $btn ?>">Anterior</a>
                         <?php endif; ?>
@@ -103,7 +104,7 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/index.php';
 
                         <!-- Següent -->
                         <?php if ($npage < $nPages): ?>
-                            <a href="<?php echo $base ?>?numPag=<?php echo $npage + 1 ?>&limit=<?php echo $quantitatPagina ?>"
+                            <a href="<?php echo $base ?>?numPag=<?php echo $npage + 1 ?>&limit=<?php echo $quantitatPagina ?>&ordre=<?php echo  $ordreSelect ?>"
                                 aria-label="Pàgina següent"
                                 class="<?php echo $btn ?>">Següent</a>
                         <?php endif; ?>
@@ -137,7 +138,7 @@ $base = '/Practicas/Backend/pt04_Darwin_Biag/index.php';
                             </svg>
                         </div>
                         <span class="hidden h-6 w-px bg-[var(--color-parchment)] opacity-30 md:block"></span>
-                        <?php include __DIR__ . "/../layout/components/ordreLlista.php" ?>
+                        <?php include __DIR__ . "/../layout/ordreLlista.php" ?>
                     </form>
 
 

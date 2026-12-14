@@ -5,6 +5,7 @@
 /** @var int $nPages */
 /** @var string   $contingut_Pagina*/
 /** @var array  $numeros**/
+/** @var string $ordreSelect */
 
 
 $base = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
@@ -116,7 +117,7 @@ $fins  = min($nPages, $desde + 2);
 <!-- Paginació -->
 <nav class="flex items-center gap-1.5" aria-label="Paginació">
     <?php if ($npage > 1): ?>
-        <a href="<?php echo $base ?>?numPag=<?php echo $npage - 1 ?>&limit=<?php echo $quantitatPagina ?>"
+        <a href="<?php echo $base ?>?numPag=<?php echo $npage - 1 ?>&limit=<?php echo $quantitatPagina ?>&ordre=<?php echo  $ordreSelect ?>"
             aria-label="Pàgina anterior"
             class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">Anterior</a>
     <?php endif; ?>
@@ -130,7 +131,7 @@ $fins  = min($nPages, $desde + 2);
     <?php endfor; ?>
 
     <?php if ($npage < $nPages): ?>
-        <a href="<?php echo $base ?>?numPag=<?php echo $npage + 1 ?>&limit=<?php echo $quantitatPagina ?>"
+        <a href="<?php echo $base ?>?numPag=<?php echo $npage + 1 ?>&limit=<?php echo $quantitatPagina ?>&ordre=<?php echo  $ordreSelect ?>"
             aria-label="Pàgina següent"
             class="inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--color-parchment)] px-2.5 font-medium text-[var(--color-deep-mocha)] no-underline transition hover:bg-[var(--color-bone)] active:scale-95">Següent</a>
     <?php endif; ?>
@@ -168,6 +169,8 @@ $fins  = min($nPages, $desde + 2);
                                 <path d="M1 1.5l5 5 5-5" />
                             </svg>
                         </div>
+                        <span class="hidden h-6 w-px bg-[var(--color-parchment)] opacity-30 md:block"></span>
+                        <?php include __DIR__ . "/../layout/ordreLlista.php" ?>
                     </form>
                 </div>
 

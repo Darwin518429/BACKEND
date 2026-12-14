@@ -2,6 +2,7 @@
 require_once  __DIR__ . "/session.php";
 require_once __DIR__ . "/../service/DocService.php";
 require_once __DIR__ . "/cookies.php";
+require_once __DIR__ . "/../../config/ordre.php";
 startSession();
 if (!isset($_SESSION['id_user'])) {
     header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/registrarUsuari.php");
@@ -22,6 +23,15 @@ $perDefecte = 5;
 // MIRA SI TE UN ATIBRBUT A LA URL I SI EN EL URL HI HA UN NUMERO QUE SURTEN EN LA LLISTA
 // Llista de valors permesos com a text (la URL i la cookie sempre són text)
 $permesos = array_map('strval', $numeros);   // [5, 10, 50] → ['5', '10', '50']
+
+
+    $ordresKey = array_keys(ORDRES);
+    if (isset($_GET['ordre']) && in_array($_GET['ordre'],$ordresKey )) {
+        $ordreSelect = $_GET['ordre'];
+        crearCookie('ordrePreferit', $_GET['ordre']);
+    } else {
+        $ordreSelect = llegirCookie('ordrePreferit', ORDRES, "recent");
+    }
 
 // L'usuari n'ha triat un a la URL i és vàlid  es guarda
 if (isset($_GET['limit']) && in_array($_GET['limit'], $permesos, true)) {
@@ -53,7 +63,7 @@ $salt   = ($npage - 1) * $quantitatPagina;
 $nperdefecte = ($npage - 1) *  $quantitatPagina;
 
 
-$docs = $doc->perPagina($quantitatPagina,$salt,$_SESSION["id_user"]);
+$docs = $doc->perPagina($quantitatPagina,$salt,$_SESSION["id_user"],$ordreSelect);
 }
 catch(Exception $e){
     error_log($e->getMessage());          // el detalle va al log

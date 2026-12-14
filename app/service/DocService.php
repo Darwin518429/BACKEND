@@ -66,7 +66,7 @@ public function getAllDocs(int $id):array{
 
 
 
-public function perPagina(int $limit, int $salt, int $user): array
+public function perPagina(int $limit, int $salt, int $user,$ordre="recent"): array
 {
     if ($user <= 0) {
         throw new Exception("Usuari no vàlid");
@@ -80,7 +80,7 @@ public function perPagina(int $limit, int $salt, int $user): array
         throw new Exception("Pàgina no vàlida");
     }
 
-    $docs = $this->dao->postPerpage($limit, $salt, $user);
+    $docs = $this->dao->postPerpage($limit, $salt, $user,$ordre);
 
     // Si el DAO no troba documents (null), retornem un array buit
     return $docs ?? [];
