@@ -99,27 +99,26 @@ public function esborrarDoc(int $id_doc, int $id_user):void{
 }
 
 
-public function llistarPublics(): array
+/*public function llistarPublics(): array
 {
     return $this->dao->getPublicDocs();
 }
-
-
+*/
 public function getDocumentPublic (int $id){
 
 return $this->dao->getPublicDocById($id);
 }
 
-// ─── Dins de la classe docService (substitueix el llistarPublics que tenies) ───
 
     /** @return array  Cada element: ['doc' => Document, 'autor' => array] */
-    public function llistarPublicsPagina(int $pagina, int $quantitat): array
+    public function llistarPublicsPagina(int $pagina, int $quantitat,string $ordre = 'recent'): array
     {
         if ($quantitat <= 0) {
             throw new Exception("Quantitat de resultats no vàlida");
         }
+        
         $salt = max(0, ($pagina - 1) * $quantitat);
-        return $this->dao->getPublicsDocs($quantitat, $salt);
+        return $this->dao->getPublicsDocs($quantitat, $salt,$ordre);
     }
 
     public function totalPaginesPublics(int $quantitat): int

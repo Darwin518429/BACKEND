@@ -16,7 +16,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script defer src="/Practicas/Backend/pt04_Darwin_Biag/public/js/editor.js"></script>
     <!-- CSS global -->
-    <link href="/Practicas/Backend/pt04_Darwin_Biag/public/css/global.css" rel="stylesheet">
+    <link href="/Practicas/Backend/pt04_Darwin_Biag/public/css/global.css" rel="stylesheet" />
 
 </head>
 

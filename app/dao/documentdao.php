@@ -94,13 +94,13 @@ class docDAO
         return (int) $consulta->fetchColumn();
     }
 
-   public function postPerpage(int $limit, int $salt, int $id_user): ?array
-    {
 
+   public function postPerpage(int $limit, int $salt, int $id_user,string $ordre = 'recent'): ?array{
+    $ordreDefault = $this->OrdreConsulta($ordre);
 
         //CONSULTA CON PREPARED STATMENT 
         $consulta = $this->PDO->prepare(
-            "SELECT * FROM document WHERE id_usuari = :user  ORDER BY titol ASC LIMIT :salt , :limitar "
+            "SELECT * FROM document WHERE id_usuari = :user " . $ordreDefault .  " LIMIT :salt , :limitar "
         );
 
         // AGAFAR ELS PARAMETRES DE LA CONSULTA I ESPECIFICAR EL TIPUS ABANS DE EXECUTAR LA CONSULTAPER OFFSET I LIMIT 
@@ -148,14 +148,16 @@ public function getPublicDocById(int $idDoc): ?Document{
  * Tots els documents públics amb les dades del seu autor
  * @return array  Cada element: ['doc' => Document, 'autor' => array]
  */
-public function getPublicDocs(): array
+public function getPublicDocs($ordre = "za"): array
 {
+
+$ordreDefault = $this->OrdreConsulta($ordre,"d");
+
     $stmt = $this->PDO->prepare(
         "SELECT d.*, u.nom, u.cognom, u.email
          FROM document d
         INNER  JOIN usuari u ON u.id_usuari = d.id_usuari
-         WHERE d.privat = 0
-         ORDER BY d.fecha_modificacion DESC"
+         WHERE d.privat = 0 " .  $ordreDefault 
     );
     $stmt->execute();
 
@@ -193,14 +195,16 @@ public function getPublicDocs(): array
      * Documents públics d'una pàgina, amb les dades de l'autor
      * @return array  Cada element: ['doc' => Document, 'autor' => array]
      */
-    public function getPublicsDocs(int $limit, int $salt): array{
-        $stmt = $this->PDO->prepare(
+    public function getPublicsDocs(int $limit, int $salt,$ordre="az"): array{
+       
+    $ordreDefault = $this->OrdreConsulta($ordre,"d");
+    $stmt = $this->PDO->prepare(
             "SELECT d.*, u.nom, u.cognom
              FROM document d
              INNER JOIN usuari u ON u.id_usuari = d.id_usuari
-             WHERE d.privat = 0
-             ORDER BY d.fecha_modificacion DESC
-             LIMIT :limitar OFFSET :salt"
+             WHERE d.privat = 0 " .
+            $ordreDefault . 
+            " LIMIT :limitar OFFSET :salt"
         );
         $stmt->bindValue(':limitar', $limit, PDO::PARAM_INT);
         $stmt->bindValue(':salt', $salt, PDO::PARAM_INT);
@@ -224,5 +228,33 @@ public function getPublicDocs(): array
 
         return (int) $stmt->fetchColumn();
     }
+
+
+    /*
+    
+    Valor (value)	Texto que se ve	Trozo de SQL que se pega
+    recent	Més recents	fecha_modificacion DESC, id_document DESC
+    antic	Més antics	fecha_modificacion ASC, id_document ASC
+    az	A : Z	titol ASC, id_document ASC
+    za	Z : A	titol DESC, id_document DESC
+    */
+
+private function OrdreConsulta(string $ordre, string $alias = ''): string
+{
+    // si hi ha alias, li posem el punt: "d."
+    $a = $alias !== '' ? $alias . '.' : '';
+
+    switch ($ordre) {
+        case "antic":
+            return "ORDER BY {$a}fecha_modificacion ASC, {$a}id_document ASC";
+        case "az":
+            return "ORDER BY {$a}titol ASC, {$a}id_document ASC";
+        case "za":
+            return "ORDER BY {$a}titol DESC, {$a}id_document DESC";
+        default:
+            return "ORDER BY {$a}fecha_modificacion DESC, {$a}id_document DESC";
+    }
+}
+
 
 }

@@ -2,7 +2,7 @@
 require_once __DIR__ . "/app/controller/session.php";
 require_once __DIR__ . "/app/service/DocService.php";
 require_once __DIR__ . "/app/controller/cookies.php";
-
+require __DIR__ . "/config/ordre.php";
 // ← CANVI 1: NO es demana sessió, només mirem si n'hi ha (per al header)
 $logejat = getSessionUserId() !== null;
 $error   = isset($_GET['error']) ? "Aquest document no està disponible." : null;
@@ -15,6 +15,14 @@ try {
     $perDefecte = 5;
     //PASAR A ARRAY
     $permesos   = array_map('strval', $numeros);
+    //OBTINDRE ERRORS
+    $ordresKey = array_keys(ORDRES);
+    if (isset($_GET['ordre']) && in_array($_GET['ordre'],$ordresKey )) {
+        $ordreSelect = $_GET['ordre'];
+        crearCookie('ordrePreferit', $_GET['ordre']);
+    } else {
+        $ordreSelect = llegirCookie('ordrePreferit', ORDRES, "recent");
+    }
 
     if (isset($_GET['limit']) && in_array($_GET['limit'], $permesos, true)) {
         $quantitatPagina = (int) $_GET['limit'];
@@ -31,7 +39,7 @@ try {
     $npage = $npage > 0 && $npage <= $nPages ? $npage : 1;
 
     //  CANVI 3: els documents PÚBLICS d'aquesta pàgina
-    $publics = $doc->llistarPublicsPagina($npage, $quantitatPagina);
+    $publics = $doc->llistarPublicsPagina($npage, $quantitatPagina,$ordreSelect);
 
 } catch (Exception $e) {
     error_log($e->getMessage());
