@@ -1,7 +1,7 @@
 <?php
 /* ============================================================
    VISTA DOCUMENTS PÚBLICS (nova interfície, com el home però sense Crear)
-   - Classes i estructura: les del teu disseny (index.html).
+   - Classes i estructura: (index.html).
    - [BACKEND] = el que he afegit o adaptat per al PHP.
 
    Variables que arriben del controlador (index.php), les de sempre:
@@ -15,12 +15,13 @@
 /** @var array  $numeros          opcions de quantitat [5, 10, 50] */
 /** @var string $ordreSelect      ordre actual ('recent', 'az'...) */
 /** @var string|null $error       missatge d'error */
-/* ORDRES → constant de config/ordres.php */
+/** @var string $cerca      missatge d'error */
+/* ORDRES : constant de config/ordres.php */
 
 // [BACKEND] URL del controlador i paràmetres que conserven els enllaços
 $base        = '/Practicas/Backend/pt04_Darwin_Biag/index.php';
 $ordreActual = $ordreSelect ?? 'recent';
-$extra       = '&limit=' . (int)$quantitatPagina . '&ordre=' . urlencode($ordreActual);
+$extra       = '&limit=' . $quantitatPagina . '&ordre=' . urlencode($ordreActual) . '&search=' . $cerca;
 
 // [BACKEND] Paginació: sempre 3 números (anterior, actual, següent)
 $desde = max(1, min($npage - 1, $nPages - 2));
@@ -81,22 +82,29 @@ $fins  = min($nPages, $desde + 2);
                 <!-- [BACKEND] afegit el h1 al qual apunta aria-labelledby="titolInici" -->
                 <h1 id="titolInici">Documents públics</h1>
 
-                <search>
-                    <!-- Cerca: de moment només visual -->
-                    <form class="grupbts" action="<?php echo htmlspecialchars($base) ?>" method="get">
-                        <input type="search" name="q" placeholder="Cercar" aria-label="Cercar documents">
-                        <button type="submit" aria-label="Confirma cerca">
-                            <svg id="lupa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB"
-                                stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
-                                aria-hidden="true" focusable="false">
-                                <circle cx="38" cy="26" r="18" />
-                                <circle cx="38" cy="26" r="12" fill="none" />
-                                <path d="M25 39L8 56" fill="none" stroke-width="6" />
-                                <path d="M25 39L8 56" fill="none" stroke="#F4F0EB" stroke-width="2" />
-                            </svg>
-                        </button>
-                    </form>
-                </search>
+<search>
+    <form class="grupbts" action="<?php echo htmlspecialchars($base) ?>" method="get">
+
+        <!-- Es conserven en fer la cerca -->
+        <input type="hidden" name="ordre" value="<?php echo htmlspecialchars($ordreSelect) ?>">
+        <input type="hidden" name="limit" value="<?php echo (int)$quantitatPagina ?>">
+
+        <!-- Cerca: es torna a escriure el que s'ha buscat -->
+        <input type="search" name="search" placeholder="Cercar" aria-label="Cercar"
+            value="<?php echo htmlspecialchars($_GET['search'] ?? '') ?>">
+
+        <button type="submit" aria-label="Confirma cerca">
+            <svg id="lupa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB"
+                stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true" focusable="false">
+                <circle cx="38" cy="26" r="18" />
+                <circle cx="38" cy="26" r="12" fill="none" />
+                <path d="M25 39L8 56" fill="none" stroke-width="6" />
+                <path d="M25 39L8 56" fill="none" stroke="#F4F0EB" stroke-width="2" />
+            </svg>
+        </button>
+    </form>
+</search>
             </header>
 
             <div id="scroll">
@@ -141,6 +149,7 @@ $fins  = min($nPages, $desde + 2);
              Així no cal embolicar-los i no es toca el disseny de .controlsPaginacio -->
         <form id="formPaginacio" class="hidden" method="get" action="<?php echo htmlspecialchars($base) ?>">
             <input type="hidden" name="numPag" value="1">
+            <input type="hidden" name="search" value="<?php echo htmlspecialchars($_GET['search'] ?? '') ?>">
         </form>
         <!-- [/BACKEND] -->
 

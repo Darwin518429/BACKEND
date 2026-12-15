@@ -14,7 +14,16 @@ try{
 
 $doc = new docService();
 
+
+
 // AIXO ES PER MIRAR SI HA  INICIAR SESSIO SI ESTA BUIT REDIRIGIR LOGIN 
+
+    if (isset($_GET['search'])) {
+        $cerca = $_GET['search'];
+        crearCookie('paraulaCercada',$cerca);
+    } else {
+        $cerca = "";
+    }
 
 //limits de la paginacio 
 $numeros = [5, 10, 50];
@@ -47,7 +56,7 @@ if (isset($_GET['limit']) && in_array($_GET['limit'], $permesos, true)) {
 //MAX y min : Devuelven numero mas  mmmayor o pequeños
  
 //Calcular el maxim  de pagines de la paginacio
-$nPages = max(1, (int)ceil($doc->getcountDoc($_SESSION["id_user"]) / $quantitatPagina));
+$nPages = max(1, (int)ceil($doc->getcountDoc($_SESSION["id_user"],$cerca) / $quantitatPagina));
 
 //NUMERO DE LA PAGINACIO PER DEFECTE SERA 1 
 $npage  = (int)($_GET["numPag"] ?? 1);
@@ -63,7 +72,7 @@ $salt   = ($npage - 1) * $quantitatPagina;
 $nperdefecte = ($npage - 1) *  $quantitatPagina;
 
 
-$docs = $doc->perPagina($quantitatPagina,$salt,$_SESSION["id_user"],$ordreSelect);
+$docs = $doc->perPagina($quantitatPagina,$salt,$_SESSION["id_user"],$ordreSelect,$cerca);
 }
 catch(Exception $e){
     error_log($e->getMessage());          // el detalle va al log

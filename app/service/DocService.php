@@ -42,10 +42,10 @@ if($doc === null )  throw new Exception("Error en obtneir document");
 return $doc;
 }
 
-public function  getcountDoc(int $id_usuari):int{
+public function  getcountDoc(int $id_usuari,string $cercar):int{
     if($id_usuari < 0)  throw new Exception("Error en  obtenir num docs");
 
-  return $this->dao->numeroTotal($id_usuari);
+  return $this->dao->numeroTotal($id_usuari,$cercar);
 }
 public function insertContent(string $titol, string $txt, int $id_user,int $id_doc,int $privat):void{
 if($titol === '')  throw new Exception("Error en  titol");
@@ -56,17 +56,11 @@ if($privat === null)  throw new Exception("Error en  crear el document");
 $this->dao->insertContingut($titol,$txt,$id_user,$id_doc,$privat);
 }
 
-public function getAllDocs(int $id):array{
-      if ($id <= 0) {
-            throw new Exception("Usuari no vàlid");
-        }
-        return $this->dao->getAllDocByUser($id) ?? [];
-}
 
 
 
 
-public function perPagina(int $limit, int $salt, int $user,$ordre="recent"): array
+public function perPagina(int $limit, int $salt, int $user,string $ordre, string $cercar): array
 {
     if ($user <= 0) {
         throw new Exception("Usuari no vàlid");
@@ -80,7 +74,7 @@ public function perPagina(int $limit, int $salt, int $user,$ordre="recent"): arr
         throw new Exception("Pàgina no vàlida");
     }
 
-    $docs = $this->dao->postPerpage($limit, $salt, $user,$ordre);
+    $docs = $this->dao->postPerpage($limit, $salt, $user,$ordre,$cercar);
 
     // Si el DAO no troba documents (null), retornem un array buit
     return $docs ?? [];
@@ -111,19 +105,19 @@ return $this->dao->getPublicDocById($id);
 
 
     /** @return array  Cada element: ['doc' => Document, 'autor' => array] */
-    public function llistarPublicsPagina(int $pagina, int $quantitat,string $ordre = 'recent'): array
+    public function llistarPublicsPagina(int $pagina, int $quantitat,string $ordre = 'recent', $cercar = ''): array
     {
         if ($quantitat <= 0) {
             throw new Exception("Quantitat de resultats no vàlida");
         }
         
         $salt = max(0, ($pagina - 1) * $quantitat);
-        return $this->dao->getPublicsDocs($quantitat, $salt,$ordre);
+        return $this->dao->getPublicsDocs($quantitat, $salt,$ordre,$cercar);
     }
 
-    public function totalPaginesPublics(int $quantitat): int
+    public function totalPaginesPublics(int $quantitat,string $cercar = ""): int
     {
-        $total = $this->dao->countPublicDocs();
+        $total = $this->dao->countPublicDocs($cercar);
         return max(1, (int) ceil($total / $quantitat));
     }
 }

@@ -6,6 +6,7 @@
 
    Variables que arriben del controlador (homeLogin.php), les de sempre:
    ============================================================ */
+/** @var string  $cerca            documents de la pàgina (objectes Document) */
 
 /** @var array  $docs             documents de la pàgina (objectes Document) */
 /** @var int    $npage            pàgina actual */
@@ -19,7 +20,7 @@
 // [BACKEND] URL del controlador i paràmetres que conserven els enllaços
 $base        = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';
 $ordreActual = $ordreSelect ?? 'recent';
-$extra       = '&limit=' . (int)$quantitatPagina . '&ordre=' . urlencode($ordreActual);
+$extra       = '&limit=' . $quantitatPagina . '&ordre=' . urlencode($ordreActual) . '&search=' . $cerca;
 
 // [BACKEND] Paginació: sempre 3 números (anterior, actual, següent)
 $desde = max(1, min($npage - 1, $nPages - 2));
@@ -109,19 +110,27 @@ $fins  = min($nPages, $desde + 2);
 
                 <search>
                     <!-- Cerca: de moment només visual -->
-                    <form class="grupbts" action="<?php echo htmlspecialchars($base) ?>" method="get">
-                        <input type="search" name="q" placeholder="Cercar" aria-label="Cercar documents">
-                        <button type="submit" aria-label="Confirma cerca">
-                            <svg id="lupa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB"
-                                stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
-                                aria-hidden="true" focusable="false">
-                                <circle cx="38" cy="26" r="18" />
-                                <circle cx="38" cy="26" r="12" fill="none" />
-                                <path d="M25 39L8 56" fill="none" stroke-width="6" />
-                                <path d="M25 39L8 56" fill="none" stroke="#F4F0EB" stroke-width="2" />
-                            </svg>
-                        </button>
-                    </form>
+    <form class="grupbts" action="<?php echo htmlspecialchars($base) ?>" method="get">
+
+        <!-- Es conserven en fer la cerca -->
+        <input type="hidden" name="ordre" value="<?php echo htmlspecialchars($ordreSelect) ?>">
+        <input type="hidden" name="limit" value="<?php echo (int)$quantitatPagina ?>">
+
+        <!-- Cerca: es torna a escriure el que s'ha buscat -->
+        <input type="search" name="search" placeholder="Cercar" aria-label="Cercar"
+            value="<?php echo htmlspecialchars($_GET['search'] ?? '') ?>">
+
+        <button type="submit" aria-label="Confirma cerca">
+            <svg id="lupa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB"
+                stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true" focusable="false">
+                <circle cx="38" cy="26" r="18" />
+                <circle cx="38" cy="26" r="12" fill="none" />
+                <path d="M25 39L8 56" fill="none" stroke-width="6" />
+                <path d="M25 39L8 56" fill="none" stroke="#F4F0EB" stroke-width="2" />
+            </svg>
+        </button>
+    </form>
                 </search>
             </header>
 
@@ -163,6 +172,8 @@ $fins  = min($nPages, $desde + 2);
              Així no cal embolicar-los i no es toca el disseny de .controlsPaginacio -->
         <form id="formPaginacio" class="hidden" method="get" action="<?php echo htmlspecialchars($base) ?>">
             <input type="hidden" name="numPag" value="1">
+            <input type="hidden" name="search" value="<?php echo htmlspecialchars($_GET['search'] ?? '') ?>">
+
         </form>
         <!-- [/BACKEND] -->
 
@@ -200,37 +211,7 @@ $fins  = min($nPages, $desde + 2);
             </div>
 
             <!-- Paginació -->
-            <nav class="paginacio" aria-label="Paginació">
-                <ul>
-                    <!-- [BACKEND] Anterior: enllaç si n'hi ha, botó desactivat si no -->
-                    <li>
-                        <?php if ($npage > 1): ?>
-                            <a href="<?php echo $base ?>?numPag=<?php echo $npage - 1 ?><?php echo $extra ?>" class="btnPagina" aria-label="Pàgina anterior">&lsaquo;</a>
-                        <?php else: ?>
-                            <button type="button" class="btnPagina" aria-label="Pàgina anterior" disabled>&lsaquo;</button>
-                        <?php endif; ?>
-                    </li>
-
-                    <!-- [BACKEND] Números de pàgina -->
-                    <?php for ($i = $desde; $i <= $fins; $i++): ?>
-                        <li>
-                            <a href="<?php echo $base ?>?numPag=<?php echo $i ?><?php echo $extra ?>" class="btnPagina"
-                                <?php echo $i === (int)$npage ? 'aria-current="page"' : '' ?>
-                                aria-label="Pàgina <?php echo $i ?>"><?php echo $i ?></a>
-                        </li>
-                    <?php endfor; ?>
-
-                    <!-- [BACKEND] Següent -->
-                    <li>
-                        <?php if ($npage < $nPages): ?>
-                            <a href="<?php echo $base ?>?numPag=<?php echo $npage + 1 ?><?php echo $extra ?>" class="btnPagina" aria-label="Pàgina següent">&rsaquo;</a>
-                        <?php else: ?>
-                            <button type="button" class="btnPagina" aria-label="Pàgina següent" disabled>&rsaquo;</button>
-                        <?php endif; ?>
-                    </li>
-                    <!-- [/BACKEND] -->
-                </ul>
-            </nav>
+            <?php include __DIR__ . "/../layout/Paginacio.php"?>
         </section>
 
     </main>

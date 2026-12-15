@@ -18,6 +18,14 @@ try {
     
     //OBTINDRE ERRORS
     $ordresKey = array_keys(ORDRES);
+
+    if (isset($_GET['search'])) {
+        $cerca = $_GET['search'];
+        crearCookie('paraulaCercada',$cerca);
+    } else {
+        $cerca = "";
+    }
+
     if (isset($_GET['ordre']) && in_array($_GET['ordre'],$ordresKey )) {
         $ordreSelect = $_GET['ordre'];
         crearCookie('ordrePreferit', $_GET['ordre']);
@@ -33,14 +41,14 @@ try {
     }
 
     //  CANVI 2: comptar els documents PÚBLICS (no els de l'usuari)
-    $nPages = $doc->totalPaginesPublics($quantitatPagina);
+    $nPages = $doc->totalPaginesPublics($quantitatPagina,$cerca);
 
     // IGUAL QUE AL HOME: pàgina actual ──
     $npage = (int)($_GET["numPag"] ?? 1);
     $npage = $npage > 0 && $npage <= $nPages ? $npage : 1;
 
     //  CANVI 3: els documents PÚBLICS d'aquesta pàgina
-    $publics = $doc->llistarPublicsPagina($npage, $quantitatPagina,$ordreSelect);
+    $publics = $doc->llistarPublicsPagina($npage, $quantitatPagina,$ordreSelect,$cerca);
 
 } catch (Exception $e) {
     error_log($e->getMessage());
