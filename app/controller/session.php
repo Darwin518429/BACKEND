@@ -36,8 +36,9 @@ function startSessionByUserId(int $idUser, string $nom, string $email): void
 function getSessionUserId(): ?int
 {
 $usuari = new UsuariService();
+startSession();
     if (!isset($_SESSION['id_user']) && !entrarAmbRememberMe() ) return null;
-    startSession();
+    
 
     // Si no ha iniciat sessió → no cal comprovar res més
     if (!isset($_SESSION['id_user'])) {
