@@ -129,6 +129,32 @@ function getUseremail(string $email ):Usuari{
         return $this->usuariDAO->getSocialProvider($email);
     }
 
+// TOKENS 
+
+public function crearRememberMe(int $idUser): string
+{
+    //EL TOKEN EL GNEEREM 
+    $token  = bin2hex(random_bytes(32));
+    $expira = date('Y-m-d H:i:s', time() + 30 * 24 * 60 * 60);
+    $this->usuariDAO->setRememberMeToken($idUser, $token, $expira); //INSERTAR EL HAS H
+    return $token;
+}
+
+public function usuariPerRememberMe(string $token): ?Usuari
+{
+    $id = $this->usuariDAO->getUserIdByRememberMeToken($token);
+    return $id !== null ? $this->usuariDAO->getUserById($id) : null;
+}
+
+public function esborrarRememberMe(string $token): void
+{
+    $this->usuariDAO->deleteRememberMeToken($token);
+}
+
+public function esborrarTotsRememberMe(int $idUser): void
+{
+    $this->usuariDAO->deleteRememberMeTokensByUserId($idUser);
+}
 
     }
 ?>

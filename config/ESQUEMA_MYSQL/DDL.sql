@@ -45,3 +45,14 @@ CREATE TABLE document (
         REFERENCES usuari (id_usuari)
         ON DELETE CASCADE
 );
+
+CREATE TABLE remember_token (
+    id_token    INT AUTO_INCREMENT,
+    user_id    INT NOT NULL,
+    token_hash CHAR(64) NOT NULL UNIQUE,
+    expires_at DATETIME NOT NULL,
+    CONSTRAINT pk_remember_token PRIMARY KEY (id_token),
+    CONSTRAINT fk_remember_usuari FOREIGN KEY (user_id) 
+    REFERENCES usuari(id_usuari) 
+    ON DELETE CASCADE
+);

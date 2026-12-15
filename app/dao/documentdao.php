@@ -94,7 +94,7 @@ class docDAO
         return (int) $consulta->fetchColumn();
     }
 
-
+//PER USUARI LOGIN
    public function postPerpage(int $limit, int $salt, int $id_user,string $ordre = 'recent'): ?array{
     $ordreDefault = $this->OrdreConsulta($ordre);
 

@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . "/cookies.php";
+require_once __DIR__ . "/../service/UsuariService.php";
 
 
 function startSession(): void
@@ -34,6 +35,8 @@ function startSessionByUserId(int $idUser, string $nom, string $email): void
 
 function getSessionUserId(): ?int
 {
+$usuari = new UsuariService();
+    if (!isset($_SESSION['id_user']) && !entrarAmbRememberMe() ) return null;
     startSession();
 
     // Si no ha iniciat sessió → no cal comprovar res més
@@ -62,8 +65,7 @@ function getSessionUserId(): ?int
     return $_SESSION['id_user'];
 }
 
-function logout(): void
-{
+function logout(): void{
     startSession();             // 1. Obre la sessió
 
     $_SESSION = [];             // 2. Buida les dades de la sessió
@@ -71,5 +73,27 @@ function logout(): void
     esborrarCookie('PHPSESSID'); // 3. Esborra la cookie de sessió del navegador
 
     session_destroy();          // 4. Esborra l'arxiu de la sessió al servidor
+}
+
+function entrarAmbRememberMe(): bool
+{
+    if (empty($_COOKIE['rememberme'])) return false;
+
+    try {
+        $usuari = (new UsuariService())->usuariPerRememberMe($_COOKIE['rememberme']);
+
+        if ($usuari === null) {
+            esborrarCookie('rememberme');
+            return false;
+        }
+
+        startSessionByUserId($usuari->getIdUsuari(), $usuari->getNom(), $usuari->getEmail());
+        $_SESSION['ultima_activitat'] = time();
+        return true;
+
+    } catch (Exception $e) {
+        error_log($e->getMessage());
+        return false;
+    }
 }
 ?>

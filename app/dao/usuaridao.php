@@ -115,4 +115,31 @@ class UsuariDAO
         $valor = $consulta->fetchColumn();
         return $valor ?: null;
     }
+
+    //TOKENS REMEMBER
+public function setRememberMeToken(int $idUser, string $token, string $expira): void
+{
+    $c = $this->PDO->prepare("INSERT INTO remember_token (user_id, token_hash, expires_at) VALUES (:id, :hash, :expira)");
+    $c->execute([':id' => $idUser, ':hash' => hash('sha256', $token), ':expira' => $expira]);
+}
+
+public function getUserIdByRememberMeToken(string $token): ?int
+{
+    $c = $this->PDO->prepare("SELECT user_id FROM remember_token WHERE token_hash = :hash AND expires_at > NOW()");
+    $c->execute([':hash' => hash('sha256', $token)]);
+    $id = $c->fetchColumn();
+    return $id !== false ? (int) $id : null;
+}
+
+public function deleteRememberMeToken(string $token): void
+{
+    $c = $this->PDO->prepare("DELETE FROM remember_token WHERE token_hash = :hash");
+    $c->execute([':hash' => hash('sha256', $token)]);
+}
+
+public function deleteRememberMeTokensByUserId(int $idUser): void
+{
+    $c = $this->PDO->prepare("DELETE FROM remember_token WHERE user_id = :id");
+    $c->execute([':id' => $idUser]);
+}
 }

@@ -46,8 +46,13 @@ if (isset($_POST['btn-enviar']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $User = $Service->passVerify($correu, $pass);
 
             unset($_SESSION['loginTries']);   // ← NOU: tot correcte  es reinicia el comptador
-
+            
             startSessionByUserId($User->getIdUsuari(), $User->getNom(), $User->getEmail());
+            
+            //Crear rememberme 
+            if (isset($_POST['keep-session'])) {
+            crearCookie('rememberme', $Service->crearRememberMe($User->getIdUsuari()));
+            }
             header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
             exit;
 

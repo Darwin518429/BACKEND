@@ -50,6 +50,13 @@
                 <?php endif; ?>
                 
                 <a href="#"> Heu oblidat la contrasenya?</a>
+               
+               
+                <label class="flex justify-end items-center gap-2 text-sm">
+                     Recorda'm
+    <input type="checkbox" name="keep-session" class="accent-[var(--color-deep-mocha)]">
+   
+</label>
                 <!--  CAPTCHA -->
                     <?php if ($calCaptcha): ?>
     <div class="g-recaptcha" data-sitekey="<?php echo RECAPTCHA_SITE_KEY ?>"></div>

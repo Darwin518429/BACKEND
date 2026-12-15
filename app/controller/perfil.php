@@ -5,9 +5,9 @@ require_once __DIR__ . "/../service/UsuariService.php";
 // 1. NOMÉS USUARIS AMB SESSIÓ
 $idUser = getSessionUserId();
 
-if (isset($_GET['timeout'])) {
+/*if (isset($_GET['timeout'])) {
     $errors['general'] = "La sessió ha caducat per inactivitat. Torna a iniciar sessió.";
-}
+}*/
 if ($idUser === null) {
     header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/Login.php");
     exit;
@@ -91,6 +91,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn-pass'])) {
         try {
             $service = new UsuariService();
             $service->canviarContrasenya($idUser, $actual, $nova);
+            //REMEMEBR ME 
+            $service->esborrarTotsRememberMe($idUser);
+            esborrarCookie('rememberme');
 
             $_SESSION['missatge'] = "Contrasenya canviada correctament";
             header("Location: $url");
