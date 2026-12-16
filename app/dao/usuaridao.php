@@ -142,4 +142,28 @@ public function deleteRememberMeTokensByUserId(int $idUser): void
     $c = $this->PDO->prepare("DELETE FROM remember_token WHERE user_id = :id");
     $c->execute([':id' => $idUser]);
 }
+
+// ÉS ADMIN? (true / false)
+public function isAdmin(int $id): bool{
+    $c = $this->PDO->prepare("SELECT admin FROM usuari WHERE id_usuari = :id");
+    $c->bindValue(':id', $id, PDO::PARAM_INT);
+    $c->execute();
+    return (int) $c->fetchColumn() === 1;
+}
+
+// TOTS ELS USUARIS (sense la contrasenya)
+public function getAllUsers(): array
+{
+    $c = $this->PDO->query("SELECT id_usuari, nom, cognom, email, admin FROM usuari ORDER BY id_usuari");
+    return $c->fetchAll(PDO::FETCH_ASSOC);
+}
+
+// ESBORRAR UN USUARI (true si l'ha esborrat)
+public function deleteUser(int $id): bool
+{
+    $c = $this->PDO->prepare("DELETE FROM usuari WHERE id_usuari = :id");
+    $c->bindValue(':id', $id, PDO::PARAM_INT);
+    $c->execute();
+    return $c->rowCount() > 0;
+}
 }

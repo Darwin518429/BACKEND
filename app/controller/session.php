@@ -96,5 +96,33 @@ function entrarAmbRememberMe(): bool
         error_log($e->getMessage());
         return false;
     }
+
+    }
+
+    
+// PER A PÀGINES: si no és admin, el porta al home
+function requireAdmin(): int
+{
+    $id = getSessionUserId();
+
+    if ($id === null || !(new UsuariService())->esAdmin($id)) {
+        header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
+        exit;
+    }
+    return $id;
+}
+
+// PER A L'API (fetch): si no és admin, respon amb un error en JSON
+function requireAdminJson(): int
+{
+    header('Content-Type: application/json');
+    $id = getSessionUserId();
+
+    if ($id === null || !(new UsuariService())->esAdmin($id)) {
+        http_response_code(403);
+        echo json_encode(['ok' => false, 'error' => 'No tens permís']);
+        exit;
+    }
+    return $id;
 }
 ?>

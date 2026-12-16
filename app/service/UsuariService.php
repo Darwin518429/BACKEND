@@ -156,5 +156,33 @@ public function esborrarTotsRememberMe(int $idUser): void
     $this->usuariDAO->deleteRememberMeTokensByUserId($idUser);
 }
 
+
+// ÉS ADMIN?
+public function esAdmin(int $id): bool
+{
+    return $this->usuariDAO->isAdmin($id);
+}
+
+// LLISTA DE TOTS ELS USUARIS
+public function llistarUsuaris(): array
+{
+    return $this->usuariDAO->getAllUsers();
+}
+
+// ESBORRAR UN USUARI (amb comprovacions)
+public function esborrarUsuari(int $idAdmin, int $idEsborrar): void
+{
+    if ($idEsborrar <= 0) {
+        throw new Exception("Usuari no vàlid");
     }
+    if ($idAdmin === $idEsborrar) {
+        throw new Exception("No et pots esborrar a tu mateix");
+    }
+    if (!$this->usuariDAO->deleteUser($idEsborrar)) {
+        throw new Exception("L'usuari no existeix");
+    }
+}
+
+
+}
 ?>

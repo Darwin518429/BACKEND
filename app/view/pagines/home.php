@@ -7,7 +7,7 @@
    Variables que arriben del controlador (homeLogin.php), les de sempre:
    ============================================================ */
 /** @var string  $cerca            documents de la pàgina (objectes Document) */
-
+/**@var bool $esAdmin */
 /** @var array  $docs             documents de la pàgina (objectes Document) */
 /** @var int    $npage            pàgina actual */
 /** @var int    $nPages           total de pàgines */
@@ -42,7 +42,9 @@ $fins  = min($nPages, $desde + 2);
 
 <body>
     <?php
-    $components = ['notificacions', 'idioma', 'usuari'];
+    
+   if($esAdmin) $components = ['gestio','notificacions', 'idioma', 'usuari'];
+   else $components = ['notificacions', 'idioma', 'usuari'];
     include __DIR__ . "/../layout/headerOriginal.php";
     ?>
 

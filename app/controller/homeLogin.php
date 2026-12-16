@@ -3,12 +3,15 @@ require_once  __DIR__ . "/session.php";
 require_once __DIR__ . "/../service/DocService.php";
 require_once __DIR__ . "/cookies.php";
 require_once __DIR__ . "/../../config/ordre.php";
+require_once __DIR__ . "/../service/UsuariService.php";
 startSession();
+
 if (!isset($_SESSION['id_user'])) {
     header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/registrarUsuari.php");
     exit;
 }else{
-
+$esAdmin = isset($_SESSION['id_user'])
+    && (new UsuariService())->esAdmin($_SESSION['id_user']);
 
 try{
 

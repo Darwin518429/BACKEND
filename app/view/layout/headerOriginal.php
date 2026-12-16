@@ -13,6 +13,7 @@ $disponibles = [
     'idioma'        => 'menuIdioma.php',
     'usuari'        => 'menuUsuari.php',
     'login'         => 'botoLogin.php',
+    'gestio'        => 'botoAdmin.php'
 ];
 ?>
 <!-- Menú hamburguesa del mòbil (així funciona a totes les pàgines sense tocar-les) -->
