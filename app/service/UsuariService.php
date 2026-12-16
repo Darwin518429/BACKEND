@@ -1,57 +1,65 @@
 <?php
+/*
+   USUARISERVICE
+
+   Les REGLES dels usuaris: valida les dades abans de cridar
+   el DAO i llança Exception si alguna cosa no és vàlida.
+   El controlador captura l'Exception i mostra el missatge.
+
+   Mai retornem la contrasenya cap enfora: abans de retornar
+   un Usuari fem setPassword('').
+*/
 require_once __DIR__ . "/../dao/usuaridao.php";
 require_once __DIR__ . "/../model/Entity/UsuariModel.php";
 require_once __DIR__ . "/../../config/db-connection.php";
-class UsuariService{
 
-private UsuariDAO $usuariDAO;
+class UsuariService
+{
+    private UsuariDAO $usuariDAO;
 
-public function __construct() {
+    public function __construct(){
         $this->usuariDAO = new UsuariDAO(Connection::createConn());
-}
-
-function registrarUsuari(Usuari $u):int {
-//SABER SI EXISTEIX EL USUARI AMB EL MATEIX CORREU
-
-    //MIRAR SI EXISTEIX 
-    if ($this->usuariDAO->getUser($u->getEmail()) !== null) {
-        throw new Exception("Error no s'ha pogut completar el registre.");
     }
 
 
-    $pass = password_hash($u->getPassword(), PASSWORD_DEFAULT);
+    /*  REGISTRE I LOGIN */
 
-   return $this->usuariDAO->createUser(
-        $u->getNom(),
-        $u->getCognom(),
-        $u->getEmail(),
-        $pass 
-    );
-    
-}
+    // REGISTRAR UN USUARI NOU → retorna l'id nou
+    public function registrarUsuari(Usuari $u): int{
+        // Si ja hi ha un usuari amb aquest correu, no es pot registrar
+        // (missatge general per no dir si el correu existeix o no)
+        if ($this->usuariDAO->getUser($u->getEmail()) !== null) {
+            throw new Exception("No s'ha pogut completar el registre.");
+        }
 
-function getUseremail(string $email ):Usuari{
-    $usuari = $this->usuariDAO->getuser($email);
+        // Xifrem la contrasenya abans de guardar-la
+        $hash = password_hash($u->getPassword(), PASSWORD_DEFAULT);
 
-    if ($usuari === null ) {throw new Exception("Error no s'ha pogut completar el process");}
-   //ESBORRAR LA PASSWORD
-   $usuari->setPassword(''); 
-    return $usuari;
-}
+        return $this->usuariDAO->createUser(
+            $u->getNom(),
+            $u->getCognom(),
+            $u->getEmail(),
+            $hash
+        );
+    }
 
-
-    public function passVerify(string $correu, string $pass): Usuari
-    {
-        // NOU: els usuaris de GitHub no poden entrar amb contrasenya
+    // LOGIN: comprova el correu i la contrasenya → Usuari (sense contrasenya)
+    public function passVerify(string $correu, string $pass): Usuari{
+        // Els usuaris de GitHub/Google no tenen contrasenya: han d'entrar pel seu botó
         $proveidor = $this->usuariDAO->getSocialProvider($correu);
         if ($proveidor !== null) {
-            // ucfirst  la primera lletrea el posa mayuscula 
+            // ucfirst: posa la primera lletra en majúscula (github → Github)
             throw new Exception("Has d'iniciar sessió amb " . ucfirst($proveidor) . ".");
         }
 
         $usuari = $this->usuariDAO->getUser($correu);
 
-        if ($usuari === null || !password_verify($pass, $usuari->getPassword())) {
+        // Mateix missatge si no existeix o si la contrasenya és incorrecta
+        // (així no es pot saber quins correus estan registrats)
+        if ($usuari === null) {
+            throw new Exception("Email o contrasenya incorrectes");
+        }
+        if (!password_verify($pass, $usuari->getPassword())) {
             throw new Exception("Email o contrasenya incorrectes");
         }
 
@@ -60,7 +68,22 @@ function getUseremail(string $email ):Usuari{
     }
 
 
-// OBTENIR L'USUARI PER ID (sense la contrasenya)
+    /*  OBTENIR USUARIS */
+
+    // USUARI PER CORREU : Usuari (sense contrasenya)
+    public function getUseremail(string $email): Usuari
+    {
+        $usuari = $this->usuariDAO->getUser($email);
+
+        if ($usuari === null) {
+            throw new Exception("No s'ha pogut completar el procés");
+        }
+
+        $usuari->setPassword('');
+        return $usuari;
+    }
+
+    // USUARI PER ID : Usuari (sense contrasenya)
     public function getUserById(int $id): Usuari
     {
         $usuari = $this->usuariDAO->getUserById($id);
@@ -72,6 +95,9 @@ function getUseremail(string $email ):Usuari{
         $usuari->setPassword('');
         return $usuari;
     }
+
+
+    /*  PERFIL  */
 
     // CANVIAR NOM, COGNOM I CORREU
     public function actualitzarDades(int $id, string $nom, string $cognom, string $email): void
@@ -85,12 +111,15 @@ function getUseremail(string $email ):Usuari{
         $this->usuariDAO->updateDades($id, $nom, $cognom, $email);
     }
 
-    // CANVIAR LA CONTRASENYA
+    // CANVIAR LA CONTRASENYA (cal saber l'actual)
     public function canviarContrasenya(int $id, string $actual, string $nova): void
     {
         $usuari = $this->usuariDAO->getUserById($id);
 
-        if ($usuari === null || !password_verify($actual, $usuari->getPassword())) {
+        if ($usuari === null) {
+            throw new Exception("L'usuari no existeix");
+        }
+        if (!password_verify($actual, $usuari->getPassword())) {
             throw new Exception("La contrasenya actual no és correcta");
         }
 
@@ -98,12 +127,15 @@ function getUseremail(string $email ):Usuari{
         $this->usuariDAO->updatePassword($id, $hash);
     }
 
-        // LOGIN SOCIAL: si l'usuari existeix, entra; si és nou, es crea
+
+    /* LOGIN SOCIAL (GitHub / Google)  */
+
+    // Si l'usuari no existeix, es crea. Si ja existeix, entra.
     public function loginSocial(string $email, string $nom, string $cognom, string $proveidor): Usuari
     {
         $usuari = $this->usuariDAO->getUser($email);
 
-        // És nou  es crea sense contrasenya
+        // És nou → el creem sense contrasenya
         if ($usuari === null) {
             $id = $this->usuariDAO->createSocialUser($nom, $cognom, $email, $proveidor);
             return $this->getUserById($id);
@@ -123,66 +155,83 @@ function getUseremail(string $email ):Usuari{
         return $usuari;
     }
 
-    // SABER SI UN USUARI ÉS SOCIAL (per amagar "Canviar contrasenya" al perfil)
+    // PROVEÏDOR SOCIAL d'un usuari ('github', 'google') o null si és normal
+    // (al perfil, per amagar "Canviar contrasenya" als usuaris socials)
     public function getSocialProvider(string $email): ?string
     {
         return $this->usuariDAO->getSocialProvider($email);
     }
 
-// TOKENS 
 
-public function crearRememberMe(int $idUser): string
-{
-    //EL TOKEN EL GNEEREM 
-    $token  = bin2hex(random_bytes(32));
-    $expira = date('Y-m-d H:i:s', time() + 30 * 24 * 60 * 60);
-    $this->usuariDAO->setRememberMeToken($idUser, $token, $expira); //INSERTAR EL HAS H
-    return $token;
-}
+    /*  RECORDA'M*/
 
-public function usuariPerRememberMe(string $token): ?Usuari
-{
-    $id = $this->usuariDAO->getUserIdByRememberMeToken($token);
-    return $id !== null ? $this->usuariDAO->getUserById($id) : null;
-}
+    // CREAR UN TOKEN NOU → retorna el token (per guardar-lo a la cookie)
+    // A la BD només es guarda el seu hash (ho fa el DAO)
+    public function crearRememberMe(int $idUser): string
+    {
+        $token  = bin2hex(random_bytes(32));                        // 64 caràcters aleatoris
+        $expira = date('Y-m-d H:i:s', time() + 30 * 24 * 60 * 60); // d'aquí a 30 dies
 
-public function esborrarRememberMe(string $token): void
-{
-    $this->usuariDAO->deleteRememberMeToken($token);
-}
-
-public function esborrarTotsRememberMe(int $idUser): void
-{
-    $this->usuariDAO->deleteRememberMeTokensByUserId($idUser);
-}
-
-
-// ÉS ADMIN?
-public function esAdmin(int $id): bool
-{
-    return $this->usuariDAO->isAdmin($id);
-}
-
-// LLISTA DE TOTS ELS USUARIS
-public function llistarUsuaris(): array
-{
-    return $this->usuariDAO->getAllUsers();
-}
-
-// ESBORRAR UN USUARI (amb comprovacions)
-public function esborrarUsuari(int $idAdmin, int $idEsborrar): void
-{
-    if ($idEsborrar <= 0) {
-        throw new Exception("Usuari no vàlid");
+        $this->usuariDAO->setRememberMeToken($idUser, $token, $expira);
+        return $token;
     }
-    if ($idAdmin === $idEsborrar) {
-        throw new Exception("No et pots esborrar a tu mateix");
+
+    // TOKEN DE LA COOKIE → Usuari, o null si el token no és vàlid o ha caducat
+    public function usuariPerRememberMe(string $token): ?Usuari
+    {
+        $id = $this->usuariDAO->getUserIdByRememberMeToken($token);
+
+        if ($id === null) {
+            return null;
+        }
+
+        $usuari = $this->usuariDAO->getUserById($id);
+        if ($usuari === null) {
+            return null;
+        }
+
+        $usuari->setPassword('');
+        return $usuari;
     }
-    if (!$this->usuariDAO->deleteUser($idEsborrar)) {
-        throw new Exception("L'usuari no existeix");
+
+    // ESBORRAR EL TOKEN D'AQUEST DISPOSITIU (logout)
+    public function esborrarRememberMe(string $token): void
+    {
+        $this->usuariDAO->deleteRememberMeToken($token);
     }
-}
+
+    // ESBORRAR TOTS ELS TOKENS DE L'USUARI (canvi de contrasenya)
+    public function esborrarTotsRememberMe(int $idUser): void
+    {
+        $this->usuariDAO->deleteRememberMeTokensByUserId($idUser);
+    }
 
 
+    /*  ADMIN */
+
+    // ÉS ADMIN?
+    public function esAdmin(int $id): bool
+    {
+        return $this->usuariDAO->isAdmin($id);
+    }
+
+    // LLISTA DE TOTS ELS USUARIS (sense contrasenyes)
+    public function llistarUsuaris(): array
+    {
+        return $this->usuariDAO->getAllUsers();
+    }
+
+    // ESBORRAR UN USUARI (només ho pot fer un admin)
+    public function esborrarUsuari(int $idAdmin, int $idEsborrar): void
+    {
+        if ($idEsborrar <= 0) {
+            throw new Exception("Usuari no vàlid");
+        }
+        if ($idAdmin === $idEsborrar) {
+            throw new Exception("No et pots esborrar a tu mateix");
+        }
+        if (!$this->usuariDAO->deleteUser($idEsborrar)) {
+            throw new Exception("L'usuari no existeix");
+        }
+    }
 }
-?>
