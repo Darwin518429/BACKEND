@@ -9,14 +9,13 @@ if (getSessionUserId() !== null) {
     header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
     exit;
 }
-
+//ERRORS MOSTRAR PER NOTIFICACIONS 
 if (isset($_SESSION['error'])) {
     $error = $_SESSION['error'];
     unset($_SESSION['error']);
 }
-
+// ERRORS PER MOSTRAR EN EL FORMULARI
 $errors = [];
-
 if (isset($_GET['timeout'])) {
     $avis = "La sessió ha caducat per inactivitat. Torna a iniciar sessió.";
 }

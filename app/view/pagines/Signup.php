@@ -1,23 +1,20 @@
 <?php
 /* ============================================================
-   VISTA REGISTRE (nova interfície)
-   - Classes i estructura: les del teu disseny (pagines/signUp.html).
-   - [BACKEND] = el que he afegit o adaptat per al PHP.
-
-   Variables del controlador (registrarUsuari.php), les de sempre:
+   VISTA REGISTRE
+   Variables que arriben del controlador (registrarUsuari.php):
    ============================================================ */
 
-/** @var array $errors  ['nom', 'cognom', 'mail', 'pass', 'pass_2', 'general'] */
+/** @var array       $errors  errors de cada camp: ['nom', 'cognom', 'mail', 'pass', 'pass_2'] */
+/** @var string|null $error   error general (correu repetit, BD...) → notificació vermella */
 
-// [BACKEND] Ruta base i funció petita per no repetir el mateix codi a cada camp
 $baseUrl = '/Practicas/Backend/pt04_Darwin_Biag';
-$errors  = $errors ?? [];
 
-// Retorna l'error d'un camp o '' si no n'hi ha
-function errCamp(array $errors, string $camp): string
-{
-    return $errors[$camp] ?? '';
-}
+// Error de cada camp ('' si no n'hi ha)
+$errNom    = $errors['nom'] ?? '';
+$errCognom = $errors['cognom'] ?? '';
+$errMail   = $errors['mail'] ?? '';
+$errPass   = $errors['pass'] ?? '';
+$errPass2  = $errors['pass_2'] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="ca">
@@ -25,73 +22,71 @@ function errCamp(array $errors, string $camp): string
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alta d'usuari</title>
-    <!-- [BACKEND] rutes absolutes (abans ../public/...) -->
+    <title>Registrar-se</title>
     <link href="<?php echo $baseUrl ?>/public/css/global.css" rel="stylesheet">
     <link href="<?php echo $baseUrl ?>/public/css/sigin.css" rel="stylesheet">
+    <!-- Tailwind per a les classes noves (notificació) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
 <body>
     <?php
     $components = ['idioma', 'login'];
-    $url = "/Practicas/Backend/pt04_Darwin_Biag/app/controller/Login.php";
+    $url = $baseUrl . "/app/controller/Login.php";
     $valor = "Inicia sessió";
     include __DIR__ . "/../layout/headerOriginal.php";
     ?>
 
+    <!-- Notificacions ($error) -->
+    <?php include __DIR__ . "/../layout/notificacions.php"; ?>
+
     <main id="contingut" tabindex="-1">
         <div class="juntarPanel_img">
-            <!-- [BACKEND] action al mateix controlador i method="post" -->
             <form class="form_Registrar" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']) ?>" method="post">
                 <fieldset>
                     <legend>REGISTRAR</legend>
 
-                    <!-- [BACKEND] a cada camp: name (el que llegeix el controlador), valor conservat,
-                         aria-invalid i l'error del servidor dins el .hint -->
+                    <!-- A cada camp: es conserva el valor i l'error surt al .hint -->
                     <div class="juntarCamps">
                         <label for="nom">Nom</label>
                         <input id="nom" name="nom" type="text" aria-describedby="nomHint"
                             value="<?php echo htmlspecialchars($_POST['nom'] ?? '') ?>"
-                            <?php echo errCamp($errors, 'nom') !== '' ? 'aria-invalid="true"' : '' ?>>
-                        <p class="hint <?php echo errCamp($errors, 'nom') !== '' ? 'visible' : '' ?>" id="nomHint"><?php echo htmlspecialchars(errCamp($errors, 'nom')) ?></p>
+                            <?php echo $errNom !== '' ? 'aria-invalid="true"' : '' ?>>
+                        <p class="hint <?php echo $errNom !== '' ? 'visible' : '' ?>" id="nomHint"><?php echo htmlspecialchars($errNom) ?></p>
                     </div>
+
                     <div class="juntarCamps">
                         <label for="cognom">Cognom</label>
                         <input id="cognom" name="cognom" type="text" aria-describedby="cognomHint"
                             value="<?php echo htmlspecialchars($_POST['cognom'] ?? '') ?>"
-                            <?php echo errCamp($errors, 'cognom') !== '' ? 'aria-invalid="true"' : '' ?>>
-                        <p class="hint <?php echo errCamp($errors, 'cognom') !== '' ? 'visible' : '' ?>" id="cognomHint"><?php echo htmlspecialchars(errCamp($errors, 'cognom')) ?></p>
+                            <?php echo $errCognom !== '' ? 'aria-invalid="true"' : '' ?>>
+                        <p class="hint <?php echo $errCognom !== '' ? 'visible' : '' ?>" id="cognomHint"><?php echo htmlspecialchars($errCognom) ?></p>
                     </div>
+
                     <div class="juntarCamps">
                         <label for="email">Email</label>
-                        <!-- [BACKEND] name="mail" (el que llegeix registrarUsuari.php) -->
-                        <input id="email" name="mail" type="email" aria-describedby="emailHint"
+                        <input id="email" name="mail" type="email" autocomplete="email" aria-describedby="emailHint"
                             value="<?php echo htmlspecialchars($_POST['mail'] ?? '') ?>"
-                            <?php echo errCamp($errors, 'mail') !== '' ? 'aria-invalid="true"' : '' ?>>
-                        <p class="hint <?php echo errCamp($errors, 'mail') !== '' ? 'visible' : '' ?>" id="emailHint"><?php echo htmlspecialchars(errCamp($errors, 'mail')) ?></p>
+                            <?php echo $errMail !== '' ? 'aria-invalid="true"' : '' ?>>
+                        <p class="hint <?php echo $errMail !== '' ? 'visible' : '' ?>" id="emailHint"><?php echo htmlspecialchars($errMail) ?></p>
                     </div>
+
+                    <!-- Contrasenyes: no es tornen a escriure mai (seguretat) -->
                     <div class="juntarCamps">
                         <label for="pass">Contrasenya</label>
-                        <!-- [BACKEND] les contrasenyes NO es tornen a escriure (seguretat) -->
-                        <input id="pass" name="pass" type="password" aria-describedby="passHint"
-                            <?php echo errCamp($errors, 'pass') !== '' ? 'aria-invalid="true"' : '' ?>>
-                        <p class="hint <?php echo errCamp($errors, 'pass') !== '' ? 'visible' : '' ?>" id="passHint"><?php echo htmlspecialchars(errCamp($errors, 'pass')) ?></p>
+                        <input id="pass" name="pass" type="password" autocomplete="new-password" aria-describedby="passHint"
+                            <?php echo $errPass !== '' ? 'aria-invalid="true"' : '' ?>>
+                        <p class="hint <?php echo $errPass !== '' ? 'visible' : '' ?>" id="passHint"><?php echo htmlspecialchars($errPass) ?></p>
                     </div>
+
                     <div class="juntarCamps">
                         <label for="pass_2">Repetir contrasenya</label>
-                        <input id="pass_2" name="pass_2" type="password" aria-describedby="pass_2Hint"
-                            <?php echo errCamp($errors, 'pass_2') !== '' ? 'aria-invalid="true"' : '' ?>>
-                        <p class="hint <?php echo errCamp($errors, 'pass_2') !== '' ? 'visible' : '' ?>" id="pass_2Hint"><?php echo htmlspecialchars(errCamp($errors, 'pass_2')) ?></p>
+                        <input id="pass_2" name="pass_2" type="password" autocomplete="new-password" aria-describedby="pass_2Hint"
+                            <?php echo $errPass2 !== '' ? 'aria-invalid="true"' : '' ?>>
+                        <p class="hint <?php echo $errPass2 !== '' ? 'visible' : '' ?>" id="pass_2Hint"><?php echo htmlspecialchars($errPass2) ?></p>
                     </div>
-                    <!-- [/BACKEND] -->
                 </fieldset>
 
-                <!-- [BACKEND] Error general (correu repetit, BD...) -->
-                <?php if (errCamp($errors, 'general') !== ''): ?>
-                    <p class="hint visible" role="alert"><?php echo htmlspecialchars(errCamp($errors, 'general')) ?></p>
-                <?php endif; ?>
-
-                <!-- [BACKEND] name="btn-enviar" (el que comprova registrarUsuari.php) -->
                 <button class="botons" name="btn-enviar" type="submit">Registrar</button>
 
                 <div class="separador">
@@ -100,10 +95,10 @@ function errCamp(array $errors, string $camp): string
                     <span></span>
                 </div>
 
+                <!-- Login social (HybridAuth) -->
                 <div class="botonsSocials">
-                    <!-- [BACKEND] enllaços a HybridAuth -->
                     <a class="botons" href="<?php echo $baseUrl ?>/app/controller/oauth/google.php">Google</a>
-                    <a class="botons" href="<?php echo $baseUrl ?>/app/controller/oauth/github.php">Git hub</a>
+                    <a class="botons" href="<?php echo $baseUrl ?>/app/controller/oauth/github.php">GitHub</a>
                 </div>
             </form>
 
@@ -112,7 +107,7 @@ function errCamp(array $errors, string $camp): string
 
                 <picture>
                     <source srcset="<?php echo $baseUrl ?>/public/img/signin/Llapis.webp" type="image/webp">
-                    <img class="imatge" src="<?php echo $baseUrl ?>/public/img/signin/Llapis.png" alt="IMATGE LLAPIS I PAPER">
+                    <img class="imatge" src="<?php echo $baseUrl ?>/public/img/signin/Llapis.png" alt="Un llapis escrivint sobre uns fulls">
                 </picture>
             </figure>
         </div>
