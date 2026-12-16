@@ -1,0 +1,21 @@
+
+
+# No mostrar la llista d'arxius de les carpetes
+Options -Indexes
+
+RewriteEngine On
+
+# VISTES: només s'hi arriba a través dels controladors
+#   ex: .../app/view/pagines/home.php → 403 Forbidden
+RewriteRule ^app/view(/|$) - [F,L]
+
+# CONFIG: té env.php amb les claus secretes (GitHub, Google, reCAPTCHA)
+RewriteRule ^config(/|$) - [F,L]
+
+# DAO, SERVICE i MODEL: només els fan servir els controladors
+RewriteRule ^app/(dao|service|model)(/|$) - [F,L]
+
+# NO es bloquegen (s'han de poder obrir):
+#   app/controller/  (inclou api/ i oauth/)
+#   public/          (CSS, JS i imatges)
+#   index.php
