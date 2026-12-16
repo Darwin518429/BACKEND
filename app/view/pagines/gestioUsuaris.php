@@ -24,10 +24,10 @@
 </head>
 
 <body>
-    <?php
+<?php
     $components = ['notificacions', 'idioma', 'usuari'];
     include __DIR__ . "/../layout/headerOriginal.php";
-    ?>
+?>
 
     <main id="contingut" tabindex="-1" class="mx-auto w-full max-w-5xl p-4">
 
