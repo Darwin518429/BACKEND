@@ -9,6 +9,8 @@ $index = "/Practicas/Backend/pt04_Darwin_Biag/index.php";
 $idDoc = (int)($_GET['id'] ?? 0);
 
 try {
+    $avis     = llegirMissatge('avis');
+    $error    = llegirMissatge('error');
     $docService = new docService();
     $doc = $docService->getDocumentPublic($idDoc);   // només si és públic
 
@@ -16,7 +18,6 @@ try {
     error_log($e->getMessage());
     header("Location: $index?error=1");
     exit;
-
 } catch (Exception $e) {
     // No existeix o és privat
     header("Location: $index?error=1");

@@ -12,10 +12,15 @@ if ($idUser === null) {
     exit;
 }
 
-$idDoc   = (int)($_GET["id"] ?? 0);
-$service = new docService();
+
 
 try {
+$missatge = llegirMissatge('correcte');
+$avis     = llegirMissatge('avis');
+$error    = llegirMissatge('error');
+
+$idDoc   = (int)($_GET["id"] ?? 0);
+$service = new docService();
     // 2. DESAR
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn-desar'])) {
         $titol     = trim($_POST['nom'] ?? '');

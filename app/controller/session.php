@@ -135,3 +135,32 @@ function requireAdminJson(): int
     }
     return $id;
 }
+
+
+// GUARDAR un missatge a la sessió (sobreviu a la redirecció)
+function guardarMissatge(string $tipus, string $text): void
+{
+    // Només deixem guardar els 3 tipus que existeixen
+    if ($tipus !== 'correcte' && $tipus !== 'avis' && $tipus !== 'error') {
+        return;
+    }
+
+    startSession();
+    $_SESSION['missatges'][$tipus] = $text;
+}
+
+// LLEGIR un missatge i ESBORRAR-LO (així només es mostra un cop)
+// Retorna el text, o null si no n'hi ha cap d'aquest tipus
+function llegirMissatge(string $tipus): ?string
+{
+    startSession();
+
+    if (!isset($_SESSION['missatges'][$tipus])) {
+        return null;
+    }
+
+    $text = $_SESSION['missatges'][$tipus];
+    unset($_SESSION['missatges'][$tipus]);    // l'esborrem: ja s'ha llegit
+
+    return $text;
+}

@@ -52,6 +52,7 @@ if (isset($_POST['btn-enviar']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
             
             //Crear rememberme 
             if (isset($_POST['keep-session'])) {crearCookie('rememberme', $Service->crearRememberMe($User->getIdUsuari()));}
+            guardarMissatge('correcte', "Inici de sessió correcte");
             header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
             exit;
 

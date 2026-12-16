@@ -23,7 +23,7 @@ $errPass = $errors['pass'] ?? '';
     <link href="<?php echo $baseUrl ?>/public/css/global.css" rel="stylesheet">
     <link href="<?php echo $baseUrl ?>/public/css/login.css" rel="stylesheet">
     <!-- Tailwind per a les classes noves (notificació, casella Recorda'm) -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer  src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
 </head>
 
