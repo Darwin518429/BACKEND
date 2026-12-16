@@ -6,27 +6,26 @@ require_once __DIR__ . "/../service/UsuariService.php";
 function startSession(): void
 {
     if (session_status() === PHP_SESSION_NONE) {
-        //CONFIG DE COOKIE DE SESSIO 
-                session_set_cookie_params([
+        //CONFIG DE COOKIE DE SESSIO
+        session_set_cookie_params([
             'lifetime' => 0,                            // Fins que es tanca el navegador
             'path'     => '/',                          // Tota la web
-            'domain'   => '',                           // Només aquesta web del domini amb '' no $_SERVER['HTTP_HOST'](Permetre tambe subdominis) 
+            'domain'   => '',                           // Només aquesta web del domini amb '' no $_SERVER['HTTP_HOST'](Permetre tambe subdominis)
             'secure'   => !empty($_SERVER['HTTPS']),    // Només HTTPS, si n'hi ha
             'httponly' => true,                         // No accessible per JS
-            'samesite' => 'Lax',                     // Protecció CSRF
+            'samesite' => 'Lax',                        // Protecció CSRF
         ]);
-    //config de la sessio  te mes parametes pero son per la cookie de session (ja el tinc  configurat)
-session_start([
-    'use_strict_mode'  => true,   // Només IDs creats pel servidor
-    'use_only_cookies' => true,   // L'ID només per cookie, mai a la URL
-]);
+        //config de la sessio  te mes parametes pero son per la cookie de session (ja el tinc  configurat)
+        session_start([
+            'use_strict_mode'  => true,   // Només IDs creats pel servidor
+            'use_only_cookies' => true,   // L'ID només per cookie, mai a la URL
+        ]);
     }
 }
 
 function startSessionByUserId(int $idUser, string $nom, string $email): void
 {
     startSession();
-    
     session_regenerate_id(true);
     $_SESSION['id_user'] = $idUser;
     $_SESSION['nom']     = $nom;
@@ -35,13 +34,11 @@ function startSessionByUserId(int $idUser, string $nom, string $email): void
 
 function getSessionUserId(): ?int
 {
-$usuari = new UsuariService();
-startSession();
-    if (!isset($_SESSION['id_user']) && !entrarAmbRememberMe() ) return null;
-    
+    startSession();
 
-    // Si no ha iniciat sessió → no cal comprovar res més
-    if (!isset($_SESSION['id_user'])) {
+    // Si no ha iniciat sessió, prova amb la cookie "Recorda'm".
+    // Si tampoc n'hi ha → null (no ha iniciat sessió)
+    if (!isset($_SESSION['id_user']) && !entrarAmbRememberMe()) {
         return null;
     }
 
@@ -66,16 +63,18 @@ startSession();
     return $_SESSION['id_user'];
 }
 
-function logout(): void{
-    startSession();             // 1. Obre la sessió
+function logout(): void
+{
+    startSession();              // 1. Obre la sessió
 
-    $_SESSION = [];             // 2. Buida les dades de la sessió
+    $_SESSION = [];              // 2. Buida les dades de la sessió
 
     esborrarCookie('PHPSESSID'); // 3. Esborra la cookie de sessió del navegador
 
-    session_destroy();          // 4. Esborra l'arxiu de la sessió al servidor
+    session_destroy();           // 4. Esborra l'arxiu de la sessió al servidor
 }
 
+// Si no hi ha sessió però sí cookie "rememberme" vàlida : obre la sessió sola
 function entrarAmbRememberMe(): bool
 {
     if (empty($_COOKIE['rememberme'])) return false;
@@ -93,19 +92,30 @@ function entrarAmbRememberMe(): bool
         return true;
 
     } catch (Exception $e) {
+        // BD apagada o error: no entra amb la cookie, però la pàgina no es trenca
         error_log($e->getMessage());
         return false;
     }
+}
 
+
+// És admin? (si la BD falla, diem que NO, per seguretat)
+function esAdminSegur(int $id): bool
+{
+    try {
+        return (new UsuariService())->esAdmin($id);
+    } catch (Exception $e) {
+        error_log($e->getMessage());
+        return false;
     }
+}
 
-    
 // PER A PÀGINES: si no és admin, el porta al home
 function requireAdmin(): int
 {
     $id = getSessionUserId();
 
-    if ($id === null || !(new UsuariService())->esAdmin($id)) {
+    if ($id === null || !esAdminSegur($id)) {
         header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
         exit;
     }
@@ -118,11 +128,10 @@ function requireAdminJson(): int
     header('Content-Type: application/json');
     $id = getSessionUserId();
 
-    if ($id === null || !(new UsuariService())->esAdmin($id)) {
+    if ($id === null || !esAdminSegur($id)) {
         http_response_code(403);
         echo json_encode(['ok' => false, 'error' => 'No tens permís']);
         exit;
     }
     return $id;
 }
-?>
