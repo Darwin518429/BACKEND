@@ -13,7 +13,7 @@
 $baseUrl    = '/Practicas/Backend/pt04_Darwin_Biag';
 $errMail    = $errors['mail'] ?? '';
 $errPass    = $errors['pass'] ?? '';
-$errGeneral = $errors['general'] ?? '';
+
 ?>
 <!DOCTYPE html>
 <html lang="ca">
@@ -36,6 +36,7 @@ $errGeneral = $errors['general'] ?? '';
     include __DIR__ . "/../layout/headerOriginal.php";
     ?>
 
+    <?php include __DIR__ . "/../layout/notificacions.php"?>
     <main id="contingut" tabindex="-1">
         <div class="juntarPanel_img">
             <!-- [BACKEND] envia al mateix controlador per POST -->
@@ -62,9 +63,7 @@ $errGeneral = $errors['general'] ?? '';
                 </fieldset>
 
                 <!-- [BACKEND] error general (credencials, BD, timeout, login social...) -->
-                <?php if ($errGeneral !== ''): ?>
-                    <p class="hint visible" role="alert"><?php echo htmlspecialchars($errGeneral) ?></p>
-                <?php endif; ?>
+
 
                 <a href="#">Heu oblidat la contrasenya?</a>
 

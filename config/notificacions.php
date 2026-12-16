@@ -1,0 +1,5 @@
+<?php
+$missatge = "";
+$avis = "";
+$error = "";
+?>

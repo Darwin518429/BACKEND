@@ -176,7 +176,7 @@ class UsuariService
         return $token;
     }
 
-    // TOKEN DE LA COOKIE → Usuari, o null si el token no és vàlid o ha caducat
+    // TOKEN DE LA COOKIE : Usuari, o null si el token no és vàlid o ha caducat
     public function usuariPerRememberMe(string $token): ?Usuari
     {
         $id = $this->usuariDAO->getUserIdByRememberMeToken($token);
