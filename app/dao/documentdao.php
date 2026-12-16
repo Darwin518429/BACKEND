@@ -111,7 +111,7 @@ class docDAO
 
     // QUANTS DOCUMENTS TÉ L'USUARI (per calcular les pàgines)
     // Si hi ha cerca, només compta els que la contenen
-    public function numeroTotal(int $id_user, string $cercar = ""): int
+    public function numeroTotal(int $id_user, string $cercar): int
     {
         // Filtre de cerca: només s'afegeix si n'hi ha
         $filtreCerca = $cercar !== ""
@@ -136,7 +136,7 @@ class docDAO
 
     // DOCUMENTS D'UNA PÀGINA DE L'USUARI → array de Document o null
     // $limit = quants per pàgina, $salt = quants se salta (OFFSET)
-    public function postPerpage(int $limit, int $salt, int $id_user, string $ordre = "recent", string $cercar = ""): ?array
+    public function postPerpage(int $limit, int $salt, int $id_user, string $ordre, string $cercar): ?array
     {
         $ordreDefault = $this->OrdreConsulta($ordre);
         $filtreCerca = $cercar !== ""
@@ -196,7 +196,7 @@ class docDAO
      * @return array  Cada element: ['doc' => Document, 'autor' => ['nom', 'cognom']]
      * JOIN amb usuari per treure el nom → les columnes porten "d." i "u."
      */
-    public function getPublicsDocs(int $limit, int $salt, string $ordre = "recent", string $cercar = ""): array
+    public function getPublicsDocs(int $limit, int $salt, string $ordre, string $cercar): array
     {
         $filtreCerca = $cercar !== ""
             ? " AND (d.titol LIKE :cercaTitol OR d.contingut LIKE :cercaContingut) "
@@ -230,7 +230,7 @@ class docDAO
 
     // QUANTS DOCUMENTS PÚBLICS HI HA (per calcular les pàgines)
     // Mateix filtre de cerca que getPublicsDocs (si no, la paginació no quadra)
-    public function countPublicDocs(string $cercar = ""): int
+    public function countPublicDocs(string $cercar): int
     {
         $filtreCerca = $cercar !== ""
             ? " AND (titol LIKE :cercaTitol OR contingut LIKE :cercaContingut) "
