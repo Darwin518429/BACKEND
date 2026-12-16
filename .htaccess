@@ -1,9 +1,9 @@
 
 
 # No mostrar la llista d'arxius de les carpetes
-Options -Indexes
-
-RewriteEngine On
+ Options -Indexes
+# Activar el RewriteRule
+ RewriteEngine On
 
 # VISTES: només s'hi arriba a través dels controladors
 #   ex: .../app/view/pagines/home.php → 403 Forbidden
@@ -19,3 +19,13 @@ RewriteRule ^app/(dao|service|model)(/|$) - [F,L]
 #   app/controller/  (inclou api/ i oauth/)
 #   public/          (CSS, JS i imatges)
 #   index.php
+
+ErrorDocument 403 /Practicas/Backend/pt04_Darwin_Biag/app/controller/error.php
+
+ErrorDocument 404 /Practicas/Backend/pt04_Darwin_Biag/app/controller/error.php
+
+ErrorDocument 500 /Practicas/Backend/pt04_Darwin_Biag/app/controller/error.php
+# Comprimir
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+</IfModule>
