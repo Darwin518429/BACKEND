@@ -1,4 +1,0 @@
-<?php
-const RECAPTCHA_SITE_KEY   = '6LdO2kYuAAAAAEW_OnCjliSsi4Vhc5KqQKdLJ8sU';
-const RECAPTCHA_SECRET_KEY = '6LdO2kYuAAAAALQ_6V7cYw5pTl8yzsxhFoHWkhL8';
-?>
