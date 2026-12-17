@@ -1,11 +1,11 @@
 <?php
-/* ============================================================
+/* 
    VISTA HOME (nova interfície)
    - Classes i estructura: les del teu disseny (index.html).
    - [BACKEND] = el que he afegit o adaptat per al PHP.
 
    Variables que arriben del controlador (homeLogin.php), les de sempre:
-   ============================================================ */
+ */
 /** @var string  $cerca            documents de la pàgina (objectes Document) */
 /**@var bool $esAdmin */
 /** @var array  $docs             documents de la pàgina (objectes Document) */

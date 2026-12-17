@@ -1,11 +1,11 @@
 <?php
-/* ============================================================
+/* 
    VISTA DOCUMENTS PÚBLICS (nova interfície, com el home però sense Crear)
    - Classes i estructura: (index.html).
    - [BACKEND] = el que he afegit o adaptat per al PHP.
 
    Variables que arriben del controlador (index.php), les de sempre:
-   ============================================================ */
+   */
 
 /** @var array  $publics          [['doc' => Document, 'autor' => ['nom', 'cognom']], ...] */
 /** @var bool   $logejat          true si hi ha sessió */
