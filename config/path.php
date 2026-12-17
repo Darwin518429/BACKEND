@@ -31,7 +31,7 @@ define('CONFIG_NOTIFICACIONS', CONFIG_PATH . '/notificacions.php');
 // ---------- controladors d'ajuda (només es fan servir amb require) ----------
 define('CTRL_SESSION',         CONTROLLER_PATH . '/session.php');
 define('CTRL_COOKIES',         CONTROLLER_PATH . '/cookies.php');
-define('CTRL_MISSATGES',       CONTROLLER_PATH . '/missatges.php');
+
 define('CTRL_INPUT_COMMON',    CONTROLLER_PATH . '/input-common.php');
 define('CTRL_SOCIAL_AUTH',     CONTROLLER_PATH . '/social_auth_common.php');
 
