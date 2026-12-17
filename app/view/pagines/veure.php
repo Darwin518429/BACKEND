@@ -25,7 +25,9 @@
     }
     include __DIR__ . "/../layout/headerOriginal.php";
     ?>
-
+        <!-- [BACKEND] Missatge d'error (ve del controlador) -->
+<?php include __DIR__ . "/../layout/notificacions.php"?>
+        <!-- [/BACKEND] -->
     <main class="mx-auto w-full max-w-4xl px-6 py-10 text-[var(--color-deep-mocha)]">
 
         <!-- Sortir + títol -->

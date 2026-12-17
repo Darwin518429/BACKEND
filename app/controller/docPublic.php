@@ -17,6 +17,7 @@ if (!$idDoc) {
 try {
     $avis     = llegirMissatge('avis');
     $error    = llegirMissatge('error');
+    $missatge = llegirMissatge("correcte");
     $docService = new docService();
     $doc = $docService->getDocumentPublic($idDoc);   // només si és públic
 

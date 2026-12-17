@@ -35,6 +35,7 @@ $service = new docService();
         $contingut = strip_tags($contingut, '<b><strong><i><em><u><ul><ol><li><p><br><div>');
         //SINTAXIS PER REEMPLAÇAR preg_replace(patrón, reemplazo, texto): buscar un patrón (regex) y reemplazar.
         // str_replace(buscar, reemplazar, texto): buscar y reemplazar un texto exacto
+        
         // 1. PROTEGIR: les alineacions es canvien per una marca
         $contingut = str_replace('<div style="text-align: center;">', '[CENTRE]', $contingut);
         $contingut = str_replace('<div style="text-align: right;">',  '[DRETA]',  $contingut);

@@ -56,7 +56,7 @@ $fins  = min($nPages, $desde + 2);
 
         <!-- [BACKEND] Missatge d'error (ve del controlador) -->
       <?php include __DIR__ . "/../layout/notificacions.php" ?>
-        <!-- [/BACKEND] -->
+        <!-- [BACKEND] -->
 
         <section class="contenidor_ext" aria-labelledby="titolInici">
             <header class="barraInterior">

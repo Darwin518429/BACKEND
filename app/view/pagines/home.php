@@ -15,7 +15,7 @@
 /** @var array  $numeros          opcions de quantitat [5, 10, 50] */
 /** @var string $ordreSelect      ordre actual ('recent', 'az'...) */
 /** @var string|null $error       missatge d'error */
-/* ORDRES → constant de config/ordres.php */
+/* ORDRES : constant de config/ordres.php */
 
 // [BACKEND] URL del controlador i paràmetres que conserven els enllaços
 $base        = '/Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php';

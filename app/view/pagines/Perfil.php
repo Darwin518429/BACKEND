@@ -27,22 +27,6 @@
     <!-- Avís d'èxit -->
 <?php include __DIR__ . "/../layout/notificacions.php"?>
 
-    <!-- Avís d'error general -->
-    <?php if (!empty($error)): ?>
-        <dialog open
-            class="fixed inset-x-0 top-6 z-50 mx-auto w-fit max-w-md rounded-[20px] border-2 border-red-300 bg-[var(--color-parchment)] p-5 text-[var(--color-deep-mocha)] shadow-lg">
-            <div class="flex items-start gap-4">
-                <div class="flex-1">
-                    <h2 class="mb-1 font-semibold">S'ha produït un error</h2>
-                    <p class="text-sm opacity-80"><?php echo htmlspecialchars($error) ?></p>
-                </div>
-                <form method="dialog">
-                    <button type="submit" aria-label="Tancar"
-                        class="cursor-pointer rounded-lg px-2 py-1 text-lg leading-none transition hover:bg-[var(--color-bone)]">✕</button>
-                </form>
-            </div>
-        </dialog>
-    <?php endif; ?>
 
     <main class="mx-auto w-full max-w-2xl px-6 py-10 text-[var(--color-deep-mocha)]">
 
