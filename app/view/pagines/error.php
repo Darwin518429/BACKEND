@@ -1,8 +1,5 @@
 <?php
-/* ============================================================
-   VISTA: PÀGINA D'ERROR (NOU)
-   Variables del controlador (error.php):
-   ============================================================ */
+
 
 /** @var int    $codi   403, 404 o 500 */
 /** @var string $titol  ex: "Pàgina no trobada" */

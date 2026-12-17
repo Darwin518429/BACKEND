@@ -1,10 +1,10 @@
 <?php
-/* ============================================================
+/*
    VISTA GESTIONAR USUARIS (només admin)
    - El controlador (gestioUsuaris.php) ja ha comprovat que és admin.
    - La taula surt BUIDA: la omple el JS (public/js/gestioUsuaris.js)
      demanant els usuaris a l'API amb fetch.
-   ============================================================ */
+   */
 ?>
 <!DOCTYPE html>
 <html lang="ca">

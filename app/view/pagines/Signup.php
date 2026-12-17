@@ -1,8 +1,8 @@
 <?php
-/* ============================================================
+/* 
    VISTA REGISTRE
    Variables que arriben del controlador (registrarUsuari.php):
-   ============================================================ */
+    */
 
 /** @var array       $errors  errors de cada camp: ['nom', 'cognom', 'mail', 'pass', 'pass_2'] */
 /** @var string|null $error   error general (correu repetit, BD...) → notificació vermella */

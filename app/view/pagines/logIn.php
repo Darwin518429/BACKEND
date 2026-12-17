@@ -1,8 +1,8 @@
 <?php
-/* ============================================================
+/* 
    VISTA LOGIN
    Variables que arriben del controlador (Login.php):
-   ============================================================ */
+    */
 
 /** @var array       $errors      errors de cada camp: ['mail' => ..., 'pass' => ...] */
 /** @var string|null $error       error general  → notificació vermella */
