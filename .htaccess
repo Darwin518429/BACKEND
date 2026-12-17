@@ -20,6 +20,8 @@ RewriteRule ^app/(dao|service|model)(/|$) - [F,L]
 #   public/          (CSS, JS i imatges)
 #   index.php
 
+# CANVI: bloqueja els fitxers d'ajuda del controller (només els fa servir PHP amb require)
+RewriteRule ^app/controller/(session|cookies|missatges)\.php$ - [F,L]
 ErrorDocument 403 /Practicas/Backend/pt04_Darwin_Biag/app/controller/error.php
 
 ErrorDocument 404 /Practicas/Backend/pt04_Darwin_Biag/app/controller/error.php

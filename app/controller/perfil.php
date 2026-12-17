@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/session.php";
 require_once __DIR__ . "/../service/UsuariService.php";
-
+require_once __DIR__ . "/../../config/notificacions.php";
 // 1. NOMÉS USUARIS AMB SESSIÓ
 $idUser = getSessionUserId();
 
@@ -10,9 +10,12 @@ if ($idUser === null) {
     header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/Login.php");
     exit;
 }
+$missatge = llegirMissatge('correcte');
+$avis     = llegirMissatge('avis');
+$error    = llegirMissatge('error');
 
 $errors = [];
-$error  = null;
+
 $url    = "/Practicas/Backend/pt04_Darwin_Biag/app/controller/perfil.php";
 
 // 2. FORMULARI: DADES PERSONALS

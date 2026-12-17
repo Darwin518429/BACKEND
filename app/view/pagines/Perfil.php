@@ -14,7 +14,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil</title>
     <link href="/Practicas/Backend/pt04_Darwin_Biag/public/css/global.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
 <body>
@@ -25,18 +25,7 @@
     ?>
 
     <!-- Avís d'èxit -->
-    <?php if (!empty($missatge)): ?>
-        <dialog open
-            class="fixed inset-x-0 top-6 z-50 mx-auto w-fit max-w-md rounded-[20px] border-2 border-green-300 bg-[var(--color-parchment)] p-5 text-[var(--color-deep-mocha)] shadow-lg">
-            <div class="flex items-center gap-4">
-                <p class="flex-1 text-sm"><?php echo htmlspecialchars($missatge) ?></p>
-                <form method="dialog">
-                    <button type="submit" aria-label="Tancar"
-                        class="cursor-pointer rounded-lg px-2 py-1 text-lg leading-none transition hover:bg-[var(--color-bone)]">✕</button>
-                </form>
-            </div>
-        </dialog>
-    <?php endif; ?>
+<?php include __DIR__ . "/../layout/notificacions.php"?>
 
     <!-- Avís d'error general -->
     <?php if (!empty($error)): ?>

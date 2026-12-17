@@ -44,15 +44,15 @@ $service = new docService();
         $contingut = str_replace('[ESQUERRA]', '<div style="text-align:left">',   $contingut);
 
         $service->insertContent($titol, $contingut, $idUser, $idDoc,$privat);
-
+        guardarMissatge("correcte","Contingut guardat");
         header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/documents.php?id=" . $idDoc);
         exit;
     }
     if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn-esborrar'])){
 
     $service->esborrarDoc($idDoc, $idUser);
-    $_SESSION['missatge'] = "Document eliminat";
-    
+    guardarMissatge("avis","Document esborrat");
+
     header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
     exit;
     }

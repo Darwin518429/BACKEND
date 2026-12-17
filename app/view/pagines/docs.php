@@ -17,6 +17,7 @@
     <script defer src="/Practicas/Backend/pt04_Darwin_Biag/public/js/editor.js"></script>
     <!-- CSS global -->
     <link href="/Practicas/Backend/pt04_Darwin_Biag/public/css/global.css" rel="stylesheet" />
+        <script defer  src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
 </head>
 
@@ -25,6 +26,11 @@
     <?php
     $components = ['notificacions', 'idioma', 'usuari'];
     include __DIR__ . "/../layout/headerOriginal.php";
+    ?>
+    
+      <?php
+    
+    include __DIR__ . "/../layout/notificacions.php";
     ?>
     <main class="mx-auto w-full max-w-7xl px-6 py-8">
 
