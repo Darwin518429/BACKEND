@@ -1,12 +1,14 @@
 <?php
-require_once __DIR__ . "/../service/UsuariService.php";
-require_once __DIR__ . "/session.php";
-require_once __DIR__ . "/input-common.php";
-require_once __DIR__ . "/../../config/env.php"; 
-require_once __DIR__ . "/../../config/notificacions.php";
+require_once __DIR__ . "/../../config/path.php";
+
+require_once  SERVICE_USUARI;
+require_once  CTRL_SESSION;
+require_once CTRL_INPUT_COMMON;
+require_once  CONFIG_ENV; 
+require_once CONFIG_NOTIFICACIONS;
 
 if (getSessionUserId() !== null) {
-    header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
+    header("Location: " . URL_HOME);
     exit;
 }
 //ERRORS MOSTRAR PER NOTIFICACIONS 
@@ -53,7 +55,7 @@ if (isset($_POST['btn-enviar']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
             //Crear rememberme 
             if (isset($_POST['keep-session'])) {crearCookie('rememberme', $Service->crearRememberMe($User->getIdUsuari()));}
             guardarMissatge('correcte', "Inici de sessió correcte");
-            header("Location: /Practicas/Backend/pt04_Darwin_Biag/app/controller/homeLogin.php");
+            header("Location: " . URL_HOME);
             exit;
 
         } catch (PDOException $e) {
@@ -72,4 +74,4 @@ if (isset($_POST['btn-enviar']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-include __DIR__ . "/../view/pagines/logIn.php";
+include VIEW_LOGIN;
