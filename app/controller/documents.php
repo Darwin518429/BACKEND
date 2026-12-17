@@ -12,7 +12,12 @@ if ($idUser === null) {
     exit;
 }
 
-
+$idDoc = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+if (!$idDoc) {
+    guardarMissatge('error', "El document no existeix");
+    header("Location: /Practicas/Backend/pt04_Darwin_Biag/index.php");
+    exit;
+}
 
 try {
 $missatge = llegirMissatge('correcte');

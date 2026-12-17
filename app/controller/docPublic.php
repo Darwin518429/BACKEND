@@ -6,7 +6,13 @@ require_once __DIR__ . "/../service/DocService.php";
 $logejat = getSessionUserId() !== null;
 
 $index = "/Practicas/Backend/pt04_Darwin_Biag/index.php";
-$idDoc = (int)($_GET['id'] ?? 0);
+//AGAFAR EN L'URL 
+$idDoc = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+if (!$idDoc) {
+    guardarMissatge('error', "El document no existeix");
+    header("Location: /Practicas/Backend/pt04_Darwin_Biag/index.php");
+    exit;
+}
 
 try {
     $avis     = llegirMissatge('avis');
