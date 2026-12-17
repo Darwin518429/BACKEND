@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/session.php";
 require_once __DIR__ . "/../service/DocService.php";
-
+require_once __DIR__ . "/../../config/notificacions.php";
 // Pàgina pública: NO demana sessió (només per saber quin header mostrar)
 $logejat = getSessionUserId() !== null;
 

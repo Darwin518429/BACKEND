@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/session.php";
 require_once __DIR__ . "/../service/DocService.php";
-
+require_once __DIR__ . "/../../config/notificacions.php";;
 //TANCAR SESSIO
 $idUser = getSessionUserId();
 if (isset($_GET['timeout'])) {

@@ -1,10 +1,10 @@
 <?php
 require_once __DIR__ . "/../session.php";
 
-// 1. Si no és admin → respon {"ok":false,...} i s'acaba aquí
+// 1. Si no és admin : respon {"ok":false,...} i s'acaba aquí
 requireAdminJson();
 
-// 2. Si és admin → demana els usuaris i els retorna en JSON
+// 2. Si és admin : demana els usuaris i els retorna en JSON
 try {
     $usuaris = (new UsuariService())->llistarUsuaris();
     echo json_encode(['ok' => true, 'usuaris' => $usuaris]);

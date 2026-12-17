@@ -1,11 +1,12 @@
 <?php
-/* ============================================================
+/*
    API: ESBORRAR UN USUARI (només admin)
    - La crida el JS (gestioUsuaris.js) amb fetch i method POST.
    - Respon en JSON: {"ok": true} o {"ok": false, "error": "..."}
-   ============================================================ */
+ */
 
 require_once __DIR__ . "/../session.php";
+require_once __DIR__ . "/../../../config/notificacions.php";
 
 // Si no és admin → {"ok":false,"error":"No tens permís"} (403) i s'acaba aquí
 $idAdmin = requireAdminJson();
